@@ -1,0 +1,39 @@
+{
+  "name": "03-charge",
+  "source_frames": [
+    60,
+    62,
+    63,
+    65,
+    67,
+    69,
+    70,
+    72,
+    74,
+    76,
+    77,
+    79
+  ],
+  "source_seconds": [
+    2.5,
+    3.2916666666666665
+  ],
+  "frame_count": 12,
+  "fps": 24,
+  "duration_seconds": 0.5,
+  "playback": "hold_last",
+  "grid": [
+    4,
+    3
+  ],
+  "sheet_size": [
+    2048,
+    2304
+  ],
+  "sheet_sha256": "c018c4effddd4c1be21d550aff48e01bdbc9f2a4c32e6e74fd2e8fc2746e073c",
+  "preview_end_pause_ms": 900,
+  "cell_size": [
+    512,
+    768
+  ]
+}

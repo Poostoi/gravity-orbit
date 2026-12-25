@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="1_ice"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ice-planet.png" id="2_ice"]
+
+[resource]
+script = ExtResource("1_ice")
+texture = ExtResource("2_ice")
+visual_diameter = 300.0
+radius = 134.0
+field_radius = 350.0
+gravity_strength = 850.0
+angular_speed = -0.45

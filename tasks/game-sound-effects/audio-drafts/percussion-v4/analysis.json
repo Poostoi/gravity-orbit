@@ -1,0 +1,288 @@
+{
+  "source": "/home/helge/dow/Gravity_Leap.mp3",
+  "source_sha256": "dea91721e0fa36fb1278c9db2986f38820c839000d1084436c8f74322489f674",
+  "duration_s": 64.836,
+  "method": "HPSS n_fft=2048 hop=256 kernel=(41,31) margin=(2,3); not instrument stems",
+  "sections": [
+    {
+      "start_s": 4,
+      "source_band_energy_pct": {
+        "low": 64.22,
+        "body": 11.82,
+        "air": 10.51
+      },
+      "transient_band_energy_pct": {
+        "low": 69.36,
+        "body": 14.11,
+        "air": 9.5
+      },
+      "transient_to_sustained_energy_ratio": 5.543
+    },
+    {
+      "start_s": 12,
+      "source_band_energy_pct": {
+        "low": 74.2,
+        "body": 5.55,
+        "air": 4.98
+      },
+      "transient_band_energy_pct": {
+        "low": 59.01,
+        "body": 14.0,
+        "air": 18.89
+      },
+      "transient_to_sustained_energy_ratio": 0.803
+    },
+    {
+      "start_s": 20,
+      "source_band_energy_pct": {
+        "low": 70.34,
+        "body": 7.28,
+        "air": 5.84
+      },
+      "transient_band_energy_pct": {
+        "low": 57.25,
+        "body": 18.84,
+        "air": 18.36
+      },
+      "transient_to_sustained_energy_ratio": 0.756
+    },
+    {
+      "start_s": 28,
+      "source_band_energy_pct": {
+        "low": 68.06,
+        "body": 9.71,
+        "air": 6.74
+      },
+      "transient_band_energy_pct": {
+        "low": 66.63,
+        "body": 14.45,
+        "air": 14.97
+      },
+      "transient_to_sustained_energy_ratio": 0.642
+    },
+    {
+      "start_s": 36,
+      "source_band_energy_pct": {
+        "low": 74.1,
+        "body": 5.08,
+        "air": 5.61
+      },
+      "transient_band_energy_pct": {
+        "low": 65.18,
+        "body": 14.91,
+        "air": 15.53
+      },
+      "transient_to_sustained_energy_ratio": 1.207
+    },
+    {
+      "start_s": 44,
+      "source_band_energy_pct": {
+        "low": 70.0,
+        "body": 6.23,
+        "air": 6.43
+      },
+      "transient_band_energy_pct": {
+        "low": 63.56,
+        "body": 14.95,
+        "air": 17.09
+      },
+      "transient_to_sustained_energy_ratio": 1.961
+    },
+    {
+      "start_s": 52,
+      "source_band_energy_pct": {
+        "low": 69.69,
+        "body": 10.22,
+        "air": 6.19
+      },
+      "transient_band_energy_pct": {
+        "low": 66.24,
+        "body": 7.62,
+        "air": 11.02
+      },
+      "transient_to_sustained_energy_ratio": 1.317
+    }
+  ],
+  "candidates": {
+    "low": [
+      {
+        "start_s": 7.07669,
+        "peak_s": 7.11551,
+        "attack_ms": 38.82,
+        "contrast": 58.285,
+        "score": 4.252198
+      },
+      {
+        "start_s": 41.26172,
+        "peak_s": 41.30975,
+        "attack_ms": 48.03,
+        "contrast": 29.1,
+        "score": 3.225112
+      },
+      {
+        "start_s": 46.71905,
+        "peak_s": 46.75075,
+        "attack_ms": 31.7,
+        "contrast": 118.25,
+        "score": 3.208538
+      },
+      {
+        "start_s": 39.80376,
+        "peak_s": 39.83565,
+        "attack_ms": 31.88,
+        "contrast": 175.799,
+        "score": 3.170015
+      },
+      {
+        "start_s": 32.5307,
+        "peak_s": 32.57007,
+        "attack_ms": 39.37,
+        "contrast": 214.294,
+        "score": 3.122671
+      },
+      {
+        "start_s": 8.54893,
+        "peak_s": 8.58272,
+        "attack_ms": 33.79,
+        "contrast": 42.602,
+        "score": 3.114098
+      },
+      {
+        "start_s": 15.82458,
+        "peak_s": 15.85501,
+        "attack_ms": 30.43,
+        "contrast": 43.032,
+        "score": 3.071609
+      },
+      {
+        "start_s": 30.35488,
+        "peak_s": 30.39338,
+        "attack_ms": 38.5,
+        "contrast": 49.819,
+        "score": 3.065081
+      }
+    ],
+    "body": [
+      {
+        "start_s": 20.57156,
+        "peak_s": 20.58404,
+        "attack_ms": 12.47,
+        "contrast": 84.008,
+        "score": 2.254058
+      },
+      {
+        "start_s": 37.8493,
+        "peak_s": 37.85619,
+        "attack_ms": 6.89,
+        "contrast": 61.866,
+        "score": 2.15651
+      },
+      {
+        "start_s": 8.7585,
+        "peak_s": 8.76653,
+        "attack_ms": 8.03,
+        "contrast": 63.654,
+        "score": 2.148008
+      },
+      {
+        "start_s": 48.75837,
+        "peak_s": 48.76544,
+        "attack_ms": 7.07,
+        "contrast": 35.568,
+        "score": 1.996336
+      },
+      {
+        "start_s": 21.48023,
+        "peak_s": 21.49238,
+        "attack_ms": 12.15,
+        "contrast": 86.762,
+        "score": 1.987311
+      },
+      {
+        "start_s": 49.66177,
+        "peak_s": 49.67465,
+        "attack_ms": 12.88,
+        "contrast": 71.169,
+        "score": 1.956265
+      },
+      {
+        "start_s": 16.93905,
+        "peak_s": 16.94748,
+        "attack_ms": 8.44,
+        "contrast": 51.609,
+        "score": 1.899368
+      },
+      {
+        "start_s": 16.03116,
+        "peak_s": 16.03819,
+        "attack_ms": 7.03,
+        "contrast": 51.24,
+        "score": 1.860041
+      }
+    ],
+    "air": [
+      {
+        "start_s": 47.8463,
+        "peak_s": 47.85565,
+        "attack_ms": 9.34,
+        "contrast": 19.427,
+        "score": 1.781578
+      },
+      {
+        "start_s": 42.38853,
+        "peak_s": 42.40009,
+        "attack_ms": 11.56,
+        "contrast": 19.409,
+        "score": 1.658762
+      },
+      {
+        "start_s": 37.84916,
+        "peak_s": 37.85601,
+        "attack_ms": 6.85,
+        "contrast": 17.158,
+        "score": 1.648494
+      },
+      {
+        "start_s": 20.56957,
+        "peak_s": 20.58435,
+        "attack_ms": 14.78,
+        "contrast": 19.669,
+        "score": 1.632385
+      },
+      {
+        "start_s": 46.02916,
+        "peak_s": 46.03601,
+        "attack_ms": 6.85,
+        "contrast": 15.597,
+        "score": 1.600447
+      },
+      {
+        "start_s": 13.29923,
+        "peak_s": 13.31011,
+        "attack_ms": 10.88,
+        "contrast": 15.369,
+        "score": 1.577556
+      },
+      {
+        "start_s": 38.7517,
+        "peak_s": 38.76612,
+        "attack_ms": 14.42,
+        "contrast": 17.057,
+        "score": 1.550364
+      },
+      {
+        "start_s": 19.66871,
+        "peak_s": 19.67569,
+        "attack_ms": 6.98,
+        "contrast": 16.535,
+        "score": 1.540205
+      }
+    ]
+  },
+  "beat": {
+    "bpm": 132.016,
+    "seconds": 0.454489,
+    "offset_s": 0.139394,
+    "residual_std_ms": 30.29
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "godot-devtools",
+  "title": "Инструменты разработки Godot",
+  "note": "Локальный запуск, проверки и графический захват без изменений механики.",
+  "actions": [
+    {
+      "id": "verify",
+      "title": "Проверить существующие тесты",
+      "type": "test",
+      "directory": "../..",
+      "command": ["python3", "tools/godot_dev.py", "verify"],
+      "timeoutSeconds": 650
+    },
+    {
+      "id": "capture",
+      "title": "Проверить ввод и графический захват",
+      "type": "test",
+      "directory": "../..",
+      "command": ["python3", "tools/godot_dev.py", "capture"],
+      "timeoutSeconds": 300
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "title": "Проверить существующие тесты",
+      "actionIds": ["verify"]
+    },
+    {
+      "id": "capture",
+      "title": "Проверить ввод и графический захват",
+      "actionIds": ["capture"]
+    }
+  ]
+}

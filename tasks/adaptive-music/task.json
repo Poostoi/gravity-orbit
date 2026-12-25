@@ -1,0 +1,22 @@
+{
+  "id": "adaptive-music",
+  "title": "Gravity Orbit — адаптивная музыка прыжка",
+  "actions": [
+    {
+      "id": "audio",
+      "title": "Проверка адаптивной музыки",
+      "type": "test",
+      "directory": "../..",
+      "command": ["make", "test-audio"],
+      "timeoutSeconds": 60
+    },
+    {
+      "id": "project",
+      "title": "Проверка проекта",
+      "type": "test",
+      "directory": "../..",
+      "command": ["make", "test"],
+      "timeoutSeconds": 120
+    }
+  ]
+}

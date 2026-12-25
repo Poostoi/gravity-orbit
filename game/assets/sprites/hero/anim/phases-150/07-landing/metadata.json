@@ -1,0 +1,35 @@
+{
+  "name": "07-landing",
+  "source_frames": [
+    198,
+    203,
+    209,
+    214,
+    219,
+    225,
+    230,
+    236,
+    241,
+    246,
+    252,
+    257
+  ],
+  "source_seconds": [
+    8.25,
+    10.708333333333334
+  ],
+  "frame_count": 12,
+  "fps": 24,
+  "duration_seconds": 0.5,
+  "playback": "once",
+  "grid": [
+    4,
+    3
+  ],
+  "sheet_size": [
+    512,
+    576
+  ],
+  "sheet_sha256": "4c70683b18934dd4fe72001acee2cc78460f97eaa8cb3f50cf6dd29be7154252",
+  "preview_end_pause_ms": 900
+}

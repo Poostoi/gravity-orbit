@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="1_machine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/machine-planet.png" id="2_machine"]
+
+[resource]
+script = ExtResource("1_machine")
+texture = ExtResource("2_machine")
+visual_diameter = 270.0
+radius = 121.5
+field_radius = 340.0
+gravity_strength = 1150.0
+angular_speed = 1.8

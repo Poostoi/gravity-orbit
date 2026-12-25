@@ -1,0 +1,337 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd0ina71kjpja"]
+
+[ext_resource type="Script" uid="uid://dj03xw80bpxkn" path="res://scripts/game_ui.gd" id="1_game_ui"]
+[ext_resource type="PackedScene" uid="uid://bh2858f4nvmxf" path="res://scenes/jump_charge_bar.tscn" id="2_charge_bar"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=767683169]
+process_mode = 3
+script = ExtResource("1_game_ui")
+
+[node name="Screen" type="Control" parent="." unique_id=967928550]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JumpChargeBar" parent="Screen" unique_id=868250978 instance=ExtResource("2_charge_bar")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 300.0
+
+[node name="LivesContainer" type="HBoxContainer" parent="Screen"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 28.0
+offset_right = 216.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Heart1" type="TextureRect" parent="Screen/LivesContainer"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="Screen/LivesContainer"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="Screen/LivesContainer"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseOverlay" type="ColorRect" parent="Screen" unique_id=879541480]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.04, 0.09, 0.72)
+
+[node name="PauseCenter" type="CenterContainer" parent="Screen/PauseOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/PauseOverlay/PauseCenter"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/PauseOverlay/PauseCenter/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Content" type="VBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 34
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="SelectLevel" type="Button" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+custom_minimum_size = Vector2(360, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Выбор уровня"
+
+[node name="RestartHint" type="CenterContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="KeyBadge" type="PanelContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row"]
+layout_mode = 2
+
+[node name="KeyLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row/KeyBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.862745, 0.909804, 1)
+theme_override_font_sizes/font_size = 15
+text = "SPACE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.643137, 0.717647, 0.788235, 1)
+theme_override_font_sizes/font_size = 18
+text = "Перезапуск уровня"
+vertical_alignment = 1
+
+[node name="ResultCenter" type="CenterContainer" parent="Screen/PauseOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/PauseOverlay/ResultCenter/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="Content" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="VictoryEmblem" type="TextureRect" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content"]
+custom_minimum_size = Vector2(184, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.745098, 0.329412, 1)
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatsBox" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LanternCard" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LanternIcons" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="LanternMeta" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LanternHeader" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row/LanternMeta"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LanternLabel" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row/LanternMeta/LanternHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.705882, 0.788235, 1)
+theme_override_font_sizes/font_size = 13
+text = "ФОНАРИ"
+vertical_alignment = 1
+
+[node name="LanternValue" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row/LanternMeta/LanternHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 24
+text = "0 / 0"
+horizontal_alignment = 2
+
+[node name="LanternProgress" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/LanternCard/Margin/Row/LanternMeta"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MetricsRow" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimeCard" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimeBadge" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin/Row"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="TimeIcon" type="TextureRect" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin/Row/TimeBadge"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeText" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin/Row/TimeText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.705882, 0.788235, 1)
+theme_override_font_sizes/font_size = 13
+text = "ВРЕМЯ"
+
+[node name="TimeValue" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/TimeCard/Margin/Row/TimeText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 23
+text = "00:00.0"
+
+[node name="BestCard" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BestBadge" type="PanelContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="BestIcon" type="TextureRect" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row/BestBadge"]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BestText" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="BestLabel" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row/BestText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0.705882, 0.788235, 1)
+theme_override_font_sizes/font_size = 13
+text = "РЕКОРД"
+
+[node name="BestValue" type="Label" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row/BestText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.745098, 0.329412, 1)
+theme_override_font_sizes/font_size = 23
+text = "00:00.0"
+
+[node name="ActionsMargin" type="MarginContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+
+[node name="ActionsBox" type="VBoxContainer" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Next" type="Button" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Продолжить маршрут  »"
+
+[node name="Retry" type="Button" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Повторить"
+
+[node name="Select" type="Button" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Выбор уровня"

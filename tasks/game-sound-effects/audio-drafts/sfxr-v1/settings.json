@@ -1,0 +1,34 @@
+{
+  "generator": "https://sfxr.me/",
+  "format": {
+    "sample_rate": 44100,
+    "sample_size": 16,
+    "channels": 1
+  },
+  "sounds": [
+    {
+      "file": "charge_up.wav",
+      "role": "Нарастающая зарядка перед действием",
+      "gain": 0.19,
+      "permalink": "https://sfxr.me/#39WX2AYcHYU1qKYen12APTNHj4gyj7ww1PoxpZU6QfPxDBEcxb9rHSdRf3S39EUQUiP8qtKeBK7WKBFX4hzpQstwUcHGa24AXAVftAgDgG1NfaHPVbmTtzSFv"
+    },
+    {
+      "file": "takeoff.wav",
+      "role": "Короткий импульс отрыва",
+      "gain": 0.17,
+      "permalink": "https://sfxr.me/#57uBnWdB7P8fbB18Do4f18CQ92D7etgYk5q2N2RywzfNZrXtLemqCaXHWwDQobWF2gFo1gcK6nxsESAVyTCm72S5kj6pJgfCrfStz7x3k4HnM3xdFjayu7i1A"
+    },
+    {
+      "file": "landing.wav",
+      "role": "Короткое плотное приземление",
+      "gain": 0.13,
+      "permalink": "https://sfxr.me/#7BMHBGAc9GHjjkECni4kTsHwAg23MVLynBUAf8VrvxCY3p6k9NeukpU4C9Uy3JyWavMBtkC8vkW3D4REH3DefJnV6T9pqzQdP3usF4Hu6r4EFCvA4wASUHA8P"
+    },
+    {
+      "file": "flyby.wav",
+      "role": "Шумовой пролёт мимо с падением тона",
+      "gain": 0.22,
+      "permalink": "https://sfxr.me/#959h4WRM6bN4uVmcgfvenh7i4DGMV6TFcLiALSKwpLddMwVkN6PH6qjrHDNoh3NBu4zKHLtitEA8eWZBeJCJ8R6pNdcVu9TCeYFsCgHPsWLUFqF85R44ML24M"
+    }
+  ]
+}

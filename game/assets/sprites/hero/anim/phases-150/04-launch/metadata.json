@@ -1,0 +1,31 @@
+{
+  "name": "04-launch",
+  "source_frames": [
+    79,
+    82,
+    86,
+    89,
+    92,
+    95,
+    99,
+    102
+  ],
+  "source_seconds": [
+    3.2916666666666665,
+    4.25
+  ],
+  "frame_count": 8,
+  "fps": 24,
+  "duration_seconds": 0.3333333333333333,
+  "playback": "once",
+  "grid": [
+    4,
+    2
+  ],
+  "sheet_size": [
+    512,
+    384
+  ],
+  "sheet_sha256": "a09bea4e178e2ce02583e1309f656310652d01c3f52e7e0cbb15859debd454d8",
+  "preview_end_pause_ms": 900
+}

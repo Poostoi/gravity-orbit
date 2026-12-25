@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetDef" format=3 uid="uid://bulclytpfa3m"]
+
+[ext_resource type="Script" uid="uid://buqh7mxtl86gv" path="res://scripts/planet_def.gd" id="1_2lsfp"]
+[ext_resource type="Texture2D" uid="uid://0r3p64xa2k30" path="res://assets/sprites/planet/earth-stylized-centered.png" id="2_240pb"]
+
+[resource]
+script = ExtResource("1_2lsfp")
+texture = ExtResource("2_240pb")
+visual_diameter = 414.0
+radius = 191.5
+metadata/_custom_type_script = "uid://buqh7mxtl86gv"

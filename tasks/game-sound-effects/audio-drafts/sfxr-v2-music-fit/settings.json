@@ -1,0 +1,41 @@
+{
+  "reference_track": "Gravity_Leap.mp3",
+  "analysis": {
+    "tempo_bpm": 132.5,
+    "beat_seconds": 0.453,
+    "probable_key": "D# minor",
+    "spectral_centroid_median_hz": 3228,
+    "percussive_to_harmonic_rms": 1.309
+  },
+  "format": {
+    "sample_rate": 44100,
+    "sample_size": 16,
+    "channels": 1
+  },
+  "sounds": [
+    {
+      "file": "charge_up_v2.wav",
+      "duration": 0.8984,
+      "gain": 0.15,
+      "permalink": "https://sfxr.me/#4xFWGzmhTDB9V2uJRRdKbXsrt7MDxWqQYrbJi1WxRpGVrCCrhYWDg2WTDFM4cQrvm5U1Un6cmpym1wH7r4vVdTAoDwG4R7AqdbpxssW2zV8g1DHp8uhS35HQj"
+    },
+    {
+      "file": "takeoff_v2.wav",
+      "duration": 0.2234,
+      "gain": 0.14,
+      "permalink": "https://sfxr.me/#34T6PkjPGUf23udTWHguk49f7Pi2PsuwGrQLs8bxH7JAoFSuuCG61XM6BYxx9ZoRy2zLPscmrwDhAxaqGXGuLMFxf36fc4d7suu1reYv39QDC2itPagCAZgfy"
+    },
+    {
+      "file": "landing_v2.wav",
+      "duration": 0.2268,
+      "gain": 0.12,
+      "permalink": "https://sfxr.me/#11111Fc13ScQNnayPBeoPLboqCk6PMgepkvMFtwMxNFrcys4UanDtQztWFDCjDhhLx6R7fXEan9VtH7jwzFpi2QH6hqvGb9pAdofusWtt3Er5NNZqWtJA7RZ"
+    },
+    {
+      "file": "flyby_v2.wav",
+      "duration": 0.4508,
+      "gain": 0.14,
+      "permalink": "https://sfxr.me/#39WX2AkLNPqxE1471i51hRn1nSuNwvZjS3GUXjxjXEpN5viNb1v7i8hqsqB924MdMthgsRtD3Qb6LvVGSozu9RFsnDZEXKDCGtSg9GrDA2mfUiRtrDjwVyMrL"
+    }
+  ]
+}

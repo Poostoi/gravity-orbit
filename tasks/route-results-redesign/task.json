@@ -1,0 +1,16 @@
+{
+  "id": "route-results-redesign",
+  "title": "Gravity Orbit — карта и экраны результата",
+  "note": "Изменения внешнего вида сохраняют поведение выбора уровня и результата.",
+  "actions": [
+    {
+      "id": "visual-capture",
+      "title": "Снять карту и результаты",
+      "type": "test",
+      "directory": "/home/helge/mybrain/web-game/gravity-orbit",
+      "command": ["env", "GRAVITY_ROUTE_CAPTURE=/tmp/gravity-orbit-route-redesign-visual", "GRAVITY_ORBIT_DISABLE_FMOD=1", "xvfb-run", "-a", "godot", "--path", "game", "--script", "/home/helge/mybrain/web-game/gravity-orbit/tests/godot/route_visual.gd"],
+      "timeoutSeconds": 120
+    }
+  ],
+  "scenarios": []
+}

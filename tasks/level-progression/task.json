@@ -1,0 +1,16 @@
+{
+  "id": "level-progression",
+  "title": "Gravity Orbit — прогресс и выбор уровней",
+  "note": "Реализация: номер уровня хранится в сцене; при запуске сразу открывается последний доступный уровень.",
+  "actions": [
+    {
+      "id": "test-progression",
+      "title": "Проверить каталог и сохранение",
+      "type": "test",
+      "directory": "/home/helge/mybrain/web-game/gravity-orbit",
+      "command": ["godot", "--headless", "--path", "game", "--script", "/home/helge/mybrain/web-game/gravity-orbit/tests/godot/progression_test.gd"],
+      "timeoutSeconds": 60
+    }
+  ],
+  "scenarios": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "level-refresh",
+  "title": "Gravity Orbit — переработка уровней 1–5",
+  "note": "Пять сцен переработаны. Проверены маршруты с реальным вводом и геометрия; человеческая оценка сложности остаётся открытой.",
+  "actions": [
+    {
+      "id": "test-levels",
+      "title": "Проверить геометрию и ввод",
+      "type": "test",
+      "directory": ".",
+      "command": ["make", "test-levels"],
+      "timeoutSeconds": 60
+    }
+  ],
+  "scenarios": []
+}

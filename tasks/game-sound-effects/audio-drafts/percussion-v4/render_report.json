@@ -1,0 +1,149 @@
+{
+  "source_sha256": "dea91721e0fa36fb1278c9db2986f38820c839000d1084436c8f74322489f674",
+  "sources": [
+    {
+      "band": "body",
+      "candidate": 0,
+      "source_start_s": 20.57156,
+      "duration_s": 0.095,
+      "filter_hz": [
+        230,
+        4400
+      ]
+    },
+    {
+      "band": "body",
+      "candidate": 1,
+      "source_start_s": 37.8493,
+      "duration_s": 0.095,
+      "filter_hz": [
+        230,
+        4400
+      ]
+    },
+    {
+      "band": "body",
+      "candidate": 2,
+      "source_start_s": 8.7585,
+      "duration_s": 0.095,
+      "filter_hz": [
+        230,
+        4400
+      ]
+    },
+    {
+      "band": "body",
+      "candidate": 3,
+      "source_start_s": 48.75837,
+      "duration_s": 0.095,
+      "filter_hz": [
+        230,
+        4400
+      ]
+    },
+    {
+      "band": "body",
+      "candidate": 1,
+      "source_start_s": 37.8493,
+      "duration_s": 0.2,
+      "filter_hz": [
+        150,
+        6500
+      ]
+    },
+    {
+      "band": "low",
+      "candidate": 2,
+      "source_start_s": 46.71905,
+      "duration_s": 0.26,
+      "filter_hz": [
+        38,
+        700
+      ]
+    },
+    {
+      "band": "body",
+      "candidate": 2,
+      "source_start_s": 8.7585,
+      "duration_s": 0.09,
+      "filter_hz": [
+        450,
+        4000
+      ]
+    }
+  ],
+  "charge": {
+    "duration_s": 1.5,
+    "hit_count": 26,
+    "nominal_hit_spacing_s": 0.056811125,
+    "jitter_s": 0.003,
+    "seed": 132,
+    "pitch_shift": false,
+    "note": "Dense unaccented roll; not phase-synchronized to background music."
+  },
+  "effects_at_game_gain": {
+    "charge_up": {
+      "duration_s": 1.5,
+      "rms_dbfs": -32.7,
+      "peak_dbfs": -14.0,
+      "clipped_samples": 0
+    },
+    "takeoff": {
+      "duration_s": 0.2,
+      "rms_dbfs": -30.28,
+      "peak_dbfs": -11.0,
+      "clipped_samples": 0
+    },
+    "landing": {
+      "duration_s": 0.26,
+      "rms_dbfs": -24.0,
+      "peak_dbfs": -12.17,
+      "clipped_samples": 0
+    }
+  },
+  "preview": {
+    "music_source_start_s": 16,
+    "old_range_s": [
+      0,
+      11
+    ],
+    "new_range_s": [
+      12,
+      23
+    ],
+    "events": [
+      [
+        "charge_up",
+        1.137,
+        1.1
+      ],
+      [
+        "takeoff",
+        2.487,
+        null
+      ],
+      [
+        "landing",
+        3.31,
+        null
+      ],
+      [
+        "charge_up",
+        6.03,
+        0.55
+      ],
+      [
+        "takeoff",
+        6.83,
+        null
+      ],
+      [
+        "landing",
+        7.69,
+        null
+      ]
+    ],
+    "peak": 0.4691949188709259,
+    "note": "Same stereo music and scene gains, no master normalization. Events are not snapped to beats; charge is cut as in the game."
+  }
+}

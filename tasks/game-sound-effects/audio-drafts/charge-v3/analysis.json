@@ -1,0 +1,92 @@
+{
+  "beat_fit_bpm": 132.016,
+  "beat_fit_seconds": 0.45449,
+  "beat_fit_residual_std_ms": 30.29,
+  "note": "Instrument identity and musical fit are not established by spectrum alone; prior key estimate correlation 0.343 is weak.",
+  "harmonic_chroma": {
+    "C": 0.2967202067375183,
+    "C#": 0.3122234642505646,
+    "D": 0.3250400125980377,
+    "D#": 0.47024667263031006,
+    "E": 0.4086901843547821,
+    "F": 0.4115542769432068,
+    "F#": 0.460556298494339,
+    "G": 0.4149768650531769,
+    "G#": 0.48237472772598267,
+    "A": 0.38731029629707336,
+    "A#": 0.41335538029670715,
+    "B": 0.39229267835617065
+  },
+  "music_sections_at_game_gain_minus12": {
+    "0": {
+      "duration_s": 4.0,
+      "rms_dbfs": -40.23,
+      "peak_dbfs": -14.25,
+      "energy_above_2khz_pct": 36.86,
+      "energy_above_4khz_pct": 13.49
+    },
+    "8": {
+      "duration_s": 4.0,
+      "rms_dbfs": -26.05,
+      "peak_dbfs": -11.81,
+      "energy_above_2khz_pct": 6.03,
+      "energy_above_4khz_pct": 3.93
+    },
+    "16": {
+      "duration_s": 4.0,
+      "rms_dbfs": -26.33,
+      "peak_dbfs": -12.22,
+      "energy_above_2khz_pct": 6.66,
+      "energy_above_4khz_pct": 4.38
+    },
+    "24": {
+      "duration_s": 4.0,
+      "rms_dbfs": -25.71,
+      "peak_dbfs": -11.86,
+      "energy_above_2khz_pct": 7.36,
+      "energy_above_4khz_pct": 4.68
+    },
+    "32": {
+      "duration_s": 4.0,
+      "rms_dbfs": -25.85,
+      "peak_dbfs": -12.21,
+      "energy_above_2khz_pct": 6.24,
+      "energy_above_4khz_pct": 4.14
+    },
+    "40": {
+      "duration_s": 4.0,
+      "rms_dbfs": -25.66,
+      "peak_dbfs": -11.76,
+      "energy_above_2khz_pct": 5.09,
+      "energy_above_4khz_pct": 3.3
+    },
+    "48": {
+      "duration_s": 4.0,
+      "rms_dbfs": -26.02,
+      "peak_dbfs": -11.68,
+      "energy_above_2khz_pct": 6.3,
+      "energy_above_4khz_pct": 4.17
+    },
+    "56": {
+      "duration_s": 4.0,
+      "rms_dbfs": -25.18,
+      "peak_dbfs": -11.85,
+      "energy_above_2khz_pct": 6.24,
+      "energy_above_4khz_pct": 4.06
+    }
+  },
+  "old_charge_at_game_gain_minus5": {
+    "duration_s": 0.8984,
+    "rms_dbfs": -19.33,
+    "peak_dbfs": -10.6,
+    "energy_above_2khz_pct": 7.19,
+    "energy_above_4khz_pct": 2.31
+  },
+  "new_charge_at_game_gain_minus5": {
+    "duration_s": 1.5,
+    "rms_dbfs": -26.54,
+    "peak_dbfs": -20.7,
+    "energy_above_2khz_pct": 0.02,
+    "energy_above_4khz_pct": 0.0
+  }
+}

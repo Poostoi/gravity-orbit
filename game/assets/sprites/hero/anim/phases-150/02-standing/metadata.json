@@ -1,0 +1,24 @@
+{
+  "name": "02-standing",
+  "source_frames": [
+    54
+  ],
+  "source_seconds": [
+    2.25,
+    2.25
+  ],
+  "frame_count": 1,
+  "fps": 0,
+  "duration_seconds": null,
+  "playback": "hold",
+  "grid": [
+    1,
+    1
+  ],
+  "sheet_size": [
+    128,
+    192
+  ],
+  "sheet_sha256": "1c7f2f6283a678c325864df0d35e2fba4cddb146db802e27def5d455ca71cee4",
+  "preview_end_pause_ms": 0
+}

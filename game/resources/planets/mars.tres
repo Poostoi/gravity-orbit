@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanetDef" format=3 uid="uid://mwhug8sel10h"]
+
+[ext_resource type="Script" uid="uid://buqh7mxtl86gv" path="res://scripts/planet_def.gd" id="1_miovf"]
+[ext_resource type="Texture2D" uid="uid://cl448ajr0sygj" path="res://assets/sprites/planet/mars-planet.png" id="2_miovf"]
+
+[resource]
+script = ExtResource("1_miovf")
+texture = ExtResource("2_miovf")
+visual_diameter = 414.0
+angular_speed = 2.0
+metadata/_custom_type_script = "uid://buqh7mxtl86gv"

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dwor7rjttfi6b"]
+
+[ext_resource type="PackedScene" uid="uid://cuxm2x3r5krh8" path="res://scenes/level_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bovtnx3ryr0in" path="res://scenes/planet.tscn" id="2_planet"]
+[ext_resource type="Resource" uid="uid://mwhug8sel10h" path="res://resources/planets/mars.tres" id="3_mars"]
+[ext_resource type="Resource" path="res://resources/planets/ice.tres" id="4_ice"]
+[ext_resource type="Resource" path="res://resources/planets/machine.tres" id="5_machine"]
+[ext_resource type="Resource" path="res://resources/planets/acid.tres" id="6_acid"]
+[ext_resource type="Resource" path="res://resources/planets/obsidian.tres" id="7_obsidian"]
+
+[node name="Level" node_paths=PackedStringArray("lantern_planets", "start_planet", "finish_planet") instance=ExtResource("1_base")]
+level_number = 0
+lantern_planets = [NodePath("Planets/Planet"), NodePath("Planets/IcePlanet"), NodePath("Planets/MachinePlanet"), NodePath("Planets/AcidPlanet"), NodePath("Planets/ObsidianPlanet")]
+start_planet = NodePath("Planets/Planet4")
+finish_planet = NodePath("Planets/Planet3")
+
+[node name="Planet" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(1926, -398)
+
+[node name="Planet3" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(2431.0002, 1989)
+rotation = -0.013916022
+
+[node name="Planet4" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(300, 780)
+rotation = -0.013916022
+definition = ExtResource("3_mars")
+
+[node name="IcePlanet" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(1365, 2139.0002)
+rotation = 0.3
+definition = ExtResource("4_ice")
+
+[node name="MachinePlanet" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(844, -115)
+rotation = -0.7
+definition = ExtResource("5_machine")
+
+[node name="AcidPlanet" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(1595, 603.00006)
+rotation = 1.1
+definition = ExtResource("6_acid")
+
+[node name="ObsidianPlanet" parent="Planets" instance=ExtResource("2_planet")]
+position = Vector2(1795.9998, 1293.9999)
+rotation = -0.4
+definition = ExtResource("7_obsidian")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(300, 370)
+rotation = 0.16925514
+
+[editable path="Hero"]

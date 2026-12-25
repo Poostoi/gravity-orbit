@@ -1,0 +1,22 @@
+# Godot
+.godot/
+build/
+
+# Сгенерированные артефакты / превью / черновики (не исходники)
+artifacts/
+work/
+.user
+
+# Кэш инструментов
+.aws/
+.codex/
+
+# IDE / ОС
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log

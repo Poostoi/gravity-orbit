@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="1_acid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/acid-planet.png" id="2_acid"]
+
+[resource]
+script = ExtResource("1_acid")
+texture = ExtResource("2_acid")
+visual_diameter = 240.0
+radius = 104.0
+field_radius = 320.0
+gravity_strength = 750.0
+angular_speed = -1.3

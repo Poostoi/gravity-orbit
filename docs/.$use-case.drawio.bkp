@@ -1,0 +1,170 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="6VeRRHAIgUfWSJ5XhW4E">
+    <mxGraphModel dx="1989" dy="1851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Np4VdrzT6XOTi148cqEG-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Hero" vertex="1">
+          <mxGeometry height="60" width="30" x="70" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-8" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-9" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Planet" vertex="1">
+          <mxGeometry height="60" width="30" x="440" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Level" vertex="1">
+          <mxGeometry height="60" width="30" x="640" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="планета вращается" vertex="1">
+          <mxGeometry height="60" width="110" x="490" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="планета притягивает к себе героя" vertex="1">
+          <mxGeometry height="60" width="110" x="350" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-17" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="свободный полет" vertex="1">
+          <mxGeometry height="60" width="110" x="60" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-18" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="притягивание к планете" vertex="1">
+          <mxGeometry height="60" width="110" x="70" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-25" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="idle на планете" vertex="1">
+          <mxGeometry height="60" width="110" x="70" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-27" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="Np4VdrzT6XOTi148cqEG-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="заряд прыжка" vertex="1">
+          <mxGeometry height="60" width="110" x="70" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-29" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="Np4VdrzT6XOTi148cqEG-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="отлет от планеты" vertex="1">
+          <mxGeometry height="60" width="110" x="70" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-15" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="анимация полета" vertex="1">
+          <mxGeometry height="60" width="110" x="200" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-21" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-16" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="постепено притягивается и разворачивается по отношению к планете" vertex="1">
+          <mxGeometry height="80" width="140" x="220" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-20" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="анимация&amp;nbsp; как ноги чуть подсгибаются при приземлении" vertex="1">
+          <mxGeometry height="60" width="110" x="400" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-24" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-22" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="анимация того как персонаж чуть покачивается" vertex="1">
+          <mxGeometry height="80" width="140" x="220" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="переодически анимация того как персонаж поднимает взгляд" vertex="1">
+          <mxGeometry height="80" width="140" x="400" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-26" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="анимация приседа&amp;nbsp;" vertex="1">
+          <mxGeometry height="80" width="140" x="230" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-30" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-28" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="из положения приседа прыжок&amp;nbsp;" vertex="1">
+          <mxGeometry height="80" width="140" x="230" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-31" parent="1" style="whiteSpace=wrap;html=1;" value="ф" vertex="1">
+          <mxGeometry height="60" width="120" x="-250" y="-190" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-35" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-430" y="429.8333333333335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-38" connectable="0" parent="Np4VdrzT6XOTi148cqEG-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="зажали пробел" vertex="1">
+          <mxGeometry relative="1" x="0.0722" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="idle" vertex="1">
+          <mxGeometry height="60" width="120" x="-670" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-33" parent="1" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="-780" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-34" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-33" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-32" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-615" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-41" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-42" connectable="0" parent="Np4VdrzT6XOTi148cqEG-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="отпустили пробел" vertex="1">
+          <mxGeometry relative="1" x="-0.2278" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="присед" vertex="1">
+          <mxGeometry height="60" width="120" x="-440" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-45" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-47" connectable="0" parent="Np4VdrzT6XOTi148cqEG-45" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="не хватило заряда" vertex="1">
+          <mxGeometry relative="1" x="0.28" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-46" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="Np4VdrzT6XOTi148cqEG-44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-48" connectable="0" parent="Np4VdrzT6XOTi148cqEG-46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="хватило заряда" vertex="1">
+          <mxGeometry relative="1" x="-0.0576" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="прыжок&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="-440" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-49" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="приземление" vertex="1">
+          <mxGeometry height="60" width="120" x="-520" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-51" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-52" connectable="0" parent="Np4VdrzT6XOTi148cqEG-51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="если зафиксировался в гравитационом поле&amp;nbsp;" vertex="1">
+          <mxGeometry relative="1" x="-0.0048" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-44" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="полет" vertex="1">
+          <mxGeometry height="60" width="120" x="-350" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-53" edge="1" parent="1" source="Np4VdrzT6XOTi148cqEG-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="Np4VdrzT6XOTi148cqEG-43">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-289.83333333333326" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Np4VdrzT6XOTi148cqEG-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="анимация разворота" vertex="1">
+          <mxGeometry height="60" width="120" x="-350" y="770" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

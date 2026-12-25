@@ -1,0 +1,47 @@
+{
+  "name": "05-flight",
+  "source_frames": [
+    141,
+    142,
+    144,
+    145,
+    146,
+    148,
+    149,
+    150,
+    151,
+    153,
+    154,
+    155,
+    157,
+    158,
+    159,
+    161,
+    162,
+    163,
+    164,
+    166,
+    167,
+    168,
+    170,
+    171
+  ],
+  "source_seconds": [
+    5.875,
+    7.125
+  ],
+  "frame_count": 24,
+  "fps": 12,
+  "duration_seconds": 2.0,
+  "playback": "loop",
+  "grid": [
+    6,
+    4
+  ],
+  "sheet_size": [
+    768,
+    768
+  ],
+  "sheet_sha256": "ed14abbd1271fb46fa331692694803bd2f2c5560ecc2239a80d9848c3231d112",
+  "preview_end_pause_ms": 0
+}

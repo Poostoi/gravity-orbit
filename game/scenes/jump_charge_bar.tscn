@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bh2858f4nvmxf"]
+
+[ext_resource type="Script" path="res://scripts/jump_charge_bar.gd" id="1_charge_bar"]
+
+[node name="JumpChargeBar" type="Control" unique_id=1895519334]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
+mouse_filter = 2
+script = ExtResource("1_charge_bar")

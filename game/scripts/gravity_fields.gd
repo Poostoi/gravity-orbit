@@ -1,0 +1,112 @@
+class_name GravityFields
+extends Node2D
+
+const FIELD_SHADER := preload("res://shaders/gravity_field.gdshader")
+const NORMAL_COLOR := Color("#78dce8")
+const HEAVY_COLOR := Color("#f2be54")
+
+var _entries: Array[Dictionary] = []
+
+
+func setup(planet_nodes: Array[Planet]) -> void:
+	_entries.clear()
+	for child in get_children():
+		child.queue_free()
+
+	for planet in planet_nodes:
+		if planet == null or planet.field_shape == null:
+			continue
+		var circle := planet.field_shape.shape as CircleShape2D
+		if circle == null:
+			continue
+		var field_radius := circle.radius
+		if field_radius <= planet.radius + 10.0:
+			continue
+
+		var g := planet.gravity_strength
+		var tier := 0 if g < 1200.0 else (1 if g <= 1900.0 else 2)
+		var tier_f := float(tier) * 0.5
+		var color := HEAVY_COLOR if tier == 2 else NORMAL_COLOR
+
+		var rect := ColorRect.new()
+		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rect.position = planet.global_position - Vector2.ONE * field_radius
+		rect.size = Vector2.ONE * (field_radius * 2.0)
+
+		var mat := ShaderMaterial.new()
+		mat.shader = FIELD_SHADER
+		mat.set_shader_parameter("field_color", Vector3(color.r, color.g, color.b))
+		mat.set_shader_parameter("inner_ratio", clampf(planet.radius / maxf(field_radius, 1.0), 0.05, 0.95))
+		mat.set_shader_parameter("strength_tier", tier_f)
+		mat.set_shader_parameter("visibility", 0.78)
+		rect.material = mat
+		add_child(rect)
+
+		_entries.append({
+			"planet": planet,
+			"field_radius": field_radius,
+			"strength_tier": tier,
+			"material": mat,
+			"visibility": 0.78,
+		})
+	queue_redraw()
+
+
+func update_reactivity(hero: Hero, delta: float) -> void:
+	if hero == null or _entries.is_empty():
+		return
+
+	var hero_pos := hero.global_position
+	var state := hero.hero_state
+	var current_planet := hero.current_surface_planet
+	var q := clampf(hero.charge_time / maxf(hero.max_charge_time, 0.001), 0.0, 1.0)
+	var blend := minf(delta * 8.0, 1.0)
+	var needs_redraw := false
+
+	for entry in _entries:
+		var planet: Planet = entry["planet"]
+		if not is_instance_valid(planet):
+			continue
+
+		var is_current := planet == current_planet
+		var dist := hero_pos.distance_to(planet.global_position)
+		var near := 1.0 - smoothstep(1300.0, 2700.0, dist)
+
+		var target_vis := 0.55
+		if state == Hero.HeroState.FLYING or state == Hero.HeroState.LAUNCHING:
+			target_vis = 0.95 if hero.active_planets.has(planet) else lerpf(0.45, 0.72, near)
+		elif state == Hero.HeroState.GROUNDED or state == Hero.HeroState.LANDING:
+			target_vis = 0.78 if is_current else lerpf(0.48, 0.78, near)
+		elif state == Hero.HeroState.CHARGING:
+			target_vis = lerpf(0.78, 1.0, q) if is_current else lerpf(0.52, lerpf(0.78, 1.0, q), near)
+
+		var current_vis: float = entry["visibility"]
+		var next_vis := lerpf(current_vis, target_vis, blend)
+		if absf(next_vis - target_vis) < 0.002:
+			next_vis = target_vis
+
+		if not is_equal_approx(current_vis, next_vis):
+			needs_redraw = true
+			entry["visibility"] = next_vis
+			(entry["material"] as ShaderMaterial).set_shader_parameter("visibility", next_vis)
+
+	if needs_redraw:
+		queue_redraw()
+
+
+func _draw() -> void:
+	for entry in _entries:
+		var visibility: float = entry["visibility"]
+		if visibility <= 0.003:
+			continue
+		var planet: Planet = entry["planet"]
+		if not is_instance_valid(planet):
+			continue
+
+		var center := to_local(planet.global_position)
+		var field_radius: float = entry["field_radius"]
+		var tier: int = entry["strength_tier"]
+		var base_color := HEAVY_COLOR if tier == 2 else NORMAL_COLOR
+		var base_alpha := 0.14 if tier == 0 else (0.20 if tier == 1 else 0.28)
+		var line_width := 1.2 if tier == 0 else (1.3 if tier == 1 else 1.5)
+		draw_arc(center, field_radius, 0.0, TAU, 96, Color(base_color, base_alpha * visibility), line_width, true)

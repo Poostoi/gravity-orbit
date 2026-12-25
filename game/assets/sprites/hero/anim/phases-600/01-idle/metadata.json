@@ -1,0 +1,49 @@
+{
+  "name": "01-idle",
+  "source_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43
+  ],
+  "source_seconds": [
+    0,
+    1.7916666666666667
+  ],
+  "frame_count": 22,
+  "fps": 12,
+  "duration_seconds": 1.8333333333333333,
+  "playback": "loop",
+  "grid": [
+    6,
+    4
+  ],
+  "sheet_size": [
+    3072,
+    3072
+  ],
+  "sheet_sha256": "a762fce9072c8dc871d907735d5070ac3221abc91a3380a4e6cdebdf93cfad00",
+  "preview_end_pause_ms": 0,
+  "cell_size": [
+    512,
+    768
+  ]
+}

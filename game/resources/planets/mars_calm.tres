@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="1_planet_def"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_planet_def")
+texture = ExtResource("2_texture")
+visual_diameter = 414.0
+radius = 192.0
+field_radius = 427.0
+gravity_strength = 1200.0
+angular_speed = 0.9

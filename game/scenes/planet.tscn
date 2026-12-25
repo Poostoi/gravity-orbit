@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bovtnx3ryr0in"]
+
+[ext_resource type="Script" uid="uid://de75atxjwcqeu" path="res://scripts/planet.gd" id="1_h8ms6"]
+[ext_resource type="Resource" uid="uid://bulclytpfa3m" path="res://resources/planets/earth.tres" id="2_ggt7d"]
+[ext_resource type="Texture2D" uid="uid://0r3p64xa2k30" path="res://assets/sprites/planet/earth-stylized-centered.png" id="2_h8ms6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f7ar8"]
+resource_local_to_scene = true
+radius = 192.00261
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8w1vo"]
+resource_local_to_scene = true
+radius = 427.05737
+
+[node name="Planet" type="Node2D" unique_id=136153241]
+script = ExtResource("1_h8ms6")
+definition = ExtResource("2_ggt7d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220712924]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_h8ms6")
+
+[node name="Surface" type="StaticBody2D" parent="." unique_id=656261263]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Surface" unique_id=437746329]
+shape = SubResource("CircleShape2D_f7ar8")
+
+[node name="GravityField" type="Area2D" parent="." unique_id=1740951957]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityField" unique_id=716301997]
+shape = SubResource("CircleShape2D_8w1vo")

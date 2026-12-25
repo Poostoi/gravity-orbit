@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_earth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_rose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/monochrome-storm-planet.png" id="tex_giant"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_ocean"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/pastel-gas-planet.png" id="tex_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_marble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/golden-honeycomb-planet.png" id="tex_finish"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_earth")
+visual_diameter = 312.00
+radius = 150.0
+field_radius = 710.0
+gravity_strength = 1500.0
+angular_speed = -1.7
+
+[sub_resource type="Resource" id="def_RouteA"]
+script = ExtResource("definition")
+texture = ExtResource("tex_rose")
+visual_diameter = 291.20
+radius = 140.0
+field_radius = 680.0
+gravity_strength = 1400.0
+angular_speed = 1.9
+
+[sub_resource type="Resource" id="def_BranchA"]
+script = ExtResource("definition")
+texture = ExtResource("tex_giant")
+visual_diameter = 488.80
+radius = 235.0
+field_radius = 760.0
+gravity_strength = 1920.0
+angular_speed = 0.7
+
+[sub_resource type="Resource" id="def_RouteB"]
+script = ExtResource("definition")
+texture = ExtResource("tex_ocean")
+visual_diameter = 301.60
+radius = 145.0
+field_radius = 680.0
+gravity_strength = 1400.0
+angular_speed = -2.1
+
+[sub_resource type="Resource" id="def_BranchB"]
+script = ExtResource("definition")
+texture = ExtResource("tex_light")
+visual_diameter = 239.20
+radius = 115.0
+field_radius = 500.0
+gravity_strength = 840.0
+angular_speed = 2.3
+
+[sub_resource type="Resource" id="def_RouteC"]
+script = ExtResource("definition")
+texture = ExtResource("tex_marble")
+visual_diameter = 332.80
+radius = 160.0
+field_radius = 740.0
+gravity_strength = 1550.0
+angular_speed = 1.8
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_finish")
+visual_diameter = 364.00
+radius = 175.0
+field_radius = 770.0
+gravity_strength = 1600.0
+angular_speed = -1.7
+
+[node name="Level02" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 2
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/BranchA"), NodePath("Planets/BranchB"), NodePath("Planets/RouteC")]
+metadata/_design_id = "L-02"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(500, 1250)
+definition = SubResource("def_Start")
+
+[node name="RouteA" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1300, 680)
+definition = SubResource("def_RouteA")
+
+[node name="BranchA" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2060, 110)
+definition = SubResource("def_BranchA")
+
+[node name="RouteB" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2860, 820)
+definition = SubResource("def_RouteB")
+
+[node name="BranchB" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1020, 1620)
+definition = SubResource("def_BranchB")
+
+[node name="RouteC" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4080, 240)
+definition = SubResource("def_RouteC")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(5450, -320)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(500, 1025)
+
+[editable path="Hero"]
