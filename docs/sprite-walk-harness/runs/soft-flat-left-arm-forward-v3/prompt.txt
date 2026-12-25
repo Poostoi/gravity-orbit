@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: experimental 8-frame game walk sprite sheet; not a final asset
+Primary request: one 4×2 sheet, cells 384×512, canvas 1536×1024. Eight full-body astronaut walk poses in exact phase order 0–3 top row and 4–7 bottom row.
+Input images: Image 1 locks the selected soft-illustrative-flat astronaut identity, costume and proportions. Image 2 is the mandatory pose guide for geometry, baseline, cell layout and screen-right profile. Never render guide labels or marker colors.
+Scene: uniform #00FF00 chroma-key background; no floor, shadows, text, grid, labels, borders or watermark.
+Style: exact Image 1, clean soft flat graphic forms with medium charcoal outlines.
+Non-negotiable foreground sequence: cell 0 right arm foreground; cell 1 right arm foreground; cell 2 both arms cross near the torso; cell 3 left arm foreground; cell 4 left arm foreground; cell 5 left arm foreground; cell 6 both arms cross near torso; cell 7 left arm foreground. In cells 3,4,5 the forward arm is specifically the anatomical LEFT arm, fully visible from shoulder to hand in front of the torso. Its glove and bare cuff must be visible. The RIGHT arm is rear and its rectangular control module stays with that rear arm only. A frame 3–5 with only the right arm visible is wrong.
+Leg sequence: 0 L contact, 1 L down, 2 R passing, 3 R pre-contact, 4 R contact, 5 R down, 6 L passing, 7 L pre-contact. The opposite arm-to-leg relationship must match this sequence.
+Constraints: every cell faces screen-right; exact same costume, helmet, backpack and scale; exactly two arms, two hands, two legs and two boots.
+Avoid: left-facing bottom row, duplicated top/bottom half, absent left foreground arm in cells 3–5, wrist module transferred to left arm, merged hands, extra limbs, guide colors.

@@ -1,0 +1,12 @@
+{
+  "run_id": "run-20260914T085927832224Z-p04",
+  "created_at": "20260914T085927832224Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_04_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T085927832224Z-p04/result.png",
+  "status": "superseded_before_generation",
+  "notes": "Superseded: user clarified that structural-flat, not the previous generated walk frame, is the main appearance reference."
+}

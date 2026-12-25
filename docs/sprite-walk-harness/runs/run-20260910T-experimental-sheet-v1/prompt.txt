@@ -1,0 +1,9 @@
+Use case: stylized-concept
+Asset type: experimental 8-frame 2D game walk-cycle contact sheet for later pose selection, not a final game spritesheet.
+Primary request: Create one clean 4 columns × 2 rows sheet with exactly eight distinct walk-cycle frames, left-to-right then top-to-bottom, corresponding to phases 0–7. The astronaut walks toward screen-right. Follow the pose-guide sheet exactly for limb geometry, ground contact, and the red/blue anatomical leg identities. Preserve the character identity only from the character reference: off-white and orange worn sci-fi spacesuit, large rectangular backpack behind torso, amber helmet visor, same right-facing side profile, proportions, and scale.
+Input images: Image 1 is CHARACTER REFERENCE — use only for astronaut identity, materials, palette, suit, helmet and backpack. Image 2 is POSE GUIDE CONTACT SHEET — use only for the exact eight pose geometries and sequencing; red is anatomical right, blue is anatomical left.
+Scene/backdrop: genuinely transparent background in every cell, with generous equal padding and a shared baseline.
+Style/medium: detailed hand-painted realistic 2D game-sprite illustration.
+Composition/framing: a strict regular 4×2 grid; one whole astronaut per cell; no overlap; identical character scale and ground anchor; no margins cropped.
+Constraints: phase 0 = left heel forward contact and right rear toe; phase 4 = right heel forward contact and left rear toe. Passing poses 2 and 6 have one support foot and the swing leg bent directly beneath the pelvis. Arms are opposite their forward leg. The second half must be side-swapped rather than repeated. Exactly two arms, two legs, two hands in every cell.
+Avoid: labels, numbers, text, watermark, scenery, shadows, extra limbs, three-quarter angle, pose repetition, standing pose, airborne pose in contact phases, opaque background.

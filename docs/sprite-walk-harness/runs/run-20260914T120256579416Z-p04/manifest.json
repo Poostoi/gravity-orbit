@@ -1,0 +1,15 @@
+{
+  "run_id": "run-20260914T120256579416Z-p04",
+  "created_at": "20260914T120256579416Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_04_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T120256579416Z-p04/result.png",
+  "status": "accept",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-1454f0ff-231c-426a-9b6b-ae7fc1f9ba38.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T120256579416Z-p04/result_raw.png",
+  "notes": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043e\u0434\u043e\u0431\u0440\u0438\u043b \u0442\u0440\u0435\u0442\u0438\u0439 \u0432\u0430\u0440\u0438\u0430\u043d\u0442 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u043e\u0439 \u0441\u0435\u0440\u0438\u0438 \u043a\u0430\u043a structural-flat \u043a\u0430\u0434\u0440 \u0444\u0430\u0437\u044b 4; \u043e\u043d \u0437\u0430\u043c\u0435\u043d\u044f\u0435\u0442 \u0440\u0430\u043d\u0435\u0435 \u0443\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u044b\u0439 \u043a\u0430\u0434\u0440 \u0438\u0437 \u0441\u0442\u0430\u0440\u043e\u0433\u043e \u0434\u0438\u0437\u0430\u0439\u043d\u0430.",
+  "failed_priorities": []
+}

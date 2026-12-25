@@ -1,0 +1,6 @@
+Use case: stylized-concept
+Asset type: one game-animation frame, final export canvas must be 384×512 pixels (3:4 portrait).
+Input images: Image 1 is the soft-flat astronaut character reference. Image 2 is the exact phase-4 pose and overlap guide at 384×512. Match Image 1 style and costume; copy Image 2 body geometry, screen-right facing and ground baseline. Do not render its labels, arrows or red/blue colours.
+Subject: full-body astronaut, phase 4 right contact: right leg forward heel contact, left leg rear toe contact. The left arm, from the hidden far shoulder, crosses visibly over the front of torso to screen-right; its elbow, forearm and hand are in front. The right arm begins at the visible near shoulder and stays behind the torso, toward the backpack.
+Style: exact soft illustrative flat reference; same helmet, backpack and body scale. Uniform #00FF00 background, no floor, text, label, shadow, border or watermark. Exactly two arms, two legs, two hands and two boots.
+Avoid: forward arm originating at visible near shoulder, hidden left arm, right arm across chest, changed profile direction, changed proportions, extra limbs.

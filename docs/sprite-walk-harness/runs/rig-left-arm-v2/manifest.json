@@ -1,0 +1,1 @@
+{"kind":"cutout-rig-component","component":"anatomical-left-arm-inner-medial-view","status":"generation-pending-review","character_reference":"../../character/hero_reference.png","parts_reference":"../rig-prototype-v1/parts-atlas.png","output":null,"required_tests":["joint rings edge-on","thumb on viewer-right","no outer patches or wrist display"]}

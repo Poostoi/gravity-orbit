@@ -7,14 +7,13 @@ const SCENES := [
 	preload("res://scenes/levels/level_04.tscn"),
 	preload("res://scenes/levels/level_05.tscn"),
 ]
-const COUNTS := [6, 7, 8, 8, 10]
+const COUNTS := [7, 8, 9, 8, 11]
 const LANTERN_COUNTS := [2, 3, 3, 3, 4]
 const STEP := 1.0 / 60.0
 const NEUTRAL_PLANET_TEXTURES := [
 	"res://assets/sprites/planet/mars-planet.png",
 	"res://assets/sprites/planet/rose-desert-planet.png",
 	"res://assets/sprites/planet/mineral-planet.png",
-	"res://assets/sprites/planet/marble-planet.png",
 	"res://assets/sprites/planet/copper-patina-planet.png",
 	"res://assets/sprites/planet/ocean-planet.png",
 ]
@@ -49,13 +48,8 @@ func _run() -> void:
 				var a := planets[i]
 				var b := planets[j]
 				_check(a.global_position.distance_to(b.global_position) > a.radius + b.radius + 150, "Surface separation")
-		if index == 2:
-			_test_rotation(level.planets.get_node("RouteC") as Planet)
-			var steady := level.start_planet
-			_check(is_zero_approx(steady.definition.reversal_rate), "Default rotation remains steady")
-			_check(is_equal_approx(steady.get_rotation_delta(0.25), steady.angular_speed * 0.25), "Steady rotation")
 		for planet in planets:
-			if planet == level.finish_planet:
+			if planet == level.finish_planet or planet.is_repulsor():
 				continue
 			_check(not _reachable(planet, planets, bounds).is_empty(), "Anti-softlock L%d from %s" % [index + 1, planet.name])
 		var first_hops := _reachable(level.start_planet, planets, bounds)
@@ -63,6 +57,10 @@ func _run() -> void:
 		for source: Planet in first_hops:
 			_check(not _can_reach(source, level.finish_planet, planets, bounds), "Two-hop finish L%d via %s" % [index + 1, source.name])
 		print("L%d first-hop candidates: %d" % [index + 1, first_hops.size()])
+		if index == 2:
+			await _test_fragile_planet(level)
+		if index == 3:
+			_test_repulsor_planet(level)
 		level.queue_free()
 		await process_frame
 	print("Level design tests: %s" % ("OK" if failures == 0 else "FAIL"))
@@ -147,32 +145,74 @@ func _simulate(source: Planet, planets: Array[Planet], bounds: Rect2, angle: flo
 		if cleared and dist_to_source <= surface_radius:
 			return source
 		for planet in planets:
-			if planet != source and position.distance_to(planet.global_position) <= planet.radius + 75.0:
+			if planet != source and not planet.is_repulsor() and position.distance_to(planet.global_position) <= planet.radius + 75.0:
 				return planet
 	return null
 
 
+func _test_fragile_planet(level: Level) -> void:
+	var fragile := level.planets.get_node("IceA") as Planet
+	_check(fragile != null and fragile.is_fragile(), "Fragile planet present")
+	if fragile == null:
+		return
+	var prev_checkpoint := level.current_planet
+	level.hero.hero_state = Hero.HeroState.FLYING
+	level.hero.departing_planet = null
+	var landed_ok := level.hero._land_on_planet(fragile, fragile.global_position + Vector2.UP * (fragile.radius + 75.0))
+	_check(landed_ok, "Hero can land on fragile planet")
+	_check(level.current_planet == prev_checkpoint, "Fragile planet must not become respawn checkpoint")
+	for step in roundi((fragile.definition.crumble_time + 0.2) * 60.0):
+		await physics_frame
+	_check(fragile.is_broken(), "Fragile planet crumbles after crumble_time")
+	_check(level.hero.current_surface_planet == null and level.hero.hero_state == Hero.HeroState.FLYING, "Hero detached when fragile planet crumbles")
+	for step in roundi((fragile.definition.respawn_time + 0.2) * 60.0):
+		await physics_frame
+	_check(not fragile.is_broken(), "Fragile planet respawns after respawn_time")
+
+
+func _test_repulsor_planet(level: Level) -> void:
+	var repulsor := level.planets.get_node("RepulsorA") as Planet
+	_check(repulsor != null and repulsor.is_repulsor(), "Repulsor planet present")
+	if repulsor == null:
+		return
+	var probe := repulsor.global_position + Vector2.RIGHT * (repulsor.radius + 40.0)
+	var force := repulsor.get_gravity_at(probe)
+	_check(force.dot(probe - repulsor.global_position) > 0.0, "Repulsor pushes outward")
+	level.hero.hero_state = Hero.HeroState.FLYING
+	level.hero.departing_planet = null
+	_check(not level.hero._land_on_planet(repulsor, probe), "Cannot land on repulsor")
+
+
 func _check_planet_archetype(level: Level, planet: Planet, level_num: int) -> void:
 	var def := planet.definition
-	var tex := def.texture.resource_path if def != null and def.texture != null else ""
 	var ctx := "L%d %s" % [level_num, planet.name]
+	if def == null:
+		_check(false, "Missing PlanetDef " + ctx)
+		return
+	var tex := def.texture.resource_path if def.texture != null else ""
+	var is_giant := def.radius >= 230.0 and def.gravity_strength >= 2000.0 and absf(def.angular_speed) <= 0.75
+	var is_light := def.gravity_strength <= 1000.0 and not planet.is_repulsor() and not planet.is_fragile()
 	if planet == level.start_planet:
 		_check(tex == "res://assets/sprites/planet/earth-stylized-centered.png", "Start archetype " + ctx)
 	elif planet == level.finish_planet:
-		_check(tex == "res://assets/sprites/planet/golden-honeycomb-planet.png", "Finish archetype " + ctx)
-	elif def.reversal_rate > 0.0:
-		_check(tex == "res://assets/sprites/planet/machine-planet.png", "Reversal archetype " + ctx)
-	elif def.radius >= 230.0 and def.gravity_strength >= 1900.0:
+		_check(tex == "res://assets/sprites/planet/marble-planet.png", "Finish archetype " + ctx)
+	elif planet.is_repulsor():
+		_check(tex == "res://assets/sprites/planet/amethyst-planet.png", "Repulsor archetype " + ctx)
+	elif planet.is_fragile():
+		_check(tex == "res://assets/sprites/planet/ice-planet.png", "Fragile archetype " + ctx)
+	elif is_giant:
 		_check(tex == "res://assets/sprites/planet/monochrome-storm-planet.png", "Giant archetype " + ctx)
-	elif def.gravity_strength <= 1050.0 and def.reversal_rate <= 0.0:
+	elif is_light:
 		_check(tex == "res://assets/sprites/planet/pastel-gas-planet.png", "Light archetype " + ctx)
 	else:
 		_check(NEUTRAL_PLANET_TEXTURES.has(tex), "Neutral archetype " + ctx)
-	if def.reversal_rate <= 0.0:
-		_check(tex != "res://assets/sprites/planet/machine-planet.png", "Machine texture only on reversal " + ctx)
-	if not (def.radius >= 230.0 and def.gravity_strength >= 1900.0):
+	if not planet.is_repulsor():
+		_check(tex != "res://assets/sprites/planet/amethyst-planet.png", "Amethyst texture only on repulsor " + ctx)
+	if not planet.is_fragile():
+		_check(tex != "res://assets/sprites/planet/ice-planet.png", "Ice texture only on fragile " + ctx)
+	if not is_giant:
 		_check(tex != "res://assets/sprites/planet/monochrome-storm-planet.png", "Giant texture only on giant " + ctx)
-	if not (def.gravity_strength <= 1050.0 and def.reversal_rate <= 0.0) or planet == level.start_planet or planet == level.finish_planet:
+	if not is_light or planet == level.start_planet or planet == level.finish_planet:
 		_check(tex != "res://assets/sprites/planet/pastel-gas-planet.png", "Light texture only on light " + ctx)
 
 

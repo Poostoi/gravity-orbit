@@ -1,0 +1,1 @@
+{"kind":"cutout-rig-component","component":"left-forearm-inner","status":"generation-pending-review","character_reference":"../../character/hero_reference.png","pose_guide":"../../pose-guides/rig-left-forearm-inner-v2.png","output":null,"single_change":"remove guide circles and keep pivots hidden inside compact fabric silhouette"}

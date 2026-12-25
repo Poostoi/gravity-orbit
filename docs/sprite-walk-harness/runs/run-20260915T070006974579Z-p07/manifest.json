@@ -1,0 +1,11 @@
+{
+  "run_id": "run-20260915T070006974579Z-p07",
+  "created_at": "20260915T070006974579Z",
+  "spec_version": 1,
+  "phase_id": 7,
+  "phase_name": "left up / pre-contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_07_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T070006974579Z-p07/result.png",
+  "status": "pending"
+}

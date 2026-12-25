@@ -1,0 +1,9 @@
+{
+  "kind": "user-authorized-component-isolation-sheet",
+  "test": "legs-only",
+  "style_reference": "../flat-style-exploration-v1/03-soft-illustrative-flat.png",
+  "pose_guide": "../../pose-guides/walk-sheet-guide-v1.png",
+  "status": "generated",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-1c471bf1-aa4d-4e1b-9ef9-a2a948c8d836.png",
+  "evaluation": "Control result: arm and hand pose is visually held while legs vary across cells. Component-isolation test passes at preview level; anatomical phase continuity still requires a dedicated P0 audit and this sheet is not eligible for assembly."
+}

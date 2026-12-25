@@ -1,0 +1,15 @@
+{
+  "run_id": "run-20260915T084511327991Z-p03",
+  "created_at": "20260915T084511327991Z",
+  "spec_version": 1,
+  "phase_id": 3,
+  "phase_name": "right up / pre-contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_03_v1.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T084511327991Z-p03/result_raw.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-8fb53112-ed04-496a-bb83-ef95c350bedd.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T084511327991Z-p03/result.png",
+  "status": "accept",
+  "notes": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u0443\u0442\u0432\u0435\u0440\u0434\u0438\u043b \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u0430 \u21161 \u0438\u0437 \u0442\u0440\u0451\u0445 \u043f\u043e\u043f\u044b\u0442\u043e\u043a \u0444\u0430\u0437\u044b 3.",
+  "failed_priorities": []
+}

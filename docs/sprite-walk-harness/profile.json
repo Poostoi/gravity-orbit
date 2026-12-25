@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "character_reference": "character/hero_structural_flat_v6_helmet_diagonal.png",
+  "approved_release": "releases/structural-flat-approved-20260917",
+  "direction": "screen-right",
+  "near_side": "anatomical right",
+  "far_side": "anatomical left",
+  "cell_size": [
+    384,
+    512
+  ],
+  "layout": [
+    4,
+    2
+  ],
+  "height_reference_phases": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "phases": {
+    "0": {
+      "source_run": "run-20260915T072348155177Z-p00",
+      "pose_guide": "pose-guides/photo_phases_00_03_strip_v1.png",
+      "prompt": "runs/run-20260915T072348155177Z-p00/prompt.txt",
+      "generation_blocked": true,
+      "warning": "Phase 0 was extracted from a four-cell sheet (543x724 cell, then resized). Its archived prompt is a SHEET prompt, not a single-pose template. Prepare a separate pose input before a new single-frame run; explicit repeat-run repeats the historical sheet."
+    },
+    "1": {
+      "source_run": "run-20260915T075425642750Z-p01",
+      "pose_guide": "pose-guides/photo_frame_01_v1.png",
+      "prompt": "runs/run-20260915T075425642750Z-p01/prompt.txt"
+    },
+    "2": {
+      "source_run": "run-20260915T081044850365Z-p02",
+      "pose_guide": "pose-guides/photo_frame_02_v1.png",
+      "prompt": "runs/run-20260915T081044850365Z-p02/prompt.txt",
+      "warning": "User retained original frame in approved sheet. Later repeats and foreground-arm experiments failed to reliably fix arm identity. Baseline prompt is historical, not a guaranteed solution."
+    },
+    "3": {
+      "source_run": "run-20260915T084511327991Z-p03",
+      "pose_guide": "pose-guides/photo_frame_03_v1.png",
+      "prompt": "runs/run-20260915T084511327991Z-p03/prompt.txt"
+    },
+    "4": {
+      "source_run": "run-20260914T120256579416Z-p04",
+      "pose_guide": "pose-guides/photo_frame_04_v1.png",
+      "prompt": "runs/run-20260914T120256579416Z-p04/prompt.txt"
+    },
+    "5": {
+      "source_run": "run-20260914T140142426894Z-p05",
+      "pose_guide": "pose-guides/photo_frame_05_v3.png",
+      "prompt": "runs/run-20260914T140142426894Z-p05/prompt.txt"
+    },
+    "6": {
+      "source_run": "run-20260914T141136692174Z-p06",
+      "pose_guide": "pose-guides/photo_frame_06_v2.png",
+      "prompt": "runs/run-20260914T141136692174Z-p06/prompt.txt"
+    },
+    "7": {
+      "source_run": "run-20260915T070007093650Z-p07",
+      "pose_guide": "pose-guides/photo_frame_07_v1.png",
+      "prompt": "runs/run-20260915T070007093650Z-p07/prompt.txt",
+      "warning": "Historical phase specification has an unresolved arm-direction inconsistency with phase 3/6. Preserve accepted artwork; audit specification before a new phase experiment."
+    }
+  }
+}

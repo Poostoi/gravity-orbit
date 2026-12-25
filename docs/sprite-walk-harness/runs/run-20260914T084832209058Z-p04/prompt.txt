@@ -1,0 +1,22 @@
+Asset: one isolated frame of a realistic 2D game walk-cycle sprite.
+
+Input roles:
+- CHARACTER_REFERENCE: identity, proportions, suit, backpack, materials and palette only.
+- POSE_GUIDE: exact limb geometry and ground relation. Red is anatomical RIGHT; blue is anatomical LEFT.
+
+Frame: 4 of 8 — right contact.
+Previous: R has moved forward while L remained support.
+Current legs: R is forward and first touches with heel; L is behind and touches with toe; weight transfer has not finished.
+Next: R accepts weight; L begins toe-off.
+Arms: L arm forward, R arm behind.
+Body: neutral height; two brief ground contacts.
+
+Visual arm-layer invariant: the astronaut's visible RIGHT-side sleeve with its MERCE and UESC patches swings backward toward the backpack at screen-left. It must not lead to the forward glove. The foreground arm is the far LEFT arm: its shoulder origin is hidden behind the upper torso; from its unpatched pale sleeve at the elbow, it crosses over the orange chest harness and abdomen to a glove in front of the belly. The foreground left sleeve has no MERCE or UESC patches. Render exactly two arms: the patched visible RIGHT arm is fully behind the torso.
+
+
+Priority: preserve limb identity and motion direction. Do not swap support and swing legs. Do not reinterpret this as a generic walking pose.
+
+Style invariants: final canvas is exactly 384×512 pixels with a transparent background. Every phase uses the same camera orientation: the astronaut always faces screen-right in strict side profile. A left/right phase swap changes only anatomical limb roles, never the facing direction. Do not mirror, flip or turn the character left. Keep the same astronaut identity, helmet, suit, backpack, proportions, scale and ground anchor; realistic hand-painted game sprite; simplify micro-details when needed for pose accuracy; one complete character fully inside the canvas.
+
+Reject conditions: R behind; L forward; repeat of phase 0 without side swap.
+Avoid text, watermark, extra limbs, cropped body, three-quarter view and unrequested objects.

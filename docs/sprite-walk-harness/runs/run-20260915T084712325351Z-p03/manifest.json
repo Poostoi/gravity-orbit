@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260915T084712325351Z-p03",
+  "created_at": "20260915T084712325351Z",
+  "spec_version": 1,
+  "phase_id": 3,
+  "phase_name": "right up / pre-contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_03_v1.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T084712325351Z-p03/result_raw.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-29a770f2-d335-458f-bdca-79e4b2639077.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T084712325351Z-p03/result.png",
+  "status": "pending_review",
+  "notes": "Attempt 2 of 3 with identical phase-3 inputs and prompt; mechanically resized to 384x512."
+}

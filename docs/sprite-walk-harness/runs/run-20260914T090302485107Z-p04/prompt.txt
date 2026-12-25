@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset: one isolated 2D game-sprite frame, phase 4 of an 8-frame walk cycle, target 384×512 pixels.
+
+Input 1 is the locked structural-flat appearance reference. Preserve its soft flat game-art identity: clean off-white and orange suit panels, bold dark outlines, round helmet, visor facing screen-right, compact rectangular backpack, simple readable equipment, limb proportions and green chroma-key background. Do not copy its standing arm or leg pose.
+
+Input 2 controls only the exact side-view walk pose. Copy the profile, stride width, foot contacts, both visible arms and neutral body height. Do not copy the woman, clothes, floor, background or camera style.
+
+Render phase 4 — right contact. Astronaut faces screen-right. Anatomical R boot is forward at screen-right and first touches with heel. Anatomical L boot is behind at screen-left and touches with toe. L arm swings forward at screen-right. R arm swings backward at screen-left. Both arms, hands, legs and boots must remain visibly distinct, following the two-arm silhouette in Input 2.
+
+Uniform #00FF00 chroma-key background. Strict side profile. No text, labels, grid, floor, shadow, watermark, extra limbs, cropped body, three-quarter view or mirrored character.

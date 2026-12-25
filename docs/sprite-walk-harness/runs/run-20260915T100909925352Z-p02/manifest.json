@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260915T100909925352Z-p02",
+  "created_at": "20260915T100909925352Z",
+  "spec_version": 1,
+  "phase_id": 2,
+  "phase_name": "right passing",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_02_v1.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T100909925352Z-p02/result_raw.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-d27fecef-b320-42ce-a48e-c80d64409aae.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T100909925352Z-p02/result.png",
+  "status": "pending_review",
+  "notes": "Attempt 2 of 3 with the previewed phase-2 inputs and unchanged prompt; mechanically resized to 384x512."
+}

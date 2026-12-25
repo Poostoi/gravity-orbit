@@ -1,0 +1,14 @@
+Use case: stylized-concept
+Asset type: one full-body side-view game sprite, target 384×512 pixels, 3:4 portrait.
+
+Input 1 — appearance only. Keep this astronaut's identity, soft-flat style, helmet, screen-right visor, backpack, proportions and orange/off-white costume. Do not copy its standing pose or its arm placement.
+
+Input 2 — joint geometry only. The red R shoulder is the visible near/right shoulder at screen-right of the torso and its arm travels backward to screen-left. The blue L shoulder is the far/left shoulder, slightly screen-left of the red shoulder; its arm travels forward to screen-right. Red R leg is the forward leg; blue L leg is the rear leg. Do not render red or blue guide colours.
+
+Input 3 — clean silhouette and overlap only. It is the exact phase-4 side profile: backpack left, visor right, R rear arm behind the torso, L foreground arm drawn over the torso.
+
+Input 4 — layer order only. From back to front: dark R rear arm, dark-grey backpack, light-grey torso/head, grey L rear leg, light R front leg, white L foreground arm. The white arm begins at the far-left shoulder, crosses the chest, and visibly covers the torso outline through elbow, forearm and hand.
+
+Render all four controls as one astronaut. Phase 4: right boot is forward in heel contact; left boot is behind on toe contact. The visible foreground arm must be the L arm from Inputs 2–4, not the arm connected to the visible R shoulder. Keep the R arm behind the torso. Uniform #00FF00 background. Exactly two arms, hands, legs and boots; no labels, guide colours, grid, floor, shadow, border or watermark.
+
+Reject conditions: front arm starts at visible R shoulder; L arm hidden; R arm crosses the torso; profile faces left; R and L legs swap; extra limbs; costume accessory used as a substitute for layer order.

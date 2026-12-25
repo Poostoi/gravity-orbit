@@ -5,21 +5,29 @@ const SAVE_PATH := "user://progress.json"
 
 
 static func load_progress(path: String = SAVE_PATH) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
+	var file_data := {}
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file == null:
+			push_error("ProgressStore: не удалось открыть файл прогресса")
+		else:
+			var data = JSON.parse_string(file.get_as_text())
+			file.close()
+			if typeof(data) != TYPE_DICTIONARY:
+				push_error("ProgressStore: файл прогресса повреждён")
+			else:
+				file_data = normalize_progress(data as Dictionary)
 
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error("ProgressStore: не удалось открыть файл прогресса")
-		return {}
+	if OS.has_feature("web") and path == SAVE_PATH:
+		var bridge := _get_platform_bridge()
+		if bridge != null:
+			var raw := str(bridge.load_local_progress_json())
+			if not raw.is_empty():
+				var web_parsed = JSON.parse_string(raw)
+				if typeof(web_parsed) == TYPE_DICTIONARY:
+					return merge_progress(file_data, web_parsed as Dictionary)
 
-	var data = JSON.parse_string(file.get_as_text())
-	file.close()
-	if typeof(data) != TYPE_DICTIONARY:
-		push_error("ProgressStore: файл прогресса повреждён")
-		return {}
-
-	return _normalize(data as Dictionary)
+	return file_data
 
 
 static func create_progress(first_level: int) -> Dictionary:
@@ -66,19 +74,90 @@ static func record_result(
 	return updated
 
 
-static func save_progress(progress: Dictionary, path: String = SAVE_PATH) -> bool:
+static func save_progress(progress: Dictionary, path: String = SAVE_PATH, sync_cloud: bool = true) -> bool:
+	var web_ok := false
+	if OS.has_feature("web") and path == SAVE_PATH:
+		var bridge := _get_platform_bridge()
+		if bridge != null:
+			web_ok = bool(bridge.save_local_progress_json(JSON.stringify(progress)))
+			if sync_cloud:
+				bridge.save_cloud_progress(progress)
+
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
-		push_error("ProgressStore: не удалось сохранить прогресс")
-		return false
+		if not web_ok:
+			push_error("ProgressStore: не удалось сохранить прогресс")
+		return web_ok
 
 	file.store_string(JSON.stringify(progress, "\t"))
 	var succeeded := file.get_error() == OK
 	file.close()
-	return succeeded
+	return succeeded or web_ok
 
 
-static func _normalize(data: Dictionary) -> Dictionary:
+static func merge_progress(primary: Dictionary, secondary: Dictionary) -> Dictionary:
+	if primary.is_empty() and secondary.is_empty():
+		return {}
+	if primary.is_empty():
+		return normalize_progress(secondary)
+	if secondary.is_empty():
+		return normalize_progress(primary)
+
+	var a := normalize_progress(primary)
+	var b := normalize_progress(secondary)
+	var merged := {
+		"version": maxi(int(a.get("version", 1)), int(b.get("version", 1))),
+		"unlocked_levels": [],
+		"scores": {},
+	}
+
+	var unlocked: Array = merged.unlocked_levels
+	for src in [a.get("unlocked_levels", []), b.get("unlocked_levels", [])]:
+		for value in src:
+			var number := int(value)
+			if number > 0 and not unlocked.has(number):
+				unlocked.append(number)
+	unlocked.sort()
+
+	var scores: Dictionary = merged.scores
+	var keys := {}
+	for k in (a.get("scores", {}) as Dictionary).keys():
+		keys[str(k)] = true
+	for k in (b.get("scores", {}) as Dictionary).keys():
+		keys[str(k)] = true
+
+	for key in keys.keys():
+		var sa: Dictionary = (a.scores as Dictionary).get(key, {})
+		var sb: Dictionary = (b.scores as Dictionary).get(key, {})
+		if sa.is_empty():
+			scores[key] = sb.duplicate(true)
+			continue
+		if sb.is_empty():
+			scores[key] = sa.duplicate(true)
+			continue
+
+		var max_score := maxi(int(sa.get("max_score", 0)), int(sb.get("max_score", 0)))
+		var best_score := maxi(int(sa.get("score", 0)), int(sb.get("score", 0)))
+		if max_score >= 0:
+			best_score = mini(best_score, max_score)
+		var entry := {
+			"score": best_score,
+			"max_score": max_score,
+		}
+		var best_time := -1.0
+		for candidate in [sa, sb]:
+			if candidate.has("best_time"):
+				var t := float(candidate.best_time)
+				if t >= 0.0 and (best_time < 0.0 or t < best_time):
+					best_time = t
+		if best_time >= 0.0:
+			entry["best_time"] = best_time
+		scores[key] = entry
+
+	return merged
+
+
+static func normalize_progress(data: Dictionary) -> Dictionary:
 	var normalized := {
 		"version": int(data.get("version", 1)),
 		"unlocked_levels": [],
@@ -110,3 +189,10 @@ static func _normalize(data: Dictionary) -> Dictionary:
 					normalized.scores[str(key)]["best_time"] = float(result.best_time)
 
 	return normalized
+
+
+static func _get_platform_bridge() -> Node:
+	var loop := Engine.get_main_loop() as SceneTree
+	if loop == null or loop.root == null:
+		return null
+	return loop.root.get_node_or_null("PlatformBridge")

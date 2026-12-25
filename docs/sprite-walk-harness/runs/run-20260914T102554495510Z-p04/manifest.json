@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260914T102554495510Z-p04",
+  "created_at": "20260914T102554495510Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v1.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_04_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T102554495510Z-p04/result.png",
+  "status": "pending_review",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-5ada4c0a-8184-4c82-83ac-defd84ac5ba2.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T102554495510Z-p04/result_raw.png",
+  "notes": "Three attempts using the role-separated prompt; mechanically resized to 384x512 for review."
+}

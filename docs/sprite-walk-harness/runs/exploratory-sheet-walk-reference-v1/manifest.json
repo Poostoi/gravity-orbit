@@ -1,0 +1,14 @@
+{
+  "run_id": "exploratory-sheet-walk-reference-v1",
+  "kind": "exploratory_sheet",
+  "status": "rejected_p0",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "motion_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/reference-images/side-walk-cycle-source.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/exploratory-sheet-walk-reference-v1/result.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-1018588e-24b8-4243-97bb-8dc0b3aa5da9.png",
+  "acceptance": "not eligible for accepted/; evaluate as exploratory only",
+  "evaluation": {
+    "P0": "fail",
+    "reason": "Only one near arm is visibly rendered in every cell, so arm opposition and anatomical side swap cannot be verified. The second row does not visibly establish the required opposite arm half-cycle."
+  }
+}

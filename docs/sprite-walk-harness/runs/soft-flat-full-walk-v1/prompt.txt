@@ -1,0 +1,9 @@
+Use case: stylized-concept
+Asset type: controlled experimental game-animation sprite sheet; not a final asset
+Primary request: Generate one 4×2 sheet of eight full-body side-profile walk poses, cell size 384×512, canvas 1536×1024. This experiment animates arms and legs together.
+Input images: Image 1 is the selected soft-illustrative-flat astronaut base reference. Image 2 is the mandatory 4×2 pose guide. Match Image 1 exactly for identity and style. Copy Image 2 geometry, order, baseline and facing; do not draw its anatomy colors or labels.
+Scene/backdrop: uniform #00FF00 chroma-key background; no floor, shadow, grid, labels, text, borders, or watermark.
+Subject and style: exactly the Image 1 astronaut, full screen-right profile, rounded graphic forms, medium charcoal outlines and clean flat colors.
+Constraints: keep costume, helmet, backpack and scale invariant. The rectangular wrist-control module remains only on the anatomical right forearm. Exactly two arms, two legs, two hands and two boots.
+Phase logic: 0 L front contact/R rear toe and R arm forward/L behind. 1 L support/R rear toe and R arm forward. 2 L support/R passing and arms crossing. 3 L support/R forward airborne and L arm forward/R behind. 4 R front contact/L rear toe and L arm forward/R behind. 5 R support/L rear toe and L arm forward. 6 R support/L passing and arms crossing. 7 R support/L forward airborne and L arm forward/R behind.
+Avoid: repeated first half in second row, left-facing character, changed anatomical sides, same-side arms and legs moving together, duplicate neighbouring poses, extra or missing limbs, guide colors or labels.

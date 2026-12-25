@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: experimental eight-frame walk-cycle sprite sheet for manual cutout and repair
+
+STYLE BIBLE — Hand-painted controlled-medium v1:
+Stylized hand-painted 2D game sprite, not photorealism. Broad opaque painted shapes, clean dark ink outline, controlled medium detail and a single upper-left light direction. Every material has one light plane and one shadow plane; fabric has at most three deliberate folds per segment. Fixed astronaut identity: off-white pressure suit, two broad orange longitudinal stripes, gunmetal joint rings and boots, rounded cream helmet with an amber visor, tall rectangular cream backpack with exactly two dark hoses. Proportions and silhouette remain constant in every image. Fixed asymmetry: anatomical RIGHT forearm carries one small rectangular gunmetal wrist-control module; anatomical LEFT forearm has only a plain dark cuff. It stays on the same anatomical side in every frame. Do not add readable text, logos, decals, numbers, scratches, dense buckles, random pouches, changing cable layouts, photorealistic fabric grain, shiny specular noise, extra armor plates or extra accessories. Simplify rather than inventing a detail.
+
+Input images: Image 1 is character identity and palette reference only. Image 2 is the mandatory 4-by-2 pose sheet: copy every cell's joint geometry, cell order, facing direction, scale and baseline exactly. In Image 2 red always means anatomical RIGHT and blue always means anatomical LEFT; do not transfer red or blue to the suit.
+
+Render the same astronaut walking toward screen-right in exactly eight distinct frames arranged 4 columns by 2 rows. Top row is phases 0, 1, 2, 3. Bottom row is phases 4, 5, 6, 7. The second row must change anatomical limb roles rather than repeat the first row. Follow Image 2 rather than inventing a generic walk. Arms oppose the legs. RIGHT remains the near visible chain and LEFT remains the far chain in every cell. Exactly two arms and two legs; no mirroring and no left-facing frame.
+
+Composition: landscape sheet, target 1536 by 1024, eight equal 384-by-512 cells; same character scale and ground baseline; generous green gap around every figure. Background is one uniform pure chroma green #00FF00 with no grid, floor, label, number, scenery or shadow.

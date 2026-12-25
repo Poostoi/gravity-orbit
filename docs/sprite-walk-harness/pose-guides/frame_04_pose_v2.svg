@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="512" viewBox="0 0 384 512">
+  <rect width="384" height="512" fill="#242424"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="216" cy="98" r="37"/>
+    <path d="M234 72 L270 98 L234 124"/>
+    <path d="M195 139 L195 337"/>
+    <path d="M182 337 L133 430 L105 455"/>
+    <path d="M208 337 L252 432 L285 455"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M209 181 L168 204 L132 270" stroke="#e53935" stroke-width="12"/>
+    <path d="M181 183 L212 220 L255 279" stroke="#1e88e5" stroke-width="12"/>
+    <path d="M182 337 L133 430 L105 455" stroke="#1e88e5" stroke-width="12"/>
+    <path d="M208 337 L252 432 L285 455" stroke="#e53935" stroke-width="12"/>
+  </g>
+  <g fill="#242424" stroke-width="4">
+    <circle cx="209" cy="181" r="8" stroke="#e53935"/><circle cx="181" cy="183" r="8" stroke="#1e88e5"/>
+    <circle cx="168" cy="204" r="8" stroke="#e53935"/><circle cx="132" cy="270" r="8" stroke="#e53935"/>
+    <circle cx="212" cy="220" r="8" stroke="#1e88e5"/><circle cx="255" cy="279" r="8" stroke="#1e88e5"/>
+  </g>
+</svg>

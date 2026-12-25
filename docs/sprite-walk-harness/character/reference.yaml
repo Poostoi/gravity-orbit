@@ -1,0 +1,13 @@
+{
+  "name": "astronaut-side-view",
+  "direction": "right",
+  "reference_image": "sprite-walk-harness/character/hero_reference.png",
+  "status": "ready",
+  "identity_rules": [
+    "off-white and orange structural-flat suit; use v6 image, not original realistic design",
+    "backpack design as in v6, including lower cylinder; no hoses, wrist screen or flashlight",
+    "same helmet, proportions and silhouette in every frame",
+    "micro-details may be simplified for pose accuracy"
+  ],
+  "source": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png"
+}

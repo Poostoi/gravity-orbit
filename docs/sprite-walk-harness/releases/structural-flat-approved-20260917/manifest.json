@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "approval": "User accepted final sheet on 2026-09-17: отлично, подходит",
+  "sheet_size": [
+    1536,
+    1024
+  ],
+  "cell_size": [
+    384,
+    512
+  ],
+  "columns": 4,
+  "rgba_sha256": "8257b5f8a4b298f00a73241b8197bc366e65659f2017a03fb459cd74a696d19e",
+  "sheet_sha256": "5d6e9edde3597e6394a7b91004618774c806044e141f6508e55d94dad93b85ba",
+  "rebuild_contract": "Exact reconstruction from frozen postprocessed tiles. Raw-to-tile historical transforms are documented, not claimed bit-reproducible across ImageMagick versions.",
+  "technical_checks": "Historical acceptance script auto-marked checks pass; these are not independent measurements.",
+  "frames": [
+    {
+      "phase_id": 0,
+      "file": "frames/frame_00.png",
+      "sha256": "edfcffd52e8479c314b56caa1601d8665d84c859e341699971485ee1bb79f7f6",
+      "position": [
+        0,
+        0
+      ],
+      "source_run": "run-20260915T072348155177Z-p00",
+      "user_approved": true
+    },
+    {
+      "phase_id": 1,
+      "file": "frames/frame_01.png",
+      "sha256": "e234386f766aa2e59b7cff0fac5953a13255beb4f074288bbfb9c5a5fc39494a",
+      "position": [
+        384,
+        0
+      ],
+      "source_run": "run-20260915T075425642750Z-p01",
+      "user_approved": true
+    },
+    {
+      "phase_id": 2,
+      "file": "frames/frame_02.png",
+      "sha256": "01663c0a420ba7220902f72692a66462c60ec9c64d0349c90bdb64f018048403",
+      "position": [
+        768,
+        0
+      ],
+      "source_run": "run-20260915T081044850365Z-p02",
+      "user_approved": true
+    },
+    {
+      "phase_id": 3,
+      "file": "frames/frame_03.png",
+      "sha256": "336c69260b6b5fec9db52e5925fb165952b61fc4dacc543c666aad3b272d5e75",
+      "position": [
+        1152,
+        0
+      ],
+      "source_run": "run-20260915T084511327991Z-p03",
+      "user_approved": true
+    },
+    {
+      "phase_id": 4,
+      "file": "frames/frame_04.png",
+      "sha256": "e9549ba632d73ab794f0095978cbfee44429f0f4f07453f4d7c4d6628b25f5d7",
+      "position": [
+        0,
+        512
+      ],
+      "source_run": "run-20260914T120256579416Z-p04",
+      "user_approved": true
+    },
+    {
+      "phase_id": 5,
+      "file": "frames/frame_05.png",
+      "sha256": "054edcca9ac8aedd0080dfc9feb7aff9647a653ff7f08ca4ab83f5787a03d901",
+      "position": [
+        384,
+        512
+      ],
+      "source_run": "run-20260914T140142426894Z-p05",
+      "user_approved": true
+    },
+    {
+      "phase_id": 6,
+      "file": "frames/frame_06.png",
+      "sha256": "de7c2a76f54b4b0cc87fd1dad93a166163cda099b40b2be0fb13b224c6f8a2ec",
+      "position": [
+        768,
+        512
+      ],
+      "source_run": "run-20260914T141136692174Z-p06",
+      "user_approved": true
+    },
+    {
+      "phase_id": 7,
+      "file": "frames/frame_07.png",
+      "sha256": "86c74f871f26e47d393a21c4fbc1b03581fbefd291db3b7be2ec80830142688d",
+      "position": [
+        1152,
+        512
+      ],
+      "source_run": "run-20260915T070007093650Z-p07",
+      "user_approved": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "user-authorized-component-isolation-sheet",
+  "test": "arms-and-legs",
+  "style_reference": "../flat-style-exploration-v1/03-soft-illustrative-flat.png",
+  "pose_guide": "../../pose-guides/walk-sheet-guide-v1.png",
+  "status": "generated-rejected",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-109de29c-66bf-48ed-9221-973b95d1960d.png",
+  "evaluation": "P1 reject: the entire bottom row visibly turns to screen-left, violating the invariant that every cell faces screen-right. Not eligible for acceptance or assembly."
+}

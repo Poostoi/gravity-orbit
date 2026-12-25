@@ -4,98 +4,111 @@
 [ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
 [ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
 [ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_earth"]
-[ext_resource type="Texture2D" path="res://assets/sprites/planet/pastel-gas-planet.png" id="tex_light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_mars"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/pastel-gas-planet.png" id="tex_light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_copper"]
 [ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_mineral"]
-[ext_resource type="Texture2D" path="res://assets/sprites/planet/golden-honeycomb-planet.png" id="tex_finish"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_finish"]
 
 [sub_resource type="Resource" id="def_Start"]
 script = ExtResource("definition")
 texture = ExtResource("tex_earth")
-visual_diameter = 322.40
+visual_diameter = 320.0
 radius = 155.0
-field_radius = 700.0
-gravity_strength = 1550.0
-angular_speed = 1.9
+field_radius = 400.0
+gravity_strength = 1500.0
+angular_speed = 1.7
 
 [sub_resource type="Resource" id="def_RouteA"]
 script = ExtResource("definition")
-texture = ExtResource("tex_light")
-visual_diameter = 249.60
-radius = 120.0
-field_radius = 625.0
-gravity_strength = 1020.0
+texture = ExtResource("tex_mars")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 385.0
+gravity_strength = 1450.0
 angular_speed = -1.6
 
 [sub_resource type="Resource" id="def_RouteB"]
 script = ExtResource("definition")
-texture = ExtResource("tex_mars")
-visual_diameter = 332.80
-radius = 160.0
-field_radius = 740.0
-gravity_strength = 1500.0
-angular_speed = 1.8
+texture = ExtResource("tex_light")
+visual_diameter = 220.0
+radius = 105.0
+field_radius = 275.0
+gravity_strength = 840.0
+angular_speed = 2.1
 
 [sub_resource type="Resource" id="def_RouteC"]
 script = ExtResource("definition")
 texture = ExtResource("tex_copper")
-visual_diameter = 364.00
-radius = 175.0
-field_radius = 760.0
-gravity_strength = 1550.0
-angular_speed = -1.6
+visual_diameter = 320.0
+radius = 155.0
+field_radius = 400.0
+gravity_strength = 1500.0
+angular_speed = -1.7
 
 [sub_resource type="Resource" id="def_Finish"]
 script = ExtResource("definition")
 texture = ExtResource("tex_finish")
-visual_diameter = 374.40
-radius = 180.0
-field_radius = 780.0
+visual_diameter = 360.0
+radius = 175.0
+field_radius = 435.0
 gravity_strength = 1600.0
-angular_speed = 1.5
+angular_speed = 1.4
 
 [sub_resource type="Resource" id="def_BranchA"]
 script = ExtResource("definition")
-texture = ExtResource("tex_mineral")
-visual_diameter = 239.20
-radius = 115.0
-field_radius = 700.0
-gravity_strength = 1500.0
+texture = ExtResource("tex_light")
+visual_diameter = 210.0
+radius = 100.0
+field_radius = 265.0
+gravity_strength = 820.0
 angular_speed = -2.2
+
+[sub_resource type="Resource" id="def_BranchB"]
+script = ExtResource("definition")
+texture = ExtResource("tex_mineral")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1420.0
+angular_speed = 1.9
 
 [node name="Level01" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
 level_number = 1
 start_planet = NodePath("Planets/Start")
 finish_planet = NodePath("Planets/Finish")
-lantern_planets = [NodePath("Planets/RouteA"), NodePath("Planets/BranchA")]
+lantern_planets = [NodePath("Planets/BranchA"), NodePath("Planets/BranchB")]
 metadata/_design_id = "L-01"
 
 [node name="Start" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(500, 1250)
+position = Vector2(500, 1200)
 definition = SubResource("def_Start")
 
 [node name="RouteA" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1220, 740)
+position = Vector2(1450, 1140)
 definition = SubResource("def_RouteA")
 
 [node name="RouteB" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2420, 320)
+position = Vector2(2750, 680)
 definition = SubResource("def_RouteB")
 
 [node name="RouteC" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3920, 980)
+position = Vector2(4650, 1020)
 definition = SubResource("def_RouteC")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(5380, 1520)
+position = Vector2(6250, 1100)
 definition = SubResource("def_Finish")
 
 [node name="BranchA" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(550, 2080)
+position = Vector2(1450, 1880)
 definition = SubResource("def_BranchA")
 
+[node name="BranchB" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4650, 1500)
+definition = SubResource("def_BranchB")
+
 [node name="Hero" parent="." index="5"]
-position = Vector2(500, 1020)
+position = Vector2(500, 970)
 
 [editable path="Hero"]

@@ -1,0 +1,15 @@
+{
+  "run_id": "run-20260915T074844431017Z-p01",
+  "created_at": "20260915T074844431017Z",
+  "spec_version": 1,
+  "phase_id": 1,
+  "phase_name": "left down / weight acceptance",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_01_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T074844431017Z-p01/result.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T074844431017Z-p01/result_raw.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-a728db8b-9178-40d3-aa0f-4ed200ee2192.png",
+  "status": "reject",
+  "notes": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043e\u0442\u043a\u043b\u043e\u043d\u0438\u043b \u0432\u0430\u0440\u0438\u0430\u043d\u0442: \u043f\u043e\u0437\u0430 \u0444\u0430\u0437\u044b 1 \u043d\u0435 \u043f\u043e\u0434\u0445\u043e\u0434\u0438\u0442. \u041a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u0443\u0440\u043e\u0432\u0435\u043d\u044c P0\u2013P3 \u043d\u0435 \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d \u0431\u0435\u0437 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0439 \u043e\u0446\u0435\u043d\u043a\u0438.",
+  "failed_priorities": []
+}

@@ -1,0 +1,9 @@
+Asset: one isolated 2D game-sprite frame, phase 4 of an 8-frame walk cycle, exactly 384×512 pixels.
+
+Input 1 is an arm-neutral crop of the locked structural-flat astronaut. It controls only the visual design: round helmet with a screen-right visor, compact rectangular backpack, torso panel shapes, off-white and orange palette, bold dark contours and simplified equipment style. It contains no arm or leg pose. Do not infer or copy arm placement, arm visibility, hand visibility, or wrist-device placement from Input 1.
+
+Input 2 is the sole authority for all limb geometry. Copy its strict screen-right side profile, its two distinct arms, stride width, two hands and foot contacts. Do not copy the woman, her clothes, floor, grey background or photographic style.
+
+Frame 4 — right contact. The R boot is forward at screen-right and makes heel contact. The L boot is rear at screen-left and makes toe contact. L arm swings forward to screen-right. R arm swings backward to screen-left. Render both guide arms as separately readable from shoulder to hand; do not merge, hide or swap them behind the torso or backpack. If a wrist device is present, it belongs on the backward screen-left R arm only; it must never determine the arm pose.
+
+The astronaut always faces screen-right in strict side profile; never mirror or flip the character. Keep one complete astronaut inside the canvas, with the same scale and ground anchor as the guide. Use a uniform opaque #00FF00 chroma-key background, no transparency. Structural-flat 2D game-sprite rendering, not realistic or hand-painted. Avoid text, labels, watermarks, extra limbs, cropped body, three-quarter view and extra objects.

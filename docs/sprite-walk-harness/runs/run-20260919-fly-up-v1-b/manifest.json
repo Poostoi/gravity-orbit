@@ -1,0 +1,26 @@
+{
+  "run_id": "run-20260919-fly-up-v1-b",
+  "task_id": "fly-up-v1",
+  "status": "not_selected",
+  "attempt": 2,
+  "input_roles": {
+    "inputs/character-reference.png": "CHARACTER_REFERENCE",
+    "inputs/pose-guide.png": "POSE_GUIDE"
+  },
+  "input_sha256": {
+    "inputs/character-reference.png": "6f060b6e1734177b06fdc537904c7553419c726457d4eb171e7049c1906692ee",
+    "inputs/pose-guide.png": "9c288f99c0abb60e3cc279332bdeeb09c4da77266644927844a4178838d6c8bb"
+  },
+  "prompt": "prompt.txt",
+  "prompt_sha256": "a0b70645ed29fd4d25a9996f24c25bec0f341df9ac3ca3b6d9e167945dfa2203",
+  "result": {
+    "path": "result.png",
+    "sha256": "b150f5ffb009cd2ef1adcd90f0ab95764bc03fa26d31ffe3cb4399b812d639f7",
+    "width": 1086,
+    "height": 1448,
+    "format": "PNG RGBA",
+    "alpha_min": 0,
+    "alpha_max": 1,
+    "processing": "none"
+  }
+}

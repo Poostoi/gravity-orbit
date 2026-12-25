@@ -1,0 +1,24 @@
+Input 1: structural-flat astronaut reference. Preserve character design and visual style only.
+
+Input 2: photo strip for phases 0 to 3. Copy the four side-view walk poses from left to right.
+
+Generate one horizontal sprite strip of four cells. Each cell is 384×512. Astronaut always faces screen-right.
+
+Cell 1 — phase 0, left contact:
+L leg forward at heel contact; R leg back at toe contact.
+R arm forward; L arm behind.
+
+Cell 2 — phase 1, left down:
+L leg front, flat, bent and weight-bearing; R leg back, leaving from toe.
+R arm forward; L arm behind.
+
+Cell 3 — phase 2, right passing:
+L leg is sole support under the pelvis; R leg is bent and passes forward without ground contact.
+L arm slightly forward; R arm slightly behind.
+
+Cell 4 — phase 3, right up / pre-contact:
+L leg remains rear support; R leg is forward, above ground and prepares heel contact.
+L arm forward; R arm behind.
+
+Exactly two arms and two legs in every cell. No extra arm, hand, glove or limb.
+Uniform green chroma-key background. No text, labels, grid, floor, shadows or watermark.

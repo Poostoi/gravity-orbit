@@ -1,0 +1,1 @@
+{"kind":"cutout-rig-component","component":"anatomical-left-arm-inner-medial-view","status":"rejected","character_reference":"../../character/hero_reference.png","parts_reference":"../rig-prototype-v1/parts-atlas.png","output":"result.png","note":"Rejected: oblique tube openings instead of side profile; palm anatomy is right-handed because thumb is on viewer-left."}

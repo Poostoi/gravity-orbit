@@ -1,0 +1,11 @@
+{
+  "run_id": "run-20260911T064041067652Z-p01",
+  "created_at": "20260911T064041067652Z",
+  "spec_version": 1,
+  "phase_id": 1,
+  "phase_name": "left down / weight acceptance",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/frame_01.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260911T064041067652Z-p01/result.png",
+  "status": "pending"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sprite Walk Harness"
+  short_description: "Покадровая генерация и проверка walk-cycle"
+  default_prompt: "Используй $sprite-walk-harness для подготовки и проверки следующего кадра ходьбы."

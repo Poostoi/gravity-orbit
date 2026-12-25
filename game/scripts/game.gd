@@ -13,9 +13,15 @@ var current_level: Level
 
 func _ready() -> void:
 	level_select.level_selected.connect(_start_level)
+	var bridge := _platform()
+	if bridge != null:
+		bridge.cloud_progress_loaded.connect(_on_cloud_progress_loaded)
+
 	levels = LevelCatalogScript.discover()
 	if not levels.has(1):
 		level_select.show_error("Не найдена сцена уровня №1")
+		if bridge != null:
+			bridge.game_ready()
 		return
 
 	progress = ProgressStoreScript.load_progress(progress_path)
@@ -23,10 +29,13 @@ func _ready() -> void:
 		progress = ProgressStoreScript.create_progress(1)
 		ProgressStoreScript.save_progress(progress, progress_path)
 		_start_level(1)
-		return
+	else:
+		_reconcile_progress()
+		_start_level(_get_latest_unlocked_level())
 
-	_reconcile_progress()
-	_start_level(_get_latest_unlocked_level())
+	if bridge != null:
+		bridge.game_ready()
+		bridge.request_cloud_progress()
 
 
 func _start_level(level_number: int) -> void:
@@ -49,9 +58,15 @@ func _start_level(level_number: int) -> void:
 	current_level.selection_requested.connect(_show_level_select)
 	level_select.hide()
 	add_child(current_level)
+	var bridge := _platform()
+	if bridge != null:
+		bridge.gameplay_start()
 
 
 func _on_level_completed(score: int, max_score: int, level_number: int) -> void:
+	var bridge := _platform()
+	if bridge != null:
+		bridge.gameplay_stop()
 	if current_level != null:
 		current_level.stop_music()
 	var next_level := _get_next_level(level_number)
@@ -86,7 +101,27 @@ func _show_level_select() -> void:
 		current_level.queue_free()
 		current_level = null
 	get_tree().paused = false
+	var bridge := _platform()
+	if bridge != null:
+		bridge.gameplay_stop()
 	level_select.show_progress(levels, progress, focus_level)
+
+
+func _platform() -> Node:
+	return get_node_or_null("/root/PlatformBridge")
+
+
+func _on_cloud_progress_loaded(cloud_data: Dictionary) -> void:
+	if cloud_data.is_empty():
+		return
+	var merged := ProgressStoreScript.merge_progress(progress, cloud_data)
+	if merged == progress:
+		return
+	progress = merged
+	_reconcile_progress()
+	ProgressStoreScript.save_progress(progress, progress_path, false)
+	if level_select.visible:
+		level_select.show_progress(levels, progress, _get_latest_unlocked_level())
 
 
 func _get_next_level(level_number: int) -> int:

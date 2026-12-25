@@ -1,0 +1,20 @@
+Use case: stylized-concept
+Asset type: repair-sheet for an 8-frame 2D game walk cycle.
+
+Create a 1536×1024 image divided into an exact 4 columns × 2 rows grid. Every cell is exactly 384×512 pixels and contains one complete astronaut at the same scale and shared baseline. The astronaut always faces screen-right in strict side profile. The whole sheet has one flat chroma-green #00FF00 background, no checkerboard and no text.
+
+Input images:
+- CHARACTER_REFERENCE: identity, worn off-white/orange astronaut suit, helmet, amber visor, backpack, proportions and materials only.
+- POSE_GUIDE_CONTACT_SHEET: exact pose geometry, phase order, ground relation and anatomical identities. Red is anatomical RIGHT; blue is anatomical LEFT.
+
+Render phases left-to-right, then top-to-bottom:
+- Cell 0: left contact. L heel forward; R rear toe. R arm forward; L arm behind.
+- Cell 1: left down. L flat, bent and sole support below pelvis; R remains behind on toe. R arm forward; L arm behind.
+- Cell 2: right passing. L is sole support below pelvis; R is bent and passes directly beneath pelvis, not forward and not a high kick. L arm slightly forward; R arm slightly behind.
+- Cell 3: right up/pre-contact. L supports behind pelvis; R is forward and raised, preparing heel contact. L arm forward; R arm behind.
+- Cell 4: right contact. R heel forward; L rear toe. L arm forward; R arm behind.
+- Cell 5: right down. R flat, bent and sole support below pelvis; L remains behind on toe. L arm forward; R arm behind.
+- Cell 6: left passing. R is sole support below pelvis; L is bent and passes directly beneath pelvis, not forward and not a high kick. R arm slightly forward; L arm slightly behind.
+- Cell 7: left up/pre-contact. R supports behind pelvis; L is forward and raised, preparing heel contact. R arm forward; L arm behind.
+
+Hard rules: anatomical left/right never swaps; second half is side-swapped, not repeated; a support foot cannot change without contact; arms always oppose the forward leg. Do not mirror, flip or turn the astronaut left. Do not make duplicate poses. Avoid scenery, shadows, labels, watermark, extra limbs, cropped bodies, three-quarter view and opaque checkerboard backgrounds.

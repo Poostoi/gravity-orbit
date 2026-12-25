@@ -1,0 +1,15 @@
+{
+  "run_id": "run-20260911T123905223761Z-p04",
+  "created_at": "20260911T123905223761Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/layered_frame_04.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260911T123905223761Z-p04/result.png",
+  "status": "reject",
+  "failed_priorities": [
+    "P1"
+  ],
+  "notes": "User: leg pose and arm direction are correct, but the forward arm still reads as the right arm merely moved behind the torso; anatomical left-arm identity is not established."
+}

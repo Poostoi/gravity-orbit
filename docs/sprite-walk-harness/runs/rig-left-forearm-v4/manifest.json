@@ -1,0 +1,1 @@
+{"kind":"cutout-rig-component-edit","component":"left-forearm-inner","status":"generation-pending-review","edit_target":"../rig-left-forearm-v3/result.png","pose_guide":"../../pose-guides/rig-left-forearm-inner.png","character_reference":"../../character/hero_reference.png","output":null,"single_change":"shorten elbow-to-wrist pivot distance by 35 percent"}

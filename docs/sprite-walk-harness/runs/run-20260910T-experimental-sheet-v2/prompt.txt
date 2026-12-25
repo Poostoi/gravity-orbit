@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: diagnostic 8-frame game walk-cycle contact sheet for pose selection.
+Primary request: Create exactly 8 distinct frames in a clean 4 columns × 2 rows grid, ordered 0,1,2,3 on the top row and 4,5,6,7 on the bottom row. This is a right-facing walk cycle.
+Input images: Image 1 is CHARACTER REFERENCE; use it only for the astronaut identity, off-white/orange worn suit, helmet, amber visor, rectangular backpack and proportions. Image 2 is POSE GUIDE CONTACT SHEET; use it only for exact limb geometry, ground contact and sequence. Red is anatomical right, blue is anatomical left.
+Scene/backdrop: a single uniform flat chroma green #00FF00 background, no grid or checkerboard.
+Style/medium: detailed hand-painted realistic 2D game sprites.
+Composition/framing: one complete astronaut in every equal grid cell, no overlap or crop, exactly the same scale, camera, lighting, and baseline in every cell.
+Hard orientation rule: ALL EIGHT astronauts face screen-right in strict side profile. Frames 4–7 must also face screen-right. Never mirror, flip, rotate, or turn the astronaut left. The second half changes only anatomical right/left limb roles, never camera or facing direction.
+Pose sequence: 0 left heel forward contact / right rear toe; 1 left weight acceptance; 2 right leg passing directly beneath pelvis with left as sole support; 3 right forward raised pre-contact; 4 right heel forward contact / left rear toe; 5 right weight acceptance; 6 left leg passing directly beneath pelvis with right as sole support; 7 left forward raised pre-contact. Arms stay opposite the forward leg.
+Constraints: the 8 frames must visibly differ and progress continuously; no repeated poses. Exactly two arms, two legs and two hands per astronaut.
+Avoid: text, labels, watermark, scenery, shadows, checkerboard, transparent-preview pattern, extra limbs, three-quarter view, left-facing astronaut, mirrored bottom row, standing pose, generic march, high-kick passing pose.

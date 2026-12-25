@@ -1,0 +1,9 @@
+{
+  "kind": "user-authorized-component-isolation-sheet",
+  "test": "arms-only",
+  "style_reference": "../flat-style-exploration-v1/03-soft-illustrative-flat.png",
+  "pose_guide": "../../pose-guides/walk-sheet-guide-v1.png",
+  "status": "generated",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-4bdd2318-abeb-46f5-8818-1bc4e33cee59.png",
+  "evaluation": "Control result: legs and boots are visually held in a common standing pose while arm positions vary. Component-isolation test passes at preview level; not a walk cycle and not eligible for assembly."
+}

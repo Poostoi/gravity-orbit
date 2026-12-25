@@ -1,0 +1,22 @@
+Use case: stylized-concept
+Asset type: exploratory 8-frame side-view game walk-cycle sprite sheet.
+
+Input 1 controls only astronaut identity: off-white and orange space suit, round helmet, right-facing visor, large backpack, side profile, materials and proportions. Simplify tiny costume details into readable hand-painted game-sprite shapes.
+
+Input 2 controls only the walk-cycle rhythm, profile view, limb arcs, spacing and eight-pose progression. Do not copy the woman, clothes, floor, background or camera style.
+
+Generate one clean 4 columns × 2 rows sprite sheet, 1536×1024 pixels. Every cell is 384×512 pixels. The astronaut always faces screen-right. Uniform #00FF00 chroma-key background in every cell. No ground, shadows, labels, frame numbers, borders, text or watermark.
+
+Row 1, left to right:
+0: L heel-contact forward; R rear toe-contact; R arm forward, L arm back.
+1: L accepts weight; R begins toe-off; R arm forward, L arm back.
+2: L supports under pelvis; R passes forward; L arm crosses forward, R arm crosses backward.
+3: L supports; R is forward above ground before contact; L arm forward, R arm back.
+
+Row 2, left to right:
+4: R heel-contact forward; L rear toe-contact; L arm forward, R arm back.
+5: R accepts weight; L begins toe-off; L arm forward, R arm back.
+6: R supports under pelvis; L passes forward; R arm crosses forward, L arm crosses backward.
+7: R supports; L is forward above ground before contact; R arm forward, L arm back.
+
+Keep anatomical R and L consistent across all eight cells. Exactly two arms, two legs, two gloves and two boots per cell. The second row must be the opposite half of the first, never a repeated copy.

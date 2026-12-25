@@ -61,6 +61,7 @@ const BTN_RECTS := {
 @onready var best_label: Label = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row/BestText/BestLabel
 @onready var best_value: Label = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/StatsBox/MetricsRow/BestCard/Margin/Row/BestText/BestValue
 @onready var next_button: Button = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox/Next
+@onready var revive_button: Button = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox/Revive
 @onready var retry_button: Button = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox/Retry
 @onready var select_button: Button = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox/Select
 @onready var hero: Hero = get_node_or_null(hero_path) as Hero
@@ -68,6 +69,7 @@ const BTN_RECTS := {
 
 var pause_open := false
 var result_open := false
+var _revive_in_progress := false
 
 var _heart_full_tex: AtlasTexture
 var _heart_empty_tex: AtlasTexture
@@ -96,6 +98,7 @@ func _ready() -> void:
 	level.game_over.connect(_show_game_over)
 	level.level_completed.connect(_show_completion)
 	retry_button.pressed.connect(_restart_level)
+	revive_button.pressed.connect(_on_revive_pressed)
 	next_button.pressed.connect(func(): level.next_requested.emit())
 	select_button.pressed.connect(func(): level.selection_requested.emit())
 	pause_select_button.pressed.connect(func(): level.selection_requested.emit())
@@ -184,7 +187,7 @@ func _input(event: InputEvent) -> void:
 		_restart_level()
 		return
 
-	if result_open and level.is_game_over and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+	if result_open and level.is_game_over and not _revive_in_progress and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
 		get_viewport().set_input_as_handled()
 		_restart_level()
 
@@ -215,6 +218,12 @@ func _set_pause(value: bool) -> void:
 	pause_center.visible = value
 	pause_overlay.visible = value
 	get_tree().paused = value
+	var bridge := _platform()
+	if bridge != null:
+		if value:
+			bridge.gameplay_stop()
+		else:
+			bridge.gameplay_start()
 	if value:
 		pause_select_button.grab_focus()
 
@@ -300,9 +309,17 @@ func _show_result(title: String, completed: bool) -> void:
 	victory_emblem.visible = completed
 	stats_box.visible = completed
 	next_button.visible = completed and level.has_next_level
+	var show_revive := (not completed) and level.can_revive() and _is_rewarded_available()
+	revive_button.visible = show_revive
+	revive_button.disabled = false
+	retry_button.disabled = false
+	select_button.disabled = false
 	result_center.show()
 	pause_overlay.visible = true
 	get_tree().paused = true
+	var bridge := _platform()
+	if bridge != null:
+		bridge.gameplay_stop()
 
 	var accent := Color("f2be54") if completed else Color("f08f9c")
 	result_title.add_theme_color_override("font_color", accent)
@@ -311,9 +328,19 @@ func _show_result(title: String, completed: bool) -> void:
 		_frame_style(PANEL_VICTORY_RECT if completed else PANEL_DEFEAT_RECT, 18, 0, 0)
 	)
 
-	var primary := next_button if next_button.visible else (select_button if completed else retry_button)
-	var primary_kind := "primary" if completed else "defeat"
-	for button in [next_button, retry_button, select_button]:
+	var primary: Button
+	var primary_kind: String
+	if show_revive:
+		primary = revive_button
+		primary_kind = "primary"
+	elif completed:
+		primary = next_button if next_button.visible else select_button
+		primary_kind = "primary"
+	else:
+		primary = retry_button
+		primary_kind = "defeat"
+
+	for button in [next_button, revive_button, retry_button, select_button]:
 		_style_button(button, primary_kind if button == primary else "secondary")
 	primary.grab_focus()
 
@@ -333,3 +360,45 @@ func _style_button(button: Button, kind: String) -> void:
 
 func _restart_level() -> void:
 	level.restart_requested.emit()
+
+
+func _platform() -> Node:
+	return get_node_or_null("/root/PlatformBridge")
+
+
+func _is_rewarded_available() -> bool:
+	var bridge := _platform()
+	return bridge != null and bool(bridge.is_rewarded_available())
+
+
+func _on_revive_pressed() -> void:
+	if _revive_in_progress or not level.can_revive():
+		return
+	var bridge := _platform()
+	if bridge == null:
+		return
+
+	_revive_in_progress = true
+	revive_button.disabled = true
+	retry_button.disabled = true
+	select_button.disabled = true
+
+	var rewarded := bool(await bridge.show_rewarded("revive"))
+
+	_revive_in_progress = false
+	revive_button.disabled = false
+	retry_button.disabled = false
+	select_button.disabled = false
+
+	if rewarded and level.revive():
+		result_open = false
+		result_center.hide()
+		pause_overlay.visible = false
+		charge_bar.visible = true
+		get_tree().paused = false
+		bridge.gameplay_start()
+		return
+
+	if not _is_rewarded_available():
+		revive_button.visible = false
+		retry_button.grab_focus()

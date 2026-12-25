@@ -1,0 +1,15 @@
+{
+  "run_id": "run-20260911T123428862690Z-p04",
+  "created_at": "20260911T123428862690Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/layered_frame_04.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260911T123428862690Z-p04/result.png",
+  "status": "reject",
+  "failed_priorities": [
+    "P1"
+  ],
+  "notes": "User confirmed: right leg forward requires arm reversal; generated frame kept the visible right-side arm forward and left arm near backpack."
+}

@@ -1,0 +1,12 @@
+Use case: stylized-concept
+Asset type: modular 2D cutout-rig body-part atlas for a realistic side-view game sprite
+Primary request: create three separate pieces of the astronaut's anatomical LEFT arm, seen from the INNER / MEDIAL surface: upper arm, forearm, left hand.
+Input images: Image 1 fixes character, suit, palette and lighting. Image 2 fixes modular rendering quality and approximate scale only; its arm is a right-arm outer view and must not be copied or mirrored.
+Scene/backdrop: genuine transparent background.
+Subject and layout: exactly three disconnected parts in one horizontal row. Each part is upright with its long bone axis perfectly vertical. Part 1 upper arm from shoulder to elbow. Part 2 forearm from elbow to wrist. Part 3 left hand from wrist to fingertips. Large transparent gaps separate them.
+View test: strict orthographic side view, never looking into a sleeve or socket. Every shoulder, elbow and wrist ring is EDGE-ON and reads as a narrow horizontal metal band across the limb. No circular or elliptical hollow openings facing the camera. Both endpoints lie on one straight vertical centerline.
+Inner-side costume test: soft orange and off-white fabric on the medial upper arm, without shoulder cap, patch or badge. Medial forearm has fabric and a slim cuff, without screen, keypad or outer gauntlet panel.
+Left-hand anatomy test: show the PALM of an anatomical LEFT glove toward the viewer, fingers together and down. The thumb must visibly project on the VIEWER-RIGHT side of the palm. Four fingers plus one thumb only. Palm padding is visible; no fingernails.
+Style/medium: realistic hand-painted 2D game sprite matching the worn off-white/orange pressure suit and dark grey glove; crisp clean silhouette; consistent upper-left light.
+Constraints: three parts only; no body; no assembled arm; no perspective shortening; generous hidden overlap beyond each joint for rotation; compatible thickness and scale across parts.
+Avoid: right hand, thumb on viewer-left, outer-arm view, shoulder armor, shoulder patches, wrist computer, circular holes facing camera, diagonal pieces, bent upper-arm silhouette, labels, text, guides, grid, watermark, green background, cast shadows.

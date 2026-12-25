@@ -1,0 +1,21 @@
+{
+  "run_id": "run-20260914T085346107107Z-p04",
+  "created_at": "20260914T085346107107Z",
+  "spec_version": 1,
+  "phase_id": 4,
+  "phase_name": "right contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_04_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T085346107107Z-p04/result.png",
+  "status": "accept",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-59cbc75f-2b5d-4a2f-8a9b-95bb49612fa5.png",
+  "evaluation": {
+    "P0": "fail",
+    "observed": "Front screen-right boot reads as heel contact, but rear screen-left boot also reads as heel-down rather than toe contact.",
+    "P1": "not evaluated",
+    "P2": "not evaluated",
+    "P3": "not evaluated"
+  },
+  "failed_priorities": [],
+  "notes": "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043b: \u043f\u043e\u0437\u0430 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0444\u043e\u0442\u043e-reference; \u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0440\u0443\u043a \u0438 \u043d\u043e\u0433 \u0444\u0430\u0437\u044b 4 \u0432\u0435\u0440\u043d\u043e\u0435."
+}

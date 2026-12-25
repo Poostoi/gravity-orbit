@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260915T075425754051Z-p01",
+  "created_at": "20260915T075425754051Z",
+  "spec_version": 1,
+  "phase_id": 1,
+  "phase_name": "left down / weight acceptance",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_01_v1.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T075425754051Z-p01/result.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260915T075425754051Z-p01/result_raw.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-efd58e6e-d738-48aa-9365-f956ba12ef20.png",
+  "status": "pending_review",
+  "notes": "One of three identical-prompt phase 1 attempts; mechanically resized to 384x512."
+}

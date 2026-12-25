@@ -4,6 +4,7 @@ extends Node2D
 const FIELD_SHADER := preload("res://shaders/gravity_field.gdshader")
 const NORMAL_COLOR := Color("#78dce8")
 const HEAVY_COLOR := Color("#f2be54")
+const REPULSOR_COLOR := Color("#f06595")
 
 var _entries: Array[Dictionary] = []
 
@@ -23,10 +24,11 @@ func setup(planet_nodes: Array[Planet]) -> void:
 		if field_radius <= planet.radius + 10.0:
 			continue
 
+		var is_rep := planet.is_repulsor()
 		var g := planet.gravity_strength
-		var tier := 0 if g < 1200.0 else (1 if g <= 1900.0 else 2)
+		var tier := 2 if is_rep else (0 if g < 1200.0 else (1 if g <= 1900.0 else 2))
 		var tier_f := float(tier) * 0.5
-		var color := HEAVY_COLOR if tier == 2 else NORMAL_COLOR
+		var color := REPULSOR_COLOR if is_rep else (HEAVY_COLOR if tier == 2 else NORMAL_COLOR)
 
 		var rect := ColorRect.new()
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -44,6 +46,8 @@ func setup(planet_nodes: Array[Planet]) -> void:
 
 		_entries.append({
 			"planet": planet,
+			"rect": rect,
+			"is_repulsor": is_rep,
 			"field_radius": field_radius,
 			"strength_tier": tier,
 			"material": mat,
@@ -66,6 +70,13 @@ func update_reactivity(hero: Hero, delta: float) -> void:
 	for entry in _entries:
 		var planet: Planet = entry["planet"]
 		if not is_instance_valid(planet):
+			continue
+		var rect: ColorRect = entry["rect"]
+		var broken := planet.is_broken()
+		if rect.visible == broken:
+			rect.visible = not broken
+			needs_redraw = true
+		if broken:
 			continue
 
 		var is_current := planet == current_planet
@@ -100,13 +111,16 @@ func _draw() -> void:
 		if visibility <= 0.003:
 			continue
 		var planet: Planet = entry["planet"]
-		if not is_instance_valid(planet):
+		if not is_instance_valid(planet) or planet.is_broken():
 			continue
 
 		var center := to_local(planet.global_position)
 		var field_radius: float = entry["field_radius"]
 		var tier: int = entry["strength_tier"]
-		var base_color := HEAVY_COLOR if tier == 2 else NORMAL_COLOR
+		var is_rep: bool = entry.get("is_repulsor", false)
+		var base_color := REPULSOR_COLOR if is_rep else (HEAVY_COLOR if tier == 2 else NORMAL_COLOR)
 		var base_alpha := 0.14 if tier == 0 else (0.20 if tier == 1 else 0.28)
 		var line_width := 1.2 if tier == 0 else (1.3 if tier == 1 else 1.5)
 		draw_arc(center, field_radius, 0.0, TAU, 96, Color(base_color, base_alpha * visibility), line_width, true)
+		if is_rep and field_radius > 20.0:
+			draw_arc(center, field_radius - 10.0, 0.0, TAU, 96, Color(base_color, base_alpha * 0.65 * visibility), 1.0, true)

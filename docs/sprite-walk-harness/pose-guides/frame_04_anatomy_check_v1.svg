@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 384 512">
+  <rect width="384" height="512" fill="#f5f6f7"/>
+  <g font-family="sans-serif" font-size="13" font-weight="700" fill="#202427">
+    <text x="18" y="28">Фаза 4: R нога вперёд, L нога назад</text>
+    <text x="18" y="47">L рука вперёд поверх корпуса; R рука назад</text>
+  </g>
+  <!-- R arm is painted first: it is behind the torso. -->
+  <path d="M218 177 L177 203 L132 270" fill="none" stroke="#d73a3a" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="270" r="12" fill="#d73a3a"/>
+  <path d="M96 155 Q82 158 82 186 L84 320 Q86 340 118 339 L130 333 L130 165 Q118 151 96 155Z" fill="#8c9498" stroke="#202427" stroke-width="5"/>
+  <path d="M164 141 Q192 120 220 143 L238 177 L238 316 Q231 345 204 352 L164 346 Q148 337 148 309 L148 182 Q148 153 164 141Z" fill="#d4d9dc" stroke="#202427" stroke-width="5"/>
+  <path d="M190 133 C174 111 177 80 196 64 C221 50 248 60 256 87 C262 111 241 132 218 135Z" fill="#d4d9dc" stroke="#202427" stroke-width="5"/>
+  <path d="M232 71 L260 96 L232 121" fill="none" stroke="#202427" stroke-width="5"/>
+  <path d="M182 344 L133 430 L105 455" fill="none" stroke="#2474c6" stroke-width="22" stroke-linecap="round"/>
+  <path d="M208 344 L252 432 L285 455" fill="none" stroke="#d73a3a" stroke-width="22" stroke-linecap="round"/>
+  <!-- L arm is painted last: it is in front of the torso. -->
+  <path d="M151 181 C168 186 184 199 203 219 L255 279" fill="none" stroke="#2474c6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="255" cy="279" r="12" fill="#2474c6"/>
+  <circle cx="218" cy="177" r="8" fill="#d73a3a" stroke="#fff" stroke-width="3"/>
+  <circle cx="151" cy="181" r="8" fill="#2474c6" stroke="#fff" stroke-width="3"/>
+  <g font-family="sans-serif" font-size="12" font-weight="700">
+    <text x="246" y="165" fill="#d73a3a">R ближнее плечо</text>
+    <text x="16" y="174" fill="#2474c6">L дальнее плечо</text>
+    <text x="254" y="304" fill="#2474c6">L поверх торса</text>
+    <text x="14" y="288" fill="#d73a3a">R за торсом</text>
+    <text x="273" y="450" fill="#d73a3a">R вперёд</text>
+    <text x="28" y="450" fill="#2474c6">L назад</text>
+  </g>
+</svg>

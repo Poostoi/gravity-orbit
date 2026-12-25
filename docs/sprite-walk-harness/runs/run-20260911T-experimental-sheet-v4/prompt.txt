@@ -1,0 +1,15 @@
+Use case: stylized-concept
+Asset type: diagnostic 8-frame 2D game walk-cycle sheet for human pose review.
+Create exactly one 1536×1024 pixel sprite sheet: 4 columns × 2 rows, each cell exactly 384×512 pixels. Cells read left-to-right, top-to-bottom as 0–7. One whole astronaut per cell, same scale and ground baseline.
+Image 1 is CHARACTER REFERENCE: use only astronaut identity, suit, amber visor, backpack, palette and proportions. Image 2 is POSE GUIDE: use only exact 0–7 limb geometry; red is anatomical right and blue is anatomical left.
+Solid chroma green #00FF00 background. Detailed hand-painted realistic 2D game sprite. All figures face screen-right; never mirror or turn left. Exactly two arms, two legs and two hands.
+Arm rule: when left leg is forward or supports weight, right arm is visibly in front of the torso and left arm is behind. When right leg is forward or supports weight, left arm is visibly in front of the torso and right arm is behind the torso near the backpack. In cells 3, 4, 5 and 6, do NOT show the right hand in front of the body: show the left hand in front instead.
+Cell 0: left heel forward contact, right rear toe; right hand forward.
+Cell 1: left foot flat, bent sole support; right foot behind leaving toe; right hand forward.
+Cell 2: left sole support, right bent foot passes under pelvis; right hand slightly behind neutral, left hand slightly forward.
+Cell 3: left support, right foot forward raised before contact; LEFT hand clearly forward, right hand behind backpack.
+Cell 4: right heel forward contact, left rear toe; LEFT hand clearly forward, right hand behind backpack.
+Cell 5: right foot flat, bent sole support; left foot behind leaving toe; LEFT hand clearly forward, right hand behind backpack.
+Cell 6: right sole support, left bent foot passes under pelvis; LEFT hand slightly behind neutral, right hand slightly forward.
+Cell 7: right support, left foot forward raised before contact; right hand clearly forward, left hand behind backpack.
+All eight poses must be distinct and progress continuously. Avoid text, labels, watermark, grid lines, checkerboard, black background, cropped body, three-quarter view, left-facing figures, duplicated poses, generic march, high-kick passing pose, same-side arm-and-leg swing, extra limbs.

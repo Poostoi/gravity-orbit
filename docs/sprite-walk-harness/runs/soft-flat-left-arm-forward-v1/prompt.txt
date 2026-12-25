@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: experimental 8-frame game walk sprite sheet; not a final asset
+Primary request: one 4×2 sheet, cells 384×512, canvas 1536×1024. Eight full-body astronaut walk poses in exact phase order 0–3 top row and 4–7 bottom row.
+Input images: Image 1 locks the selected soft-illustrative-flat astronaut identity, costume and proportions. Image 2 is the mandatory pose guide for geometry, baseline, cell layout and screen-right profile. Never render guide labels or marker colors.
+Scene: uniform #00FF00 chroma-key background; no floor, shadows, text, grid, labels, borders or watermark.
+Style: exact Image 1, clean soft flat graphic forms with medium charcoal outlines.
+Critical arm requirement: do not hide the left arm in phases 3, 4 and 5. In cells 3, 4 and 5 the anatomical LEFT arm is the foreground arm: it crosses visibly in FRONT of the torso, with a fully readable forearm and hand on the screen-right side of the torso. In those same cells the anatomical RIGHT arm is behind the torso and backpack. The rectangular wrist-control module belongs only to the RIGHT forearm, therefore it must be on the rear arm in cells 3–5 and never appear on the left foreground arm. Make this left-arm-forward silhouette obvious.
+Other phase logic: 0 L front contact/R rear toe, R arm forward/L behind. 1 L support/R rear toe, R arm forward. 2 L support/R passing, arms cross. 3 L support behind/R forward airborne, L arm forward/R behind. 4 R front contact/L rear toe, L arm forward/R behind. 5 R support/L rear toe, L arm forward/R behind. 6 R support/L passing, arms cross. 7 R support behind/L forward airborne, L arm forward/R behind.
+Constraints: every cell faces screen-right; exact same costume, helmet, backpack and scale; exactly two arms, two hands, two legs and two boots.
+Avoid: repeated first half in the second row, left-facing poses, hidden or missing left arm in cells 3–5, wrist-control module on the forward left arm, same-side arm/leg swing, extra limbs, guide colors.

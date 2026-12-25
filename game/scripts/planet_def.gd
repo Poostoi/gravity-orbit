@@ -43,3 +43,19 @@ extends Resource
 	set(value):
 		reversal_phase = value
 		changed.emit()
+
+@export_group("Archetype")
+@export var crumble_time: float = 0.0:
+	set(value):
+		crumble_time = value
+		changed.emit()
+
+@export var respawn_time: float = 3.0:
+	set(value):
+		respawn_time = value
+		changed.emit()
+
+@export var is_repulsor: bool = false:
+	set(value):
+		is_repulsor = value
+		changed.emit()

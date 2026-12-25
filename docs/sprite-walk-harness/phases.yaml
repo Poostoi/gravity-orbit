@@ -1,0 +1,88 @@
+{
+  "spec_version": 1,
+  "direction": "right",
+  "phase_count": 8,
+  "colors": {"right": "#d73a3a", "left": "#2474c6"},
+  "phases": [
+    {
+      "id": 0, "name": "left contact",
+      "previous": "L swings forward while R remains support behind",
+      "legs": "L is forward and first touches with heel; R is behind and touches with toe; weight transfer has not finished",
+      "arms": "R arm forward, L arm behind",
+      "body": "neutral height; two brief ground contacts",
+      "next": "L accepts weight; R begins toe-off",
+      "reject": ["L behind", "R forward", "single-leg airborne pose", "arms moving with same-side legs"],
+      "joints": {"L_leg": [[0.50,0.46],[0.57,0.65],[0.66,0.86],[0.75,0.88]], "R_leg": [[0.50,0.46],[0.43,0.66],[0.35,0.84],[0.43,0.88]], "L_arm": [[0.50,0.28],[0.44,0.40],[0.39,0.55]], "R_arm": [[0.50,0.28],[0.58,0.40],[0.64,0.56]]}
+    },
+    {
+      "id": 1, "name": "left down / weight acceptance",
+      "previous": "L heel has just contacted in front",
+      "legs": "L is flat, bent and weight-bearing in front of pelvis; R remains behind and begins to leave from toe",
+      "arms": "R still forward, L still behind; swing may be widest here",
+      "body": "lowest point; pelvis above L support",
+      "next": "R leaves ground and passes L",
+      "reject": ["R becomes support", "L starts swinging", "nearly identical to phase 0"],
+      "joints": {"L_leg": [[0.50,0.47],[0.55,0.68],[0.59,0.87],[0.69,0.88]], "R_leg": [[0.50,0.47],[0.45,0.62],[0.41,0.82],[0.48,0.87]], "L_arm": [[0.50,0.29],[0.43,0.40],[0.37,0.54]], "R_arm": [[0.50,0.29],[0.60,0.40],[0.67,0.55]]}
+    },
+    {
+      "id": 2, "name": "right passing",
+      "previous": "R has left its rear toe while L holds the weight",
+      "legs": "L is the only support nearly under pelvis; R is bent and passes forward close to L, not in a wide stance",
+      "arms": "R has crossed slightly behind neutral; L has crossed slightly forward",
+      "body": "rising from down; torso remains vertical",
+      "next": "R continues in front without touching yet",
+      "reject": ["R foot far forward in contact", "R high kick", "R becomes support", "wide contact stance"],
+      "joints": {"L_leg": [[0.50,0.46],[0.49,0.66],[0.50,0.87],[0.60,0.88]], "R_leg": [[0.50,0.46],[0.55,0.60],[0.52,0.81],[0.61,0.84]], "L_arm": [[0.50,0.28],[0.52,0.41],[0.54,0.55]], "R_arm": [[0.50,0.28],[0.48,0.40],[0.46,0.54]]}
+    },
+    {
+      "id": 3, "name": "right up / pre-contact",
+      "previous": "R has passed beneath pelvis",
+      "legs": "L remains support and moves visually behind pelvis; R is now forward but still above ground, preparing heel contact",
+      "arms": "L clearly forward, R clearly behind",
+      "body": "highest point; no support swap yet",
+      "next": "R heel contacts and L becomes rear toe",
+      "reject": ["L swings forward", "R already fully weight-bearing", "R returns behind"],
+      "joints": {"L_leg": [[0.50,0.45],[0.46,0.64],[0.43,0.85],[0.53,0.88]], "R_leg": [[0.50,0.45],[0.58,0.62],[0.66,0.80],[0.75,0.84]], "L_arm": [[0.50,0.27],[0.57,0.40],[0.63,0.55]], "R_arm": [[0.50,0.27],[0.42,0.40],[0.36,0.54]]}
+    },
+    {
+      "id": 4, "name": "right contact",
+      "previous": "R has moved forward while L remained support",
+      "legs": "R is forward and first touches with heel; L is behind and touches with toe; weight transfer has not finished",
+      "arms": "L arm forward, R arm behind",
+      "body": "neutral height; two brief ground contacts",
+      "next": "R accepts weight; L begins toe-off",
+      "reject": ["R behind", "L forward", "repeat of phase 0 without side swap"],
+      "joints": {"R_leg": [[0.50,0.46],[0.57,0.65],[0.66,0.86],[0.75,0.88]], "L_leg": [[0.50,0.46],[0.43,0.66],[0.35,0.84],[0.43,0.88]], "R_arm": [[0.50,0.28],[0.44,0.40],[0.39,0.55]], "L_arm": [[0.50,0.28],[0.58,0.40],[0.64,0.56]]}
+    },
+    {
+      "id": 5, "name": "right down / weight acceptance",
+      "previous": "R heel has just contacted in front",
+      "legs": "R is flat, bent and weight-bearing in front of pelvis; L remains behind and begins to leave from toe",
+      "arms": "L still forward, R still behind; swing may be widest here",
+      "body": "lowest point; pelvis above R support",
+      "next": "L leaves ground and passes R",
+      "reject": ["L becomes support", "R starts swinging", "repeat of phase 1 without side swap"],
+      "joints": {"R_leg": [[0.50,0.47],[0.55,0.68],[0.59,0.87],[0.69,0.88]], "L_leg": [[0.50,0.47],[0.45,0.62],[0.41,0.82],[0.48,0.87]], "R_arm": [[0.50,0.29],[0.43,0.40],[0.37,0.54]], "L_arm": [[0.50,0.29],[0.60,0.40],[0.67,0.55]]}
+    },
+    {
+      "id": 6, "name": "left passing",
+      "previous": "L has left its rear toe while R holds the weight",
+      "legs": "R is the only support nearly under pelvis; L is bent and passes forward close to R, not in a wide stance",
+      "arms": "L has crossed slightly behind neutral; R has crossed slightly forward",
+      "body": "rising from down; torso remains vertical",
+      "next": "L continues in front without touching yet",
+      "reject": ["L foot far forward in contact", "L high kick", "L becomes support", "repeat of phase 2 without side swap"],
+      "joints": {"R_leg": [[0.50,0.46],[0.49,0.66],[0.50,0.87],[0.60,0.88]], "L_leg": [[0.50,0.46],[0.55,0.60],[0.52,0.81],[0.61,0.84]], "R_arm": [[0.50,0.28],[0.52,0.41],[0.54,0.55]], "L_arm": [[0.50,0.28],[0.48,0.40],[0.46,0.54]]}
+    },
+    {
+      "id": 7, "name": "left up / pre-contact",
+      "previous": "L has passed beneath pelvis",
+      "legs": "R remains support and moves visually behind pelvis; L is now forward but still above ground, preparing heel contact",
+      "arms": "L clearly forward, R clearly behind because R remains support",
+      "body": "highest point; no support swap yet",
+      "next": "L heel contacts and R becomes rear toe in phase 0",
+      "reject": ["R swings forward", "L already fully weight-bearing", "L returns behind"],
+      "joints": {"R_leg": [[0.50,0.45],[0.46,0.64],[0.43,0.85],[0.53,0.88]], "L_leg": [[0.50,0.45],[0.58,0.62],[0.66,0.80],[0.75,0.84]], "R_arm": [[0.50,0.27],[0.42,0.40],[0.36,0.54]], "L_arm": [[0.50,0.27],[0.57,0.40],[0.63,0.55]]}
+    }
+  ]
+}

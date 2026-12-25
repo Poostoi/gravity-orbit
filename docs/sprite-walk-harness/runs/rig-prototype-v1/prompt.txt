@@ -1,0 +1,14 @@
+Create a production cutout-puppet PARTS ATLAS based on the astronaut reference. This is a sheet of SEPARATE BODY PARTS, not complete characters and not animation poses. 1536 by 1536 square, invisible regular 3 columns by 3 rows, each cell 512 by 512. Exactly one isolated detached part centered in each cell, with at least 45 pixels of empty padding. All parts shown in the SAME strict RIGHT-FACING SIDE VIEW, camera on astronaut's right side. Matte even lighting, realistic illustrated worn off-white and orange sci-fi suit matching the reference, amber visor, grey armor. Pure flat #00FF00 green background, no gradients, no shadows, no text, no labels, no grid lines.
+ROW 1 left to right:
+1 helmet plus short neck collar ONLY, facing right, no shoulders.
+2 complete torso from neck socket down through waist and small pelvis/crotch ONLY, NO arms, NO legs, NO helmet, NO backpack. Fill the area normally hidden by the arm with continuous suit material and a plain round shoulder socket. White/orange suit and belt.
+3 backpack ONLY, rectangular tank with side piping attached to its own side; no long dangling tubes, no body.
+ROW 2 left to right:
+4 upper arm ONLY, vertically hanging down, shoulder cap at TOP and rounded elbow end at BOTTOM; no forearm, no hand.
+5 forearm ONLY, vertically hanging down, elbow cap at TOP and wrist cuff at BOTTOM, small wrist device facing camera; no hand.
+6 glove ONLY, relaxed fingers pointing DOWN, wrist cuff at TOP, side view.
+ROW 3 left to right:
+7 thigh ONLY, hip rounded at TOP, knee end at BOTTOM, vertically down; orange/white cloth with small pouch; no shin.
+8 shin ONLY, rounded knee armor at TOP and ankle socket at BOTTOM, vertically down; no boot.
+9 boot ONLY, ankle socket at TOP LEFT portion, flat sole horizontal and TOE pointing RIGHT, no shin.
+Make each part large within its cell. Each limb segment is ONE straight contiguous piece and has rounded closed overlapping ends for 2D skeletal animation, no exposed anatomy, no cutaway mechanisms. No full limb pairs. No red or blue diagnostic markings. Preserve coherent proportions of the astronaut design while fitting each part separately in its own cell.

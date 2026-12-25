@@ -1,0 +1,9 @@
+{
+  "kind": "user-authorized-experimental-whole-sheet",
+  "style": "modular-cutout-flat",
+  "status": "generated-awaiting-manual-audit",
+  "character_reference": "../flat-style-exploration-v1/04-cutout-flat.png",
+  "pose_guide": "../../pose-guides/walk-sheet-guide-v1.png",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-5b1e2601-174a-4460-aa79-0387e9167e1a.png",
+  "evaluation": "P0 reject in preliminary whole-sheet audit: the bottom-row progression visibly repeats the top-row progression instead of showing the swapped-side half-cycle. Not eligible for acceptance or assembly."
+}

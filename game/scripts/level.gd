@@ -40,6 +40,7 @@ var best_score := 0
 var elapsed_time := 0.0
 var best_time := -1.0
 var life_loss_pending := false
+var revive_used := false
 
 
 func _ready() -> void:
@@ -61,7 +62,13 @@ func _ready() -> void:
 			var planet := child as Planet
 			if planet != null:
 				level_planets.append(planet)
+				planet.crumbled.connect(_on_planet_crumbled)
 		gravity_fields.setup(level_planets)
+	else:
+		for child in planets.get_children():
+			var planet := child as Planet
+			if planet != null:
+				planet.crumbled.connect(_on_planet_crumbled)
 	planet_markers.set_level_markers(lantern_planets, finish_planet)
 	var world_bounds := _calculate_world_bounds()
 	_apply_world_bounds(world_bounds)
@@ -106,9 +113,35 @@ func _lose_life() -> void:
 		game_over.emit()
 		return
 
+	for child in planets.get_children():
+		var planet := child as Planet
+		if planet != null:
+			planet.reset_state()
 	hero.respawn(spawn_transform, current_planet)
 	game_camera.reset_to_surface(current_planet)
 	life_loss_pending = false
+
+
+func can_revive() -> bool:
+	return is_game_over and not is_level_completed and not revive_used and current_planet != null
+
+
+func revive() -> bool:
+	if not can_revive():
+		return false
+
+	revive_used = true
+	is_game_over = false
+	life_loss_pending = false
+	lives = 1
+	lives_changed.emit(lives)
+	for child in planets.get_children():
+		var planet := child as Planet
+		if planet != null:
+			planet.reset_state()
+	hero.respawn(spawn_transform, current_planet)
+	game_camera.reset_to_surface(current_planet)
+	return true
 
 
 func _on_hero_landed(planet: Planet) -> void:
@@ -116,9 +149,11 @@ func _on_hero_landed(planet: Planet) -> void:
 		return
 	var is_new_planet := planet != current_planet
 	background_music.on_landed(is_new_planet)
+	planet.on_hero_landed()
 
-	current_planet = planet
-	spawn_transform = hero.get_surface_spawn_transform(planet, hero.global_position)
+	if not planet.is_fragile():
+		current_planet = planet
+		spawn_transform = hero.get_surface_spawn_transform(planet, hero.global_position)
 
 	if lit_lanterns.has(planet):
 		if not lit_lanterns[planet]:
@@ -129,6 +164,11 @@ func _on_hero_landed(planet: Planet) -> void:
 	if planet == finish_planet:
 		is_level_completed = true
 		level_completed.emit(score, lantern_planets.size())
+
+
+func _on_planet_crumbled(planet: Planet) -> void:
+	hero.release_from_broken_planet(planet)
+	hero.unregister_gravity_field(planet)
 
 
 func _on_hero_takeoff() -> void:

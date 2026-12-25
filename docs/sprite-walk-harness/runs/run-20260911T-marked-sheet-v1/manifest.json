@@ -1,0 +1,13 @@
+{
+  "run_id": "run-20260911T-marked-sheet-v1",
+  "created_at": "2026-09-11",
+  "kind": "diagnostic-color-coded-sheet",
+  "spec_version": 1,
+  "grid": {"columns": 4, "rows": 2, "cell_size": [384, 512]},
+  "right_marker": "red wrist band and red knee-to-boot stripe",
+  "left_marker": "blue wrist band and blue knee-to-boot stripe",
+  "character_reference": "sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "sprite-walk-harness/pose-guides/contact_sheet.png",
+  "result": "sprite-walk-harness/runs/run-20260911T-marked-sheet-v1/result.png",
+  "status": "pending"
+}

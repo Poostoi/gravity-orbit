@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260914T141136635331Z-p06",
+  "created_at": "20260914T141136635331Z",
+  "spec_version": 1,
+  "phase_id": 6,
+  "phase_name": "left passing",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_06_v2.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T141136635331Z-p06/result.png",
+  "status": "pending_review",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-7a439105-791c-4d70-b289-6b543d6c9b44.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T141136635331Z-p06/result_raw.png",
+  "notes": "Three phase-6 candidates using structural-flat v6 and photo_frame_06_v2; mechanically resized to 384x512 for review."
+}

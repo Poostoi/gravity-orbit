@@ -1,0 +1,9 @@
+Asset: one isolated `fly_up` frame for a 2D game sprite.
+
+Input roles:
+- Image 1, CHARACTER_REFERENCE: preserve the exact Structural Flat v6 astronaut design, proportions, palette, helmet and backpack. Do not preserve its standing pose or green background.
+- Image 2, POSE_GUIDE: reproduce only the full-body pose and screen-right direction. Do not copy its design, palette or background.
+
+Create the astronaut already airborne and rising, in strict right-facing side profile: head slightly raised, torso leaning slightly back, front leg extended down-forward, rear leg bent back, both arms relaxed down with a slight bend. Preserve the off-white/orange structural-flat suit and v6 backpack with lower cylinder; no hoses, wrist screen or flashlight.
+
+One complete character, readable silhouette, fully inside frame, transparent background. No ground, shadow, particles, propulsion, text, watermark, extra limbs or cropped body.

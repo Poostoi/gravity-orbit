@@ -1,0 +1,6 @@
+Use case: stylized-concept
+Asset: experimental 4×2 eight-frame astronaut walk sheet, 1536×1024, not final.
+Images: Image 1 is the soft-flat character reference. Image 2 is the 8-phase walk guide. Image 3 explicitly shows the foreground left-arm silhouette for cells 3–5.
+Style and canvas: exact Image 1; profile always facing right; cells 384×512 in a 4×2 1536×1024 layout; flat #00FF00 background only.
+Critical drawing instruction: cells 3–5 are an over-under drawing problem. First draw the rear RIGHT arm from the visible shoulder toward screen-left/backpack, behind the torso. Then draw the torso on top of that rear arm. Finally draw the LEFT arm from the hidden shoulder behind the neck, across the front of the torso following Image 3, on top of the torso. The left elbow, forearm, wrist and hand must obscure the torso contour where they overlap. This arm is the forward left arm. Do not use a wrist device, colour stripe or accessory as a substitute for the requested overlap.
+Leg sequence: 0 L contact, 1 L down, 2 R passing, 3 R pre-contact, 4 R contact, 5 R down, 6 L passing, 7 L pre-contact. All arms oppose leg swing. Exactly two of every limb; no labels, grid, text, shadows or left-facing frames.

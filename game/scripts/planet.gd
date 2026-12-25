@@ -2,6 +2,8 @@
 class_name Planet
 extends Node2D
 
+signal crumbled(planet: Planet)
+
 @export var definition: PlanetDef:
 	set(value):
 		if definition != null and definition.changed.is_connected(_apply_definition):
@@ -28,6 +30,22 @@ var angular_speed: float
 var gravity_strength: float
 var rotation_time := 0.0
 var last_rotation_delta := 0.0
+var crumble_remaining := 0.0
+var respawn_remaining := 0.0
+var _broken := false
+var _shake_rng := RandomNumberGenerator.new()
+
+
+func is_fragile() -> bool:
+	return definition != null and definition.crumble_time > 0.0
+
+
+func is_repulsor() -> bool:
+	return definition != null and definition.is_repulsor
+
+
+func is_broken() -> bool:
+	return _broken
 
 
 static func get_sprite_scale_for(planet_def: PlanetDef) -> float:
@@ -107,10 +125,58 @@ func _apply_definition() -> void:
 
 	(surface_shape.shape as CircleShape2D).radius = definition.radius
 	(field_shape.shape as CircleShape2D).radius = definition.field_radius
+	surface_shape.disabled = is_repulsor() or _broken
+	field_shape.disabled = _broken
+
+func on_hero_landed() -> void:
+	if is_fragile() and not _broken:
+		crumble_remaining = definition.crumble_time
+		queue_redraw()
+
+func on_hero_departed() -> void:
+	if is_fragile() and not _broken:
+		crumble_remaining = 0.0
+		sprite.position = Vector2.ZERO
+		queue_redraw()
+
+func reset_state() -> void:
+	_broken = false
+	crumble_remaining = 0.0
+	respawn_remaining = 0.0
+	if is_node_ready():
+		sprite.visible = true
+		sprite.position = Vector2.ZERO
+		surface_shape.set_deferred("disabled", is_repulsor())
+		field_shape.set_deferred("disabled", false)
+		queue_redraw()
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+
+	if crumble_remaining > 0.0:
+		crumble_remaining -= delta
+		if crumble_remaining <= 0.0:
+			_broken = true
+			crumble_remaining = 0.0
+			respawn_remaining = definition.respawn_time
+			sprite.visible = false
+			sprite.position = Vector2.ZERO
+			surface_shape.set_deferred("disabled", true)
+			field_shape.set_deferred("disabled", true)
+			queue_redraw()
+			crumbled.emit(self)
+		else:
+			var t := 1.0 - clampf(crumble_remaining / definition.crumble_time, 0.0, 1.0)
+			var amp := lerpf(1.5, 6.0, t)
+			sprite.position = Vector2(_shake_rng.randf_range(-amp, amp), _shake_rng.randf_range(-amp, amp))
+			queue_redraw()
+	elif _broken:
+		respawn_remaining -= delta
+		if respawn_remaining <= 0.0:
+			reset_state()
+		else:
+			queue_redraw()
 
 	var next_time := rotation_time + delta
 	last_rotation_delta = get_rotation_delta(delta)
@@ -146,7 +212,32 @@ func is_reversal_warning() -> bool:
 
 
 func _draw() -> void:
-	if definition == null or definition.reversal_rate <= 0.0:
+	if definition == null:
+		return
+	if is_repulsor():
+		var rep_color := Color("#f06595")
+		var r := definition.radius + 14.0
+		for i in 6:
+			var angle := float(i) * TAU / 6.0
+			var dir := Vector2.RIGHT.rotated(angle)
+			var side := dir.orthogonal()
+			var tip := dir * (r + 8.0)
+			draw_polyline(PackedVector2Array([
+				dir * r + side * 6.0,
+				tip,
+				dir * r - side * 6.0,
+			]), rep_color, 3.0, true)
+		return
+	if is_fragile():
+		if crumble_remaining > 0.0:
+			var ratio := clampf(crumble_remaining / maxf(definition.crumble_time, 0.01), 0.0, 1.0)
+			var arc_col := Color("#ff6b6b").lerp(Color("#78dce8"), ratio)
+			draw_arc(Vector2.ZERO, definition.radius + 14.0, -PI * 0.5, -PI * 0.5 + TAU * ratio, 48, arc_col, 4.5, true)
+		elif _broken:
+			var progress := 1.0 - clampf(respawn_remaining / maxf(definition.respawn_time, 0.01), 0.0, 1.0)
+			draw_arc(Vector2.ZERO, definition.radius, -PI * 0.5, -PI * 0.5 + TAU * progress, 40, Color("#78dce8", 0.35), 2.5, true)
+		return
+	if definition.reversal_rate <= 0.0:
 		return
 	var speed := _speed_at(rotation_time)
 	var warning := is_reversal_warning()
@@ -177,6 +268,8 @@ func _on_gravity_field_body_exited(body: Node2D) -> void:
 		body.unregister_gravity_field(self)
 
 func get_gravity_at(point: Vector2) -> Vector2:
+	if _broken:
+		return Vector2.ZERO
 	var field_radius := (field_shape.shape as CircleShape2D).radius
 	var offset := global_position - point
 	var distance := offset.length()
@@ -187,4 +280,5 @@ func get_gravity_at(point: Vector2) -> Vector2:
 	var strength := gravity_strength * (
 		1.0 - smoothstep(radius, field_radius, distance)
 	)
-	return offset.normalized() * strength
+	var direction := -offset.normalized() if is_repulsor() else offset.normalized()
+	return direction * strength

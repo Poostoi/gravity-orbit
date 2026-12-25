@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: experimental game walk-cycle sprite sheet; not a final approved asset
+Primary request: Produce one 4 columns × 2 rows sprite sheet containing exactly eight distinct full-body side-profile walk poses, cells 384×512 pixels, total canvas 1536×1024 pixels.
+Input images: Image 1 is the approved soft-illustrative-flat base-character reference. Match its exact rounded silhouette, medium charcoal contour, controlled flat color blocks, helmet, backpack, amber visor, and fixed rectangular right-forearm control module. Image 2 is the mandatory geometric pose guide for cell layout, joint placement, baseline, scale, screen-right facing, and phase order only. Do not draw its colored anatomy markers or labels.
+Scene/backdrop: a uniform #00FF00 chroma-key background; no floor, shadow, grid, text, labels, borders, or watermark.
+Subject: the same single astronaut in all eight cells, full profile facing screen-right, same scale and baseline.
+Style/medium: exact Image 1 soft illustrative flat style; rounded graphic shapes, medium charcoal contour and simple clean color areas; no painterly brush texture, gradients, or realism.
+Composition/framing: row 1 cells are phases 0, 1, 2, 3 left to right; row 2 cells are phases 4, 5, 6, 7 left to right. Copy Image 2 pose geometry and spacing.
+Constraints: preserve the anatomical right wrist-control module in every cell and only on the right forearm. It is an identity marker, not a reason to recolor or swap limbs. Character faces right in every cell. Exactly two arms, two legs, two hands, two boots.
+Phase logic: 0 L front contact/R rear toe, R arm forward/L behind. 1 L front weight support/R rear toe, R arm forward. 2 L vertical support/R bent passing forward, R arm just behind neutral/L just forward. 3 L support visually behind/R forward airborne, L arm forward/R behind. 4 R front contact/L rear toe, L arm forward/R behind. 5 R front weight support/L rear toe, L arm forward. 6 R vertical support/L bent passing forward, L arm just behind neutral/R just forward. 7 R support visually behind/L forward airborne, L arm forward/R behind.
+Avoid: mirrored left-facing character, repeated first half in the second row, switched anatomical sides, same-side arms and legs moving together, duplicate adjacent poses, detached limbs, extra limbs, changed costume, any markings from Image 2.

@@ -1,0 +1,6 @@
+Use case: stylized-concept
+Asset type: one full-body game sprite frame, 384×512 pixels, 3:4 portrait.
+Input images: Image 1 is the soft-flat character identity reference. Image 2 is the exact 384×512 phase-4 drawing guide. Follow its left arm as the visible foreground contour without drawing guide graphics.
+Paint order for the side view: (1) rear right arm from the visible shoulder to behind backpack; (2) torso; (3) far left arm from behind neck over the torso, reproducing the guide's forward arm trajectory. The last painted left arm is visibly in front of chest, belt and hip. It must begin from the hidden far shoulder, not the visible shoulder.
+Phase 4 legs: right boot forward at heel contact; left boot behind on toe. Astronaut faces screen-right. Preserve the reference's soft flat graphic shapes, helmet, backpack, orange/off-white suit, and silhouette. Chroma-key #00FF00 background; no floor, labels, text, shadows, border or watermark; two arms, hands, legs and boots only.
+Avoid: a forward right arm, left arm behind torso, an arm emerging from the wrong shoulder, mirrored/left-facing pose, changes to body scale or anatomy, any extra limbs.

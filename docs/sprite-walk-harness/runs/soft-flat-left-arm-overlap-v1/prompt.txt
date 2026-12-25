@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset: experimental 4×2 eight-frame astronaut walk sheet, 1536×1024, not final.
+Images: Image 1 is the soft-flat character reference. Image 2 is the complete walk geometry guide. Image 3 is a foreground-overlap guide: its three white outlined paths in cells 3,4,5 are the complete LEFT arm and must be drawn on TOP of the torso.
+Style: exact Image 1; full screen-right profile in all cells; uniform #00FF00 background; no floor, text, grid, labels, shadow or watermark.
+Layer order lock for cells 3–5: begin the LEFT arm at the hidden far shoulder behind the neck/backpack, bring it diagonally across the chest and waist, and show its elbow, forearm and hand in front of the torso, matching Image 3 exactly. This far-side left arm is the foremost visible arm in cells 3–5. The RIGHT arm begins at the visible near shoulder and travels backwards toward the backpack, behind the torso; it must not appear as the forward arm. Do not move costume details to infer sides.
+Walk sequence: cells 0–3 L contact/down, R passing/pre-contact; cells 4–7 R contact/down, L passing/pre-contact; arms oppose legs. Keep two arms, two legs, two hands and two boots.
+Avoid: any frame 3–5 where the forward arm starts at the visible shoulder; left arm hidden behind the backpack; right arm crossing the front; swapped costume details; left-facing character; duplicated halves; extra limbs.

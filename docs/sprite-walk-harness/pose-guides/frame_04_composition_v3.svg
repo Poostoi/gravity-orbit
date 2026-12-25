@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="512" viewBox="0 0 384 512">
+  <rect width="384" height="512" fill="#edf0f2"/>
+  <!-- Rear R arm: only its outer hand remains visible after backpack and torso are painted. -->
+  <path d="M216 178 L177 203 L106 260 L56 280" fill="none" stroke="#252a2d" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="280" r="17" fill="#252a2d"/>
+  <!-- Backpack covers the middle of the rear arm. -->
+  <path d="M103 153 Q86 155 86 187 L87 318 Q88 340 108 341 L124 337 L124 166 Q119 151 103 153Z" fill="#70777b" stroke="#252a2d" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Torso and head cover the R shoulder-to-elbow section. -->
+  <path d="M165 139 Q194 118 221 142 L238 174 L238 319 Q232 349 204 356 L164 348 Q147 338 148 309 L148 181 Q149 151 165 139Z" fill="#d6dce0" stroke="#252a2d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M190 132 C173 112 174 79 196 63 C220 48 249 60 256 86 C263 113 241 132 218 135Z" fill="#d6dce0" stroke="#252a2d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M232 70 L260 96 L232 121" fill="none" stroke="#252a2d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Visible R shoulder seam before its arm travels behind. -->
+  <path d="M215 177 Q229 183 232 198" fill="none" stroke="#252a2d" stroke-width="12" stroke-linecap="round"/>
+  <!-- Rear L leg and forward R leg. -->
+  <path d="M182 345 L133 430 L105 455 L65 461 L50 476 L112 479 L150 445 L202 366Z" fill="#8c9599" stroke="#252a2d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M208 345 L252 432 L285 455 L329 461 L342 476 L279 479 L239 447 L192 365Z" fill="#e8ecee" stroke="#252a2d" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Foreground L arm starts at the far shoulder and wraps in front of the torso. -->
+  <path d="M151 181 C168 186 184 199 203 219 L255 279" fill="none" stroke="#f7f8f8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M151 181 C168 186 184 199 203 219 L255 279" fill="none" stroke="#252a2d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="255" cy="279" r="17" fill="#f7f8f8" stroke="#252a2d" stroke-width="8"/>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "task_id": "fly-up-v1",
+  "animation": "fly_up",
+  "status": "accepted",
+  "attempts": 3,
+  "direction": "screen-right",
+  "character_reference": "character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "reference-images/fly-up-v1/reference-06-mirrored.png",
+  "generator_inputs": [
+    "character/hero_structural_flat_v6_helmet_diagonal.png",
+    "reference-images/fly-up-v1/reference-06-mirrored.png"
+  ],
+  "runs": [
+    "runs/run-20260919-fly-up-v1-a",
+    "runs/run-20260919-fly-up-v1-b",
+    "runs/run-20260919-fly-up-v1-c"
+  ],
+  "accepted_run": "runs/run-20260919-fly-up-v1-c",
+  "accepted_asset": "accepted/flight/fly_up_v1.png",
+  "accepted_sha256": "54d6820e0231fe316340b8624cdc26802b3261730c6990a76ed84c6d7a109145",
+  "notes": "Character reference defines design only. Mirrored reference 06 defines pose and direction only. Three independent attempts used identical inputs and prompt. User selected variant 3 for flight."
+}

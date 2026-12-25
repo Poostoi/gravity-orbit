@@ -324,6 +324,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Продолжить маршрут  »"
 
+[node name="Revive" type="Button" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox"]
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Ещё попытка (видео)"
+
 [node name="Retry" type="Button" parent="Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/ActionsMargin/ActionsBox"]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2

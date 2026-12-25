@@ -1,0 +1,22 @@
+Asset: one isolated frame of a realistic 2D game walk-cycle sprite.
+
+Input roles:
+- CHARACTER_REFERENCE: identity, proportions, suit, backpack, materials and palette only.
+- POSE_GUIDE: exact limb geometry and ground relation. Red is anatomical RIGHT; blue is anatomical LEFT.
+
+Frame: 4 of 8 — right contact.
+Previous: R has moved forward while L remained support.
+Current legs: R is forward and first touches with heel; L is behind and touches with toe; weight transfer has not finished.
+Next: R accepts weight; L begins toe-off.
+Arms: L arm forward, R arm behind.
+Body: neutral height; two brief ground contacts.
+
+Visual arm-layer invariant: the camera sees the astronaut's anatomical RIGHT side. The far LEFT forearm and glove cross in front of the chest and abdomen, visibly overlapping the torso. The near RIGHT arm swings behind the torso toward the backpack; its forearm and glove must not appear in front of the chest, abdomen, belt, or leading leg. Render exactly two arms.
+
+
+Priority: preserve limb identity and motion direction. Do not swap support and swing legs. Do not reinterpret this as a generic walking pose.
+
+Style invariants: final canvas is exactly 384×512 pixels with a transparent background. Every phase uses the same camera orientation: the astronaut always faces screen-right in strict side profile. A left/right phase swap changes only anatomical limb roles, never the facing direction. Do not mirror, flip or turn the character left. Keep the same astronaut identity, helmet, suit, backpack, proportions, scale and ground anchor; realistic hand-painted game sprite; simplify micro-details when needed for pose accuracy; one complete character fully inside the canvas.
+
+Reject conditions: R behind; L forward; repeat of phase 0 without side swap.
+Avoid text, watermark, extra limbs, cropped body, three-quarter view and unrequested objects.

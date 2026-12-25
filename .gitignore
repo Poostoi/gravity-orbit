@@ -10,6 +10,8 @@ work/
 # Кэш инструментов
 .aws/
 .codex/
+__pycache__/
+*.pyc
 
 # IDE / ОС
 .idea/

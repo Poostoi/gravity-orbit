@@ -64,33 +64,29 @@
 
 ## Источник истины для героя
 
-Главный дизайн героя хранится не среди игровых ассетов, а в отдельном воспроизводимом harness:
+Главный дизайн героя хранится не среди игровых ассетов, а в отдельном воспроизводимом harness внутри этого репозитория:
 
-`/home/helge/mybrain/ai-animation/sprite-walk-harness`
+`docs/sprite-walk-harness`
 
 Перед любой генерацией, правкой, оценкой или экспортом анимации героя обязательно:
 
-1. Прочитать `/home/helge/mybrain/ai-animation/AGENTS.md`.
-2. Прочитать `.opencode/skills/sprite-walk-harness/SKILL.md` внутри области `ai-animation`.
-3. Прочитать `sprite-walk-harness/START_HERE.md` и `sprite-walk-harness/ASSET_STRUCTURE.md`.
-4. Выполнить из `/home/helge/mybrain/ai-animation` команду `python3 sprite-walk-harness/scripts/harness.py status`.
-5. Использовать `sprite-walk-harness/profile.json` как машинно-читаемый источник текущего дизайна и утверждённого выпуска.
+1. Прочитать `docs/sprite-walk-harness/AGENTS.md`.
+2. Прочитать `.agents/skills/sprite-walk-harness/SKILL.md`.
+3. Прочитать `docs/sprite-walk-harness/START_HERE.md` и `docs/sprite-walk-harness/ASSET_STRUCTURE.md`.
+4. Выполнить из корня проекта команду `python3 docs/sprite-walk-harness/scripts/harness.py status`.
+5. Использовать `docs/sprite-walk-harness/profile.json` как машинно-читаемый источник текущего дизайна и утверждённого выпуска.
 
 Текущий главный дизайн-вход:
 
-`sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png`
+`docs/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png`
 
-`sprite-walk-harness/character/hero_reference.png` — побайтно идентичная зарегистрированная копия этого входа. Именно эти файлы задают личность и конструкцию героя.
+`docs/sprite-walk-harness/character/hero_reference.png` — побайтно идентичная зарегистрированная копия этого входа. Именно эти файлы задают личность и конструкцию героя.
 
 Утверждённый walk-cycle:
 
-`sprite-walk-harness/releases/structural-flat-approved-20260917/spritesheet.png`
+`docs/sprite-walk-harness/releases/structural-flat-approved-20260917/spritesheet.png`
 
-Его точная игровая копия:
-
-`game/assets/sprites/hero/anim/Изображение Codex 15 сент. 2026 г., 17_05_47.png`
-
-Одинаковый хеш этих двух листов подтверждает перенос выпуска в игру, но игровой лист не становится character reference для новой генерации.
+Игра сейчас не использует walk-цикл (герой только прыгает): runtime-анимации лежат в `game/assets/sprites/hero/anim/phases-600/`. Walk-cycle остаётся дизайн-входом для будущих анимаций, а не игровым ассетом.
 
 Запрещено самостоятельно выбирать главным референсом любой файл из `game/assets/sprites/hero/`. Старые реалистичные изображения, листы ходьбы и отдельные кадры являются историческими или производными материалами. Harness и его `profile.json` имеют приоритет над именами файлов, датами изменения и текущими ссылками Godot.
 

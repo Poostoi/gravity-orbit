@@ -1,0 +1,11 @@
+{
+  "run_id": "run-20260912T084659487228Z-p00",
+  "created_at": "20260912T084659487228Z",
+  "spec_version": 1,
+  "phase_id": 0,
+  "phase_name": "left contact",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_reference.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/frame_00.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260912T084659487228Z-p00/result.png",
+  "status": "pending"
+}

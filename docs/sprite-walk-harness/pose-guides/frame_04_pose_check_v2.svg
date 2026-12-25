@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 384 512">
+  <rect width="384" height="512" fill="#f5f6f7"/>
+  <g font-family="sans-serif" font-size="13" font-weight="700" fill="#202427">
+    <text x="18" y="28">POSE GUIDE: обе руки полностью видимы</text>
+    <text x="18" y="47">R идёт назад; L идёт вперёд</text>
+  </g>
+  <path d="M96 155 Q82 158 82 186 L84 320 Q86 340 118 339 L130 333 L130 165 Q118 151 96 155Z" fill="#8c9498" stroke="#202427" stroke-width="5"/>
+  <path d="M164 141 Q192 120 220 143 L238 177 L238 316 Q231 345 204 352 L164 346 Q148 337 148 309 L148 182 Q148 153 164 141Z" fill="#d4d9dc" stroke="#202427" stroke-width="5"/>
+  <path d="M190 133 C174 111 177 80 196 64 C221 50 248 60 256 87 C262 111 241 132 218 135Z" fill="#d4d9dc" stroke="#202427" stroke-width="5"/>
+  <path d="M232 71 L260 96 L232 121" fill="none" stroke="#202427" stroke-width="5"/>
+  <path d="M182 344 L133 430 L105 455" fill="none" stroke="#2474c6" stroke-width="22" stroke-linecap="round"/>
+  <path d="M208 344 L252 432 L285 455" fill="none" stroke="#d73a3a" stroke-width="22" stroke-linecap="round"/>
+  <!-- Both arms are intentionally drawn after the torso so both are readable. -->
+  <path d="M218 181 L181 218 L120 285" fill="none" stroke="#d73a3a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="285" r="13" fill="#d73a3a"/>
+  <path d="M151 181 C170 188 190 207 209 229 L265 274" fill="none" stroke="#2474c6" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="265" cy="274" r="13" fill="#2474c6"/>
+  <circle cx="218" cy="181" r="8" fill="#d73a3a" stroke="#fff" stroke-width="3"/>
+  <circle cx="151" cy="181" r="8" fill="#2474c6" stroke="#fff" stroke-width="3"/>
+  <g font-family="sans-serif" font-size="12" font-weight="700">
+    <text x="243" y="176" fill="#d73a3a">R плечо</text>
+    <text x="18" y="176" fill="#2474c6">L плечо</text>
+    <text x="18" y="307" fill="#d73a3a">R назад</text>
+    <text x="268" y="297" fill="#2474c6">L вперёд</text>
+    <text x="272" y="451" fill="#d73a3a">R вперёд</text>
+    <text x="25" y="451" fill="#2474c6">L назад</text>
+  </g>
+</svg>

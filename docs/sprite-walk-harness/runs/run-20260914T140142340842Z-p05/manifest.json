@@ -1,0 +1,14 @@
+{
+  "run_id": "run-20260914T140142340842Z-p05",
+  "created_at": "20260914T140142340842Z",
+  "spec_version": 1,
+  "phase_id": 5,
+  "phase_name": "right down / weight acceptance",
+  "character_reference": "/home/helge/mybrain/ai-animation/sprite-walk-harness/character/hero_structural_flat_v6_helmet_diagonal.png",
+  "pose_guide": "/home/helge/mybrain/ai-animation/sprite-walk-harness/pose-guides/photo_frame_05_v3.png",
+  "result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T140142340842Z-p05/result.png",
+  "status": "pending_review",
+  "source_output": "/home/helge/.codex/generated_images/01a08b56-e5bc-76b3-a928-bdb6e8007fc8/exec-35c92d91-6a6e-452a-b6fc-df5b44d1702a.png",
+  "raw_result": "/home/helge/mybrain/ai-animation/sprite-walk-harness/runs/run-20260914T140142340842Z-p05/result_raw.png",
+  "notes": "Three phase-5 candidates using structural-flat v6 and photo_frame_05_v3; mechanically resized to 384x512 for review."
+}

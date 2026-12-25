@@ -1,0 +1,6 @@
+Use case: stylized-concept
+Asset type: one game-animation frame; compose and export for a 384×512 pixel 3:4 portrait cell.
+Input images: Image 1 locks the soft-flat astronaut. Image 2 is the exact phase-4 384×512 guide. It shows an important over-under relationship: the blue left-arm path in the guide is on top of the torso.
+Draw the same full-body right-facing astronaut. In this phase, the far LEFT shoulder is hidden behind the neck and backpack; from it, draw the left upper arm and forearm across the front of the chest and waist to a visible hand at screen-right. This left arm must obscure the torso contour. The near RIGHT shoulder is visible, but its arm travels screen-left behind body and backpack. This is a layer-order constraint, not an accessory or colour constraint.
+Right leg front heel contact; left leg rear toe contact. Keep Image 1 costume, proportions and soft flat style. Plain #00FF00 background only; no text, labels, grid, floor, shadow or watermark; exactly two arms, two legs, two hands, two boots.
+Avoid: using visible-shoulder arm as forward arm, left arm disappearing, right arm crossing body front, left-facing pose, altered scale, extra limbs.

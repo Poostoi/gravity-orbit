@@ -1,0 +1,16 @@
+Use case: stylized-concept
+Asset type: diagnostic 8-frame 2D game walk-cycle sheet for human pose review.
+Primary request: Create exactly one 1536×1024 pixel sprite sheet: 4 columns × 2 rows, each cell exactly 384×512 pixels. Read cells left-to-right, top-to-bottom as frames 0–7. One complete astronaut in each cell, same scale and shared ground baseline.
+Input images: Image 1 is CHARACTER REFERENCE — use only for astronaut identity: off-white and orange worn sci-fi suit, amber visor, large backpack, proportions and materials. Image 2 is POSE GUIDE CONTACT SHEET — use only for exact 0–7 limb geometry and anatomical sequencing; red means right limb and blue means left limb.
+Scene/backdrop: solid flat chroma green #00FF00, no checkerboard, no shadow, no scenery.
+Style/medium: detailed hand-painted realistic 2D game sprite, strict screen-right side profile.
+Global invariants: all 8 astronauts face screen-right. Never mirror, flip or turn any character left. Anatomical side swaps never change screen direction. Exactly two arms, two legs, two hands. The arm opposite the forward leg must be forward. Do not repeat a pose in another cell.
+Cell 0: left contact. Left heel forward contacts ground; right rear toe contacts; right arm forward, left arm behind.
+Cell 1: left down. Left foot is flat, bent and sole support beneath pelvis; right remains behind, leaving from toe; right arm forward, left arm behind.
+Cell 2: right passing. Left is the only support under pelvis; right knee bent, right foot passes directly under pelvis, not wide and not a high kick; left arm slightly forward, right arm slightly behind.
+Cell 3: right up/pre-contact. Left remains support; right leg is forward and raised just above ground, ready for heel contact; left arm forward, right arm behind.
+Cell 4: right contact. Right heel forward contacts ground; left rear toe contacts; left arm forward, right arm behind.
+Cell 5: right down. Right foot flat, bent and sole support beneath pelvis; left remains behind, leaving from toe; left arm forward, right arm behind.
+Cell 6: left passing. Right is the only support under pelvis; left knee bent, left foot passes directly under pelvis, not wide and not a high kick; right arm slightly forward, left arm slightly behind.
+Cell 7: left up/pre-contact. Right remains support; left leg forward and raised just above ground, ready for heel contact; right arm forward, left arm behind.
+Avoid: text, labels, watermark, grid lines, checkerboard, transparent-preview pattern, opaque black background, cropped boots or backpack, three-quarter view, left-facing figures, duplicated poses, generic march, same-side arm-and-leg swing, extra limbs.

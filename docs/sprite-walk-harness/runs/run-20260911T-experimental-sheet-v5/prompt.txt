@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: diagnostic 8-frame 2D game walk-cycle sheet for human pose review.
+Create exactly one 1536×1024 pixel sprite sheet: 4 columns × 2 rows, each cell exactly 384×512 pixels, read left-to-right then top-to-bottom as phases 0–7. Solid chroma-green #00FF00 background. One complete astronaut per cell, same scale and baseline.
+Image 1 is CHARACTER REFERENCE: use only identity, suit, helmet, backpack, materials and palette. Image 2 is the LAYER-AWARE POSE GUIDE: it is the exact authority for every limb position and draw order. Red is anatomical right; blue is anatomical left.
+All astronauts face screen-right in strict side profile. Exactly two arms, two legs and two hands. Keep every pose distinct and follow the guide exactly.
+Critical layer rule in guide phases 3–7: the blue LEFT forearm and glove visibly overlap the front of the chest or abdomen; they are the foremost arm layer. The red RIGHT arm is behind the torso and backpack; no red hand or red forearm may appear in front of chest, abdomen or belt. Do not substitute the visible right shoulder for the foreground arm.
+For phases 0–2, follow the guide's shown arm order. For phases 3–7, left hand foreground / right hand rear is mandatory. Never mirror, turn left, repeat a pose, use a generic march, make a high kick in passing frames, add text, labels, watermark, grid, scenery, shadows, extra limbs, checkerboard or cropped boots.

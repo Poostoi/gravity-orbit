@@ -1,0 +1,11 @@
+Input 1: structural-flat astronaut reference. Preserve character design and visual style only. Do not copy its standing arms or legs.
+
+Input 2: photo pose reference. Controls the exact side-view walk pose: profile, stride width, foot contacts, both visible arms and neutral body height.
+
+Frame 3 — phase 3, right up / pre-contact:
+L leg remains the rear support. R leg is forward, above ground and prepares heel contact; R is not yet weight-bearing.
+L arm is clearly forward; R arm is behind. Highest point of the step.
+
+Exactly two arms and two legs. Do not render a third arm, hand, or glove.
+
+384×512. Green chroma-key background.

@@ -1,0 +1,26 @@
+Use case: stylized-concept
+Asset type: diagnostic color-coded 8-frame 2D game walk-cycle sheet.
+
+Create one 1536×1024 image in an exact 4 columns × 2 rows grid. Each cell is exactly 384×512 pixels. One complete astronaut per cell, identical scale and baseline, always facing screen-right in strict side profile. Use a flat chroma-green #00FF00 background with no checkerboard, scenery, labels or text.
+
+Input roles:
+- CHARACTER_REFERENCE defines identity, helmet, suit, backpack, proportions, materials and base palette.
+- POSE_GUIDE_CONTACT_SHEET defines exact phase order, joint geometry and anatomical sides. Red is always anatomical RIGHT. Blue is always anatomical LEFT.
+
+Diagnostic anatomical markers are mandatory:
+- Put a bright RED band around the anatomical RIGHT wrist and a bright RED stripe from the RIGHT knee guard down onto the RIGHT boot.
+- Put a bright BLUE band around the anatomical LEFT wrist and a bright BLUE stripe from the LEFT knee guard down onto the LEFT boot.
+- These colors identify anatomy, not screen position. Never recolor whichever limb happens to be in front. The same physical right limbs remain red and the same physical left limbs remain blue through all eight frames.
+- Keep the markers clearly visible wherever the limb is not occluded. Do not put red or blue markers on the torso, helmet or backpack.
+
+Render phases left-to-right, then top-to-bottom:
+0. Left contact: BLUE left heel forward, RED right rear toe; RED right arm forward, BLUE left arm behind.
+1. Left down: BLUE left leg flat, bent and weight-bearing; RED right leg behind beginning toe-off; RED right arm forward, BLUE left arm behind.
+2. Right passing: BLUE left leg is the only support; RED right leg is bent and passes directly beneath the pelvis; BLUE left arm slightly forward, RED right arm slightly behind.
+3. Right pre-contact: BLUE left leg remains support behind; RED right leg is forward but raised; BLUE left arm forward, RED right arm behind.
+4. Right contact: RED right heel forward, BLUE left rear toe; BLUE left arm forward, RED right arm behind.
+5. Right down: RED right leg flat, bent and weight-bearing; BLUE left leg behind beginning toe-off; BLUE left arm forward, RED right arm behind.
+6. Left passing: RED right leg is the only support; BLUE left leg is bent and passes directly beneath the pelvis; RED right arm slightly forward, BLUE left arm slightly behind.
+7. Left pre-contact: RED right leg remains support behind; BLUE left leg is forward but raised; RED right arm forward, BLUE left arm behind.
+
+Hard constraints: exactly two arms and two legs in every cell; no duplicate poses; no side swap without contact; no high-kick passing pose; no mirrored or left-facing astronaut; no cropped body; no watermark. Preserve the red/blue anatomical identities even when limbs cross or become partially occluded.

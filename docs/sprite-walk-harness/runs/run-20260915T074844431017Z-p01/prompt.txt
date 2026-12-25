@@ -1,0 +1,11 @@
+Input 1: structural-flat astronaut reference. Preserve character design and visual style only. Do not copy its standing arms or legs.
+
+Input 2: photo pose reference. Controls the exact side-view walk pose: profile, stride width, foot contacts, both visible arms and neutral body height.
+
+Frame 1 — phase 1, left down / weight acceptance:
+L leg is flat, bent and weight-bearing in front of the pelvis. R leg remains behind and begins to leave from toe.
+R arm is forward; L arm is behind. Lowest point: pelvis above L support.
+
+Exactly two arms and two legs. Do not render a third arm, hand, or glove.
+
+384×512. Green chroma-key background.

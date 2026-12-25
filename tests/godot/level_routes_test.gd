@@ -9,17 +9,17 @@ const SCENES := [
 ]
 const ROUTES := [
 	[0, "RouteA", "RouteB", "RouteC", "Finish"],
-	[0, "BranchA", "Start", "RouteA", "RouteB", "RouteC", "Finish"],
+	[0, "RouteA", "BranchA", "RouteA", "RouteB", "RouteC", "BranchB", "RouteC", "Finish"],
 	[1, "RouteA", "RouteB", "RouteC", "Finish"],
-	[1, "BranchB", "RouteA", "BranchA", "RouteB", "RouteC", "Finish"],
-	[2, "RouteA", "RouteB", "BranchC", "RouteC", "Finish"],
-	[2, "BranchA", "BranchB", "RouteB", "BranchC", "RouteC", "Finish"],
-	[3, "RouteA", "RouteB", "BranchC", "RouteC", "Finish"],
-	[3, "BranchB", "BranchA", "Start", "RouteA", "RouteB", "BranchC", "RouteC", "Finish"],
-	[4, "RouteA", "RouteB", "RouteC", "RouteD", "Finish"],
-	[4, "BranchA", "BranchB", "BranchC", "RouteB", "RouteC", "BranchD", "RouteD", "Finish"],
+	[1, "RouteA", "BranchA", "RouteA", "Giant", "BranchB", "RouteC", "Finish"],
+	[2, "RouteA", "IceA", "RouteB", "IceB", "RouteC", "Finish"],
+	[2, "RouteA", "IceA", "RouteB", "BranchA", "RouteB", "IceB", "RouteC", "BranchB", "Finish"],
+	[3, "RouteA", "RouteB", "RouteC", "Finish"],
+	[3, "RouteA", "BranchA", "RouteA", "RouteB", "RouteC", "BranchB", "RouteC", "Finish"],
+	[4, "RouteA", "IceA", "RouteB", "RouteC", "Finish"],
+	[4, "RouteA", "BranchA", "Giant", "IceB", "BranchB", "RouteC", "Finish"],
 ]
-const CHARGE_CANDIDATES := [0.8, 1.1, 1.5]
+const CHARGE_CANDIDATES := [0.65, 0.85, 1.1, 1.5]
 
 var failures := 0
 var launches := 0
@@ -72,7 +72,7 @@ func _jump_to(level: Level, target: Planet) -> bool:
 	var charge_duration := 1.5
 	var aim_offset := INF
 	if not is_reversing:
-		var window := _best_launch_window(level, source, target, bounds, source.definition.angular_speed)
+		var window := _best_launch_window(level, source, target, bounds, source.definition.angular_speed, source.is_fragile(), source.definition.crumble_time)
 		charge_duration = window.x
 		aim_offset = window.y
 		if is_inf(aim_offset):
@@ -143,11 +143,13 @@ func _jump_to(level: Level, target: Planet) -> bool:
 	return false
 
 
-func _best_launch_window(level: Level, source: Planet, target: Planet, bounds: Rect2, omega: float) -> Vector2:
+func _best_launch_window(level: Level, source: Planet, target: Planet, bounds: Rect2, omega: float, is_fragile: bool = false, crumble_time: float = 0.0) -> Vector2:
 	var best_charge := 1.5
 	var best_offset := INF
 	var best_length := 0
 	for charge_duration: float in CHARGE_CANDIDATES:
+		if is_fragile and charge_duration > crumble_time - 0.55:
+			continue
 		var result := _aim_offset(level, source, target, bounds, charge_duration, omega)
 		if int(result.y) > best_length:
 			best_length = int(result.y)
@@ -191,7 +193,7 @@ func _aim_offset(level: Level, source: Planet, target: Planet, bounds: Rect2, ch
 				hit = source
 				break
 			for planet in planets:
-				if planet != source and position.distance_to(planet.global_position) <= planet.radius + 75.0:
+				if planet != source and not planet.is_repulsor() and position.distance_to(planet.global_position) <= planet.radius + 75.0:
 					hit = planet
 					break
 			if hit != null:
@@ -213,6 +215,10 @@ func _test_miss_and_restart() -> bool:
 	var level := SCENES[0].instantiate() as Level
 	root.add_child(level)
 	await _frames(4)
+	var route_a := level.planets.get_node("RouteA") as Planet
+	if not await _jump_to(level, route_a):
+		level.queue_free()
+		return false
 	var checkpoint := level.lantern_planets[0]
 	if not await _jump_to(level, checkpoint):
 		level.queue_free()
@@ -227,7 +233,7 @@ func _test_miss_and_restart() -> bool:
 	for frame in 1800:
 		var outward := (level.hero.global_position - checkpoint.global_position).angle()
 		var launch_angle := outward + checkpoint.get_rotation_delta(0.14)
-		if absf(angle_difference(launch_angle, Vector2.UP.angle())) < 0.035:
+		if absf(angle_difference(launch_angle, Vector2.DOWN.angle())) < 0.035:
 			aligned = true
 			break
 		await physics_frame

@@ -208,6 +208,7 @@ func _apply_takeoff(state: PhysicsDirectBodyState2D, body_position: Vector2) -> 
 
 	var outward := (body_position - current_surface_planet.global_position).normalized()
 	var surface_velocity := current_surface_planet.get_surface_velocity_at(body_position)
+	current_surface_planet.on_hero_departed()
 
 	departing_planet = current_surface_planet
 	departing_clear_frames = 0
@@ -266,6 +267,8 @@ func _land_on_surface_contact(state: PhysicsDirectBodyState2D, body_position: Ve
 func _land_on_planet(planet: Planet, body_position: Vector2) -> bool:
 	if hero_state != HeroState.FLYING or planet == null or planet == departing_planet:
 		return false
+	if planet.is_repulsor() or planet.is_broken():
+		return false
 
 	hero_state = HeroState.LANDING
 	departing_planet = null
@@ -277,6 +280,26 @@ func _land_on_planet(planet: Planet, body_position: Vector2) -> bool:
 	animated_sprite.play("land")
 	landed.emit(planet)
 	return true
+
+
+func release_from_broken_planet(planet: Planet) -> void:
+	if current_surface_planet != planet:
+		return
+	var offset := global_position - planet.global_position
+	var outward := Vector2.UP if offset.is_zero_approx() else offset.normalized()
+	var surface_velocity := planet.get_surface_velocity_at(global_position)
+	linear_velocity = surface_velocity * 0.45 + outward * 80.0
+	current_surface_planet = null
+	departing_planet = null
+	departing_clear_frames = 0
+	_clear_surface_collision_exception()
+	hero_state = HeroState.FLYING
+	charge_time = 0.0
+	jump_speed = 0.0
+	launch_charge_ratio = 0.0
+	jump_queued = false
+	animated_sprite.play("flight")
+	_send_charge_progress()
 
 
 func _get_surface_local_angle(planet: Planet, body_position: Vector2) -> float:
@@ -321,6 +344,8 @@ func _update_rotation(state: PhysicsDirectBodyState2D, body_position: Vector2, t
 			landing_clearance = (collision_shape.shape as RectangleShape2D).size.y * 0.5
 
 		for planet in active_planets:
+			if planet.is_repulsor() or planet.is_broken():
+				continue
 			var surface_direction := planet.global_position - body_position
 			var surface_gap := surface_direction.length() - planet.radius - landing_clearance
 			var field_radius := (planet.field_shape.shape as CircleShape2D).radius

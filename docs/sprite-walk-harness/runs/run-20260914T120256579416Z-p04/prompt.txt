@@ -1,0 +1,12 @@
+Input 1: structural-flat astronaut reference. Preserve character design and visual style only. Do not copy its standing arms or legs.
+
+Input 2: photo pose reference. Controls the exact side-view walk pose: profile, stride width, foot contacts, both visible arms and neutral body height.
+
+Frame 4 of 8 — right contact:
+R leg forward, L leg back.
+L arm forward, R arm back.
+Astronaut faces screen-right.
+
+Exactly two arms and two legs. Preserve the photo's two-arm silhouette. Do not render a third arm, hand, or glove.
+
+384×512. Green chroma-key background.

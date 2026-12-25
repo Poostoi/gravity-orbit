@@ -1,0 +1,35 @@
+{
+  "run_id": "run-20260919-fly-up-v1-c",
+  "task_id": "fly-up-v1",
+  "status": "accepted",
+  "attempt": 3,
+  "input_roles": {
+    "inputs/character-reference.png": "CHARACTER_REFERENCE",
+    "inputs/pose-guide.png": "POSE_GUIDE"
+  },
+  "input_sha256": {
+    "inputs/character-reference.png": "6f060b6e1734177b06fdc537904c7553419c726457d4eb171e7049c1906692ee",
+    "inputs/pose-guide.png": "9c288f99c0abb60e3cc279332bdeeb09c4da77266644927844a4178838d6c8bb"
+  },
+  "prompt": "prompt.txt",
+  "prompt_sha256": "a0b70645ed29fd4d25a9996f24c25bec0f341df9ac3ca3b6d9e167945dfa2203",
+  "result": {
+    "path": "result.png",
+    "sha256": "54d6820e0231fe316340b8624cdc26802b3261730c6990a76ed84c6d7a109145",
+    "width": 1086,
+    "height": 1448,
+    "format": "PNG RGBA",
+    "alpha_min": 0,
+    "alpha_max": 1,
+    "processing": "none"
+  },
+  "user_approved": true,
+  "accepted_asset": "../../accepted/flight/fly_up_v1.png",
+  "checks": {
+    "P0": "unverified",
+    "P1": "pass",
+    "P2": "unverified",
+    "P3": "unverified"
+  },
+  "notes": "Пользователь выбрал вариант 3 и утвердил его для полёта."
+}

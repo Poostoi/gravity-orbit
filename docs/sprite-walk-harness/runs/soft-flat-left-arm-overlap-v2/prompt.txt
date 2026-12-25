@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset: experimental 4×2 eight-frame astronaut walk sheet, 1536×1024, not final.
+Images: Image 1 is the soft-flat character reference. Image 2 is the complete walk geometry guide. Image 3 is the mandatory overlap map for the front arm in cells 3,4,5.
+Style: exact Image 1; full screen-right profile in all cells; uniform #00FF00 background; no floor, text, grid, labels, shadow or watermark.
+For cells 3,4,5, draw one arm over the body according to the heavy outlined path in Image 3. That arm must originate from the FAR, hidden LEFT shoulder. Its sleeve crosses in front of the chest, elbow is visible on the right-front edge of the body, and its full forearm plus glove lies in front of the hip. The arm connected to the visible near RIGHT shoulder must be the rear arm: it goes back toward the backpack and is occluded by torso. This requirement is about shoulder origin and overlap, not colour or accessory placement.
+Walk sequence: cells 0–3 L contact/down, R passing/pre-contact; cells 4–7 R contact/down, L passing/pre-contact; arms oppose legs. Keep two arms, two legs, two hands and two boots.
+Avoid: a forward arm that begins from the visible shoulder, left arm only as a rear hand, rear arm in front of chest, left-facing character, duplicated halves, extra limbs.
