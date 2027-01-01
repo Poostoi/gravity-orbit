@@ -1,0 +1,30 @@
+{
+  "id": "bonus-levels",
+  "title": "Дополнительные уровни-челленджи (Сектор I: 1А и 1Б)",
+  "note": "Система боковых уровней-челленджей (Скорость ⚡ и Тактика ◈), изогнутая карта маршрута, обратный таймер, разблокировка за фонари сектора, печати-награды и первая пара 1А/1Б.",
+  "actions": [
+    {
+      "id": "godot-tests",
+      "title": "Проверить Godot-тесты игры и прогрессии",
+      "type": "test",
+      "directory": "../..",
+      "command": ["make", "test"],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "level-lab-tests",
+      "title": "Проверить Level Lab и паритет физики",
+      "type": "test",
+      "directory": "../..",
+      "command": ["make", "test-level-lab"],
+      "timeoutSeconds": 180
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full",
+      "title": "Полная проверка игры и Level Lab",
+      "actionIds": ["godot-tests", "level-lab-tests"]
+    }
+  ]
+}

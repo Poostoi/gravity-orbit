@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/obsidian-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_8"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.5
+
+[sub_resource type="Resource" id="def_DockA"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.55
+
+[sub_resource type="Resource" id="def_FerryLine"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = 1.35
+orbit_axis_a = Vector2(115.8, 403.7)
+orbit_axis_b = Vector2(0.0, 0.0)
+orbit_period = 12.0
+
+[sub_resource type="Resource" id="def_NorthIsle"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = -1.6
+
+[sub_resource type="Resource" id="def_SouthIsle"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = 1.6
+
+[sub_resource type="Resource" id="def_DockB"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.55
+
+[sub_resource type="Resource" id="def_PreFin"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.5
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_8")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.2
+
+[node name="Level16" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 16
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/NorthIsle"), NodePath("Planets/SouthIsle")]
+metadata/_design_id = "L-16-FERRY-INTRO"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="DockA" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(969.6, -174.0)
+definition = SubResource("def_DockA")
+
+[node name="FerryLine" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1922.7, -405.7)
+definition = SubResource("def_FerryLine")
+
+[node name="NorthIsle" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1674.6, -1270.8)
+definition = SubResource("def_NorthIsle")
+
+[node name="SouthIsle" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2170.7, 459.5)
+definition = SubResource("def_SouthIsle")
+
+[node name="DockB" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2903.1, -686.8)
+definition = SubResource("def_DockB")
+
+[node name="PreFin" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4201.7, -1600.1)
+definition = SubResource("def_PreFin")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(5426.2, -2409.0)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -220.0)
+
+[editable path="Hero"]

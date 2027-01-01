@@ -80,6 +80,9 @@ func update_reactivity(hero: Hero, delta: float) -> void:
 			continue
 
 		var is_current := planet == current_planet
+		if planet.is_moving():
+			rect.position = planet.global_position - Vector2.ONE * float(entry["field_radius"])
+			needs_redraw = true
 		var dist := hero_pos.distance_to(planet.global_position)
 		var near := 1.0 - smoothstep(1300.0, 2700.0, dist)
 
@@ -106,6 +109,27 @@ func update_reactivity(hero: Hero, delta: float) -> void:
 
 
 func _draw() -> void:
+	for entry in _entries:
+		var planet: Planet = entry["planet"]
+		if not is_instance_valid(planet) or not planet.is_moving():
+			continue
+		var def := planet.definition
+		var path_col := Color("#a995f5", 0.38)
+		if def.orbit_axis_b.is_zero_approx():
+			var p_start := to_local(planet.get_orbit_origin() - def.orbit_axis_a)
+			var p_end := to_local(planet.get_orbit_origin() + def.orbit_axis_a)
+			draw_dashed_line(p_start, p_end, path_col, 2.0, 10.0, true)
+			draw_circle(p_start, 4.0, path_col)
+			draw_circle(p_end, 4.0, path_col)
+		else:
+			var steps := 32
+			for i in steps:
+				if i % 2 == 1:
+					continue
+				var t0 := def.orbit_period * float(i) / float(steps)
+				var t1 := def.orbit_period * float(i + 1) / float(steps)
+				draw_line(to_local(planet.get_orbit_position_at(t0)), to_local(planet.get_orbit_position_at(t1)), path_col, 2.0, true)
+
 	for entry in _entries:
 		var visibility: float = entry["visibility"]
 		if visibility <= 0.003:

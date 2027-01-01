@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/obsidian-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_8"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.5
+
+[sub_resource type="Resource" id="def_EntryDock"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.5
+
+[sub_resource type="Resource" id="def_RingLift"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.35
+orbit_axis_a = Vector2(566.4, 252.2)
+orbit_axis_b = Vector2(-252.2, 566.4)
+orbit_period = 16.0
+
+[sub_resource type="Resource" id="def_StationNorth"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = -1.55
+
+[sub_resource type="Resource" id="def_StationSouth"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = 1.55
+
+[sub_resource type="Resource" id="def_StationEast"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = -1.55
+
+[sub_resource type="Resource" id="def_ExitDock"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.45
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_8")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.2
+
+[node name="Level17" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 17
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/StationNorth"), NodePath("Planets/StationSouth"), NodePath("Planets/StationEast")]
+metadata/_design_id = "L-17-CIRCULAR-LIFT"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-56.9, 127.9)
+definition = SubResource("def_Start")
+
+[node name="EntryDock" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1165.3, 431.3)
+definition = SubResource("def_EntryDock")
+
+[node name="RingLift" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2156.0, 959.9)
+definition = SubResource("def_RingLift")
+
+[node name="StationNorth" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2611.5, -63.3)
+definition = SubResource("def_StationNorth")
+
+[node name="StationSouth" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1700.4, 1983.1)
+definition = SubResource("def_StationSouth")
+
+[node name="StationEast" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(3211.7, 1342.4)
+definition = SubResource("def_StationEast")
+
+[node name="ExitDock" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4464.1, 2118.9)
+definition = SubResource("def_ExitDock")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(5964.6, 2436.7)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(-56.9, -92.1)
+
+[editable path="Hero"]

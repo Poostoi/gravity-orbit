@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_7"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.6
+
+[sub_resource type="Resource" id="def_PendA"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = 2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_ShortStop"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 270.0
+radius = 130.0
+field_radius = 350.0
+gravity_strength = 1220.0
+angular_speed = -1.75
+
+[sub_resource type="Resource" id="def_FarArc"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.7
+
+[sub_resource type="Resource" id="def_PendB"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = -2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_PreFin"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.7
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.2
+
+[node name="Level07" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 7
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/ShortStop"), NodePath("Planets/FarArc")]
+metadata/_design_id = "L-07-PENDULUM-CHARGE"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="PendA" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(898.0, 233.4)
+definition = SubResource("def_PendA")
+
+[node name="ShortStop" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1741.8, 13.5)
+definition = SubResource("def_ShortStop")
+
+[node name="FarArc" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1548.3, 1186.4)
+definition = SubResource("def_FarArc")
+
+[node name="PendB" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2606.8, 1182.6)
+definition = SubResource("def_PendB")
+
+[node name="PreFin" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(3459.1, 1742.7)
+definition = SubResource("def_PreFin")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4502.2, 1883.7)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -220.0)
+
+[editable path="Hero"]

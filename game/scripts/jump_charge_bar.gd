@@ -10,7 +10,7 @@ const READY_END_COLOR := Color("f2be54", 1.0)
 const FLASH_GLOW_COLOR := Color("8ef5c8", 0.38)
 const THRESHOLD_COLOR := Color(0.94, 0.98, 1.0, 0.90)
 
-@export var segment_count: int = 9
+@export var segment_count: int = 12
 @export var base_distance: float = 74.0
 @export var wing_half_width: float = 29.0
 @export var chevron_depth: float = 13.0
@@ -117,12 +117,27 @@ func _draw() -> void:
 	var p_thresh := _sample_chevron(minimum_charge_ratio, p_left, p_tip, p_right)
 	draw_line(p_thresh - dir * (half_track + 2.5), p_thresh + dir * (half_track + 2.5), THRESHOLD_COLOR, 2.2, true)
 
+	var mid_u := lerpf(minimum_charge_ratio, 1.0, 0.5)
+	var p_mid := _sample_chevron(mid_u, p_left, p_tip, p_right)
+	draw_line(p_mid - dir * (half_track + 1.5), p_mid + dir * (half_track + 1.5), Color(0.94, 0.98, 1.0, 0.50), 1.5, true)
+
 	var tri_base := p_tip + dir * (half_track + 2.5)
 	var tri_tip := p_tip + dir * (half_track + 8.5)
 	var tri_color := READY_START_COLOR if is_ready else RIM_DIM_COLOR
 	if is_ready and ready_flash > 0.0:
 		tri_color = tri_color.lightened(ready_flash * 0.28)
 	draw_colored_polygon(PackedVector2Array([tri_base - perp * 5.0, tri_tip, tri_base + perp * 5.0]), tri_color)
+
+	if is_ready:
+		var eff_ratio := clampf(inverse_lerp(minimum_charge_ratio, 1.0, charge_ratio), 0.0, 1.0)
+		var dot_span := lerpf(18.0, 68.0, pow(eff_ratio, 1.3))
+		var dot_origin := p_tip + dir * (half_track + 14.0)
+		var dot_color := READY_START_COLOR.lerp(READY_END_COLOR, eff_ratio)
+		for idx in 3:
+			var frac := float(idx + 1) / 3.0
+			var dot_pos := dot_origin + dir * (dot_span * frac)
+			var dot_radius := lerpf(2.6, 1.7, frac)
+			draw_circle(dot_pos, dot_radius, Color(dot_color, lerpf(0.85, 0.50, frac)))
 
 
 func _sample_chevron(u: float, p_left: Vector2, p_tip: Vector2, p_right: Vector2) -> Vector2:

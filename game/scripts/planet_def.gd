@@ -59,3 +59,40 @@ extends Resource
 	set(value):
 		is_repulsor = value
 		changed.emit()
+
+@export_group("Motion")
+@export var orbit_axis_a: Vector2 = Vector2.ZERO:
+	set(value):
+		orbit_axis_a = value
+		changed.emit()
+
+@export var orbit_axis_b: Vector2 = Vector2.ZERO:
+	set(value):
+		orbit_axis_b = value
+		changed.emit()
+
+@export var orbit_period: float = 0.0:
+	set(value):
+		orbit_period = value
+		changed.emit()
+
+@export var orbit_phase: float = 0.0:
+	set(value):
+		orbit_phase = value
+		changed.emit()
+
+@export_group("LaunchSector")
+@export var launch_sector_boost: float = 1.0:
+	set(value):
+		launch_sector_boost = value
+		changed.emit()
+
+@export var launch_sector_angle_deg: float = 0.0:
+	set(value):
+		launch_sector_angle_deg = value
+		changed.emit()
+
+@export var launch_sector_half_width_deg: float = 28.0:
+	set(value):
+		launch_sector_half_width_deg = value
+		changed.emit()

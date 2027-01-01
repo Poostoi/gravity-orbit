@@ -1,0 +1,83 @@
+name: Deploy Gravity Orbit to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "game/**"
+      - "tools/build_web.py"
+      - ".github/workflows/deploy-gh-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot binary and export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/bin/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-stable-linux-x86_64
+
+      - name: Install Godot and Web export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.local/bin ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          BASE_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -fsSL "${BASE_URL}/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot_bin
+          mv /tmp/godot_bin/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/.local/bin/godot
+          chmod +x ~/.local/bin/godot
+
+          curl -fsSL "${BASE_URL}/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates_raw
+          mv /tmp/templates_raw/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -rf /tmp/godot.zip /tmp/godot_bin /tmp/templates.tpz /tmp/templates_raw
+
+      - name: Build web bundle
+        env:
+          ADSGRAM_BLOCK_ID: ${{ vars.ADSGRAM_BLOCK_ID }}
+          MOCK_ADS: ${{ vars.MOCK_ADS }}
+          TELEMETRY_ENABLED: ${{ vars.TELEMETRY_ENABLED }}
+          TELEMETRY_ENDPOINT: ${{ vars.TELEMETRY_ENDPOINT }}
+          TELEMETRY_API_KEY: ${{ vars.TELEMETRY_API_KEY }}
+          YM_COUNTER_ID: ${{ vars.YM_COUNTER_ID }}
+        run: |
+          ~/.local/bin/godot --version
+          python3 tools/build_web.py --godot ~/.local/bin/godot --no-gzip
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

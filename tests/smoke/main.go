@@ -41,6 +41,19 @@ func main() {
 		fmt.Println("FAIL: index.html не содержит canvas (не Godot web-билд?)")
 		os.Exit(1)
 	}
+	for _, marker := range []string{"telegram-web-app.js", "GravityPlatform", "config.js"} {
+		if !strings.Contains(string(body), marker) {
+			fmt.Printf("FAIL: index.html не содержит %s\n", marker)
+			os.Exit(1)
+		}
+	}
+
+	cfgResp, err := http.Get(server.URL + "/config.js")
+	if err != nil || cfgResp.StatusCode != http.StatusOK {
+		fmt.Println("FAIL: config.js не отдаётся со статусом 200")
+		os.Exit(1)
+	}
+	cfgResp.Body.Close()
 
 	// Проверяем, что сопутствующие ассеты есть (по имени, собранному из index.html не вышло — по базовым именам Godot: index.wasm / index.js / index.pck).
 	for _, asset := range []string{"index.wasm", "index.js", "index.pck"} {

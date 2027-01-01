@@ -19,6 +19,15 @@
 - По замечаниям пользователя править документы; в чате сообщать только суть правки, ссылку и необходимые вопросы.
 - Предложения, согласованные требования и результаты проверки отмечать отдельно. Создание контракта не разрешает реализацию.
 - Контракт по структуре уровней: [tasks/level-design/contract.md](tasks/level-design/contract.md).
+- Полигон и пайплайн левел-дизайна (Level Lab): [tasks/level-lab/contract.md](tasks/level-lab/contract.md).
+  - Аудит уровней и разнообразия кампании: `python3 tools/level_lab.py audit game/scenes/levels --out /tmp/gravity-level-lab-audit`
+  - Пакетный перебор вариантов (`--grid`): `python3 tools/level_lab.py sweep --spec <spec.json> --grid ... --out /tmp/gravity-level-lab-sweep`
+  - Стресс-тест лаба с ботами: `python3 tools/level_lab.py stress --spec <spec.json|level.tscn> --runs 5000 --seed 20261227 --workers 8 --out /tmp/stress`
+  - Интерактивный полигон в Godot: `python3 tools/level_lab.py play --spec <spec.json|level.tscn>`
+  - Экспорт в сцену: `python3 tools/level_lab.py export --spec <spec.json> --out game/scenes/levels/level_XX.tscn`
+  - Проверка Level Lab и паритета физики: `make test-level-lab`
+  - **Постоянное хранение артефактов:** финальные и рабочие артефакты левел-дизайна (макро-планы, спецификации уровней `*.json`, итоговые отчёты кампаний) **запрещено хранить только в `/tmp`** — сохраняй их в репозитории (`tasks/level-redesign/specs/` для кампании `L01–L10`, `tasks/<id>/specs/` для новых задач). В `/tmp` допускаются только временные промежуточные прогоны и кэши.
+  - Источник истины спецификаций основной кампании `L01–L10`: [tasks/level-redesign/specs/](tasks/level-redesign/specs/).
 
 ### Работа с проектом
 
@@ -202,3 +211,23 @@
 10. Сохранить новый ассет и сообщить путь.
 
 Нарушать порядок нельзя. Если шаг технически невозможен, остановиться и объяснить конкретное ограничение.
+
+## Telegram Mini App и Web-деплой
+
+Подробная инструкция: [docs/telegram-deploy.md](docs/telegram-deploy.md). Ключи хранятся в `.env` (по шаблону `.env.example`, файл `.env` в `.gitignore`).
+
+- Собрать web-билд (`build/`, `config.js`, `.nojekyll`, `.gz`): `make export-web`
+- Локальный web-сервер (`http://127.0.0.1:8000`, `/healthz`): `make serve`
+- Проверка платформы/рекламы/облачного прогресса: `make test-platform`
+- Настроить команды и Menu Button бота по `.env`: `make tg-setup`
+- Запустить локальный long-polling бота (`/start`, `/play`): `make tg-bot`
+- Проверить бота и публичный HTTPS URL Mini App: `make tg-verify`
+- Собрать и задеплоить `build/` на свой сервер по SSH: `make deploy-ssh`
+
+## Телеметрия и аналитика
+
+Спецификация: [tasks/telemetry/contract.md](tasks/telemetry/contract.md).
+
+- Проверить клиентскую, серверную и аналитическую части: `make test-telemetry`
+- Запустить локальный Go-коллектор (`:8090`, JSONL в `services/telemetry/telemetry_data`): `make telemetry-server`
+- Построить Markdown-отчёт и SQLite БД (`/tmp/gravity-telemetry-report.md`, `/tmp/gravity-telemetry.db`): `make telemetry-report`

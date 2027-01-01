@@ -102,6 +102,7 @@ func show_rewarded(placement: String = "revive") -> bool:
 	get_tree().paused = true
 	AudioServer.set_bus_mute(0, true)
 
+	var started_ms := Time.get_ticks_msec()
 	var rewarded := false
 	var api := _get_js_api()
 	var has_native := api != null and bool(api.isRewardedAvailable())
@@ -119,6 +120,9 @@ func show_rewarded(placement: String = "revive") -> bool:
 	AudioServer.set_bus_mute(0, _saved_muted_before_ad)
 	get_tree().paused = _saved_paused_before_ad
 	_rewarded_in_flight = false
+	var t := _telemetry()
+	if t != null:
+		t.track_ad_result("rewarded", placement, "completed" if rewarded else "failed", Time.get_ticks_msec() - started_ms)
 	return rewarded
 
 
@@ -140,6 +144,7 @@ func show_interstitial(cooldown_sec: float = 90.0) -> void:
 	get_tree().paused = true
 	AudioServer.set_bus_mute(0, true)
 
+	var started_ms := Time.get_ticks_msec()
 	var cb := JavaScriptBridge.create_callback(_on_js_interstitial_done)
 	_js_callbacks.append(cb)
 	api.showInterstitial(cb)
@@ -150,6 +155,39 @@ func show_interstitial(cooldown_sec: float = 90.0) -> void:
 	AudioServer.set_bus_mute(0, _saved_muted_before_ad)
 	get_tree().paused = _saved_paused_before_ad
 	_interstitial_in_flight = false
+	var t := _telemetry()
+	if t != null:
+		t.track_ad_result("interstitial", "between_levels", "completed", Time.get_ticks_msec() - started_ms)
+
+
+func get_player_id() -> String:
+	var api := _get_js_api()
+	if api == null:
+		return ""
+	var raw = api.getOrCreatePlayerId()
+	return str(raw) if raw != null else ""
+
+
+func get_platform_user_hash() -> String:
+	var api := _get_js_api()
+	if api == null:
+		return ""
+	var raw = api.getPlatformUserHash()
+	return str(raw) if raw != null else ""
+
+
+func send_telemetry_batch(batch_json: String, use_beacon: bool = false) -> bool:
+	var api := _get_js_api()
+	if api == null:
+		return false
+	return bool(api.sendTelemetryBatch(batch_json, use_beacon))
+
+
+func track_platform_goal(goal_name: String, params_json: String = "{}") -> void:
+	var api := _get_js_api()
+	if api == null:
+		return
+	api.trackPlatformGoal(goal_name, params_json)
 
 
 func load_local_progress_json() -> String:
@@ -217,6 +255,9 @@ func _on_js_visibility_changed(args: Array) -> void:
 	_visibility_hidden = hidden
 
 	if _rewarded_in_flight or _interstitial_in_flight:
+		var t := _telemetry()
+		if t != null:
+			t.track_visibility_changed(hidden)
 		visibility_pause_changed.emit(hidden)
 		return
 
@@ -229,4 +270,11 @@ func _on_js_visibility_changed(args: Array) -> void:
 		AudioServer.set_bus_mute(0, _saved_muted_before_hide)
 		get_tree().paused = _saved_paused_before_hide
 
+	var t := _telemetry()
+	if t != null:
+		t.track_visibility_changed(hidden)
 	visibility_pause_changed.emit(hidden)
+
+
+func _telemetry() -> Node:
+	return get_node_or_null("/root/Telemetry")

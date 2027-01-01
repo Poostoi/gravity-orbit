@@ -1,0 +1,38 @@
+{
+  "id": "level-lab",
+  "title": "Level Lab: полигон и пайплайн левел-дизайна",
+  "note": "Быстрый баллистический симулятор-аналитик, библиотека параметрических блоков, --grid перебор, контакт-листы и интерактивный полигон в Godot.",
+  "actions": [
+    {
+      "id": "unit",
+      "title": "Проверить Python-тесты Level Lab",
+      "type": "test",
+      "directory": "../..",
+      "command": ["python3", "-m", "unittest", "discover", "-s", "tests/python", "-p", "test_*.py", "-v"],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "parity",
+      "title": "Проверить паритет физики и сцену Level Lab в Godot",
+      "type": "test",
+      "directory": "../..",
+      "command": ["make", "test-level-lab"],
+      "timeoutSeconds": 180
+    },
+    {
+      "id": "audit",
+      "title": "Прогнать аудит текущих уровней L1-L10",
+      "type": "test",
+      "directory": "../..",
+      "command": ["python3", "tools/level_lab.py", "audit", "game/scenes/levels", "--out", "/tmp/gravity-level-lab-audit"],
+      "timeoutSeconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full",
+      "title": "Полная проверка Level Lab",
+      "actionIds": ["unit", "parity", "audit"]
+    }
+  ]
+}

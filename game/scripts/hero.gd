@@ -10,11 +10,12 @@ enum HeroState {
 }
 
 signal charge_ratio_changed(ratio: float)
+signal charge_cancelled(charge_ratio: float)
 signal landed(planet: Planet)
 signal takeoff
 
-@export var min_jump_time: float = 0.5
-@export var max_charge_time: float = 1.5
+@export var min_jump_time: float = 0.25
+@export var max_charge_time: float = 2.05
 @export var min_jump_speed: float = 300.0
 @export var max_jump_speed: float = 900.0
 @export var tangential_velocity_factor: float = 0.45
@@ -41,6 +42,7 @@ var surface_local_angle := 0.0
 var charge_time := 0.0
 var jump_speed := 0.0
 var launch_charge_ratio := 0.0
+var last_takeoff_charge_ratio := 0.0
 var jump_queued := false
 var respawn_pending := false
 var respawn_transform := Transform2D.IDENTITY
@@ -77,9 +79,12 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		total_gravity = HeroPhysics.calculate_gravity(body_position, active_planets)
 		state.apply_central_force(total_gravity * mass)
 
+	var landing_gravity := total_gravity
+	if current_surface_planet == null:
+		landing_gravity = HeroPhysics.calculate_landing_gravity(body_position, active_planets)
 	_follow_surface(state)
 	_update_rotation(state, state.transform.origin, total_gravity)
-	_update_flight_animation(state.linear_velocity, total_gravity)
+	_update_flight_animation(state.linear_velocity, landing_gravity)
 
 func _on_animation_finished() -> void:
 	if animated_sprite.animation != &"land":
@@ -124,11 +129,14 @@ func _release_jump() -> void:
 	)
 
 	if jump_speed == 0.0:
+		var cancelled_ratio := clampf(charge_time / maxf(max_charge_time, 0.001), 0.0, 1.0)
 		launch_charge_ratio = 0.0
 		hero_state = HeroState.GROUNDED
 		animated_sprite.play("idle")
+		charge_cancelled.emit(cancelled_ratio)
 	else:
-		launch_charge_ratio = clampf(inverse_lerp(min_jump_time, max_charge_time, charge_time), 0.0, 1.0)
+		var linear_charge := clampf(inverse_lerp(min_jump_time, max_charge_time, charge_time), 0.0, 1.0)
+		launch_charge_ratio = pow(linear_charge, 1.3)
 		hero_state = HeroState.LAUNCHING
 		animated_sprite.play("launch")
 
@@ -208,18 +216,20 @@ func _apply_takeoff(state: PhysicsDirectBodyState2D, body_position: Vector2) -> 
 
 	var outward := (body_position - current_surface_planet.global_position).normalized()
 	var surface_velocity := current_surface_planet.get_surface_velocity_at(body_position)
+	var effective_jump_speed := jump_speed * current_surface_planet.get_launch_boost_for_direction(outward)
 	current_surface_planet.on_hero_departed()
 
 	departing_planet = current_surface_planet
 	departing_clear_frames = 0
 	state.linear_velocity = HeroPhysics.calculate_launch_velocity(
 		outward,
-		jump_speed,
+		effective_jump_speed,
 		surface_velocity,
 		launch_charge_ratio,
 		tangential_velocity_factor,
 		tangential_velocity_cap
 	)
+	last_takeoff_charge_ratio = launch_charge_ratio
 	launch_charge_ratio = 0.0
 	current_surface_planet = null
 	hero_state = HeroState.FLYING

@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 PlatformBridge="*res://scripts/platform_bridge.gd"
+Telemetry="*res://scripts/telemetry.gd"
 
 [display]
 

@@ -1,0 +1,38 @@
+{
+  "id": "telemetry",
+  "title": "Телеметрия и продуктовая аналитика Gravity Orbit",
+  "note": "Сквозной сбор игровых метрик (Godot Telemetry -> PlatformBridge / HTTP / Яндекс.Метрика / JSONL), Go-коллектор и Python/SQLite-анализатор.",
+  "actions": [
+    {
+      "id": "godot",
+      "title": "Проверить клиентскую телеметрию в Godot",
+      "type": "test",
+      "directory": "../..",
+      "command": ["godot", "--headless", "--path", "game", "--script", "tests/godot/telemetry_test.gd"],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "go",
+      "title": "Проверить Go-коллектор телеметрии",
+      "type": "test",
+      "directory": "../../services/telemetry",
+      "command": ["go", "test", "-v", "./..."],
+      "timeoutSeconds": 120
+    },
+    {
+      "id": "python",
+      "title": "Проверить Python-анализатор и конфиг web-билда",
+      "type": "test",
+      "directory": "../..",
+      "command": ["python3", "-m", "unittest", "tests/python/test_telemetry_report.py", "-v"],
+      "timeoutSeconds": 120
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "full",
+      "title": "Полная проверка телеметрии",
+      "actionIds": ["godot", "go", "python"]
+    }
+  ]
+}

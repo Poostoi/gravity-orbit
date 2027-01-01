@@ -1,0 +1,210 @@
+{
+  "level_number": 1,
+  "level_id": "",
+  "challenge_type": "",
+  "challenge_sector": 0,
+  "unlock_lanterns": 0,
+  "display_code": "",
+  "display_title": "",
+  "time_limit": 0.0,
+  "seal_id": "",
+  "design_id": "L-01-IMPULSE",
+  "name": "level_01_first_impulse",
+  "start_planet": "Start",
+  "finish_planet": "Finish",
+  "lantern_planets": [
+    "HighOrb"
+  ],
+  "map_padding": 350.0,
+  "background_sector_override": -1,
+  "macro_shape": "diagonal_ne",
+  "meta": {},
+  "planets": [
+    {
+      "name": "Start",
+      "x": 0.0,
+      "y": 1400.0,
+      "radius": 150.0,
+      "field_radius": 400.0,
+      "gravity_strength": 1380.0,
+      "angular_speed": 1.25,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 310.0,
+      "texture": "res://assets/sprites/planet/earth-stylized-centered.png",
+      "role": "",
+      "block_id": ""
+    },
+    {
+      "name": "Step1",
+      "x": 1080.0,
+      "y": 1180.0,
+      "radius": 155.0,
+      "field_radius": 425.0,
+      "gravity_strength": 1460.0,
+      "angular_speed": -1.25,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 320.0,
+      "texture": "res://assets/sprites/planet/mars-planet.png",
+      "role": "",
+      "block_id": ""
+    },
+    {
+      "name": "HighOrb",
+      "x": 2140.0,
+      "y": 560.0,
+      "radius": 145.0,
+      "field_radius": 400.0,
+      "gravity_strength": 1380.0,
+      "angular_speed": 1.3,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 300.0,
+      "texture": "res://assets/sprites/planet/rose-desert-planet.png",
+      "role": "",
+      "block_id": ""
+    },
+    {
+      "name": "LowOrb",
+      "x": 2220.0,
+      "y": 1460.0,
+      "radius": 145.0,
+      "field_radius": 400.0,
+      "gravity_strength": 1380.0,
+      "angular_speed": 1.25,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 300.0,
+      "texture": "res://assets/sprites/planet/mineral-planet.png",
+      "role": "",
+      "block_id": ""
+    },
+    {
+      "name": "Step2",
+      "x": 3360.0,
+      "y": 1020.0,
+      "radius": 155.0,
+      "field_radius": 425.0,
+      "gravity_strength": 1460.0,
+      "angular_speed": -1.25,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 320.0,
+      "texture": "res://assets/sprites/planet/copper-patina-planet.png",
+      "role": "",
+      "block_id": ""
+    },
+    {
+      "name": "Finish",
+      "x": 4580.0,
+      "y": 620.0,
+      "radius": 165.0,
+      "field_radius": 430.0,
+      "gravity_strength": 1500.0,
+      "angular_speed": 1.1,
+      "reversal_rate": 0.0,
+      "reversal_phase": 0.0,
+      "crumble_time": 0.0,
+      "respawn_time": 3.2,
+      "is_repulsor": false,
+      "orbit_axis_a": [
+        0.0,
+        0.0
+      ],
+      "orbit_axis_b": [
+        0.0,
+        0.0
+      ],
+      "orbit_period": 0.0,
+      "orbit_phase": 0.0,
+      "launch_sector_boost": 1.0,
+      "launch_sector_angle_deg": 0.0,
+      "launch_sector_half_width_deg": 28.0,
+      "visual_diameter": 340.0,
+      "texture": "res://assets/sprites/planet/marble-planet.png",
+      "role": "",
+      "block_id": ""
+    }
+  ]
+}

@@ -44,6 +44,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	for planet in lantern_planets:
+		if planet == null or planet.is_broken():
+			continue
 		_draw_lantern(planet, lit_lanterns.get(planet, false))
 
 	if finish_planet != null:

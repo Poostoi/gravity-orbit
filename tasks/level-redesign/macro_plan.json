@@ -1,0 +1,401 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-26",
+  "audit_baseline": {
+    "report_path": "/tmp/gravity-level-lab-audit/report.json",
+    "campaign_path": "/tmp/gravity-level-lab-audit/campaign.json",
+    "passing_levels": [3, 8, 10],
+    "avg_quality_score": 23.38,
+    "direction_spread_deg": 5.8,
+    "shortcut_fail_levels": [1, 2, 4, 5, 6, 7, 9],
+    "all_lanterns_below_levels": [1, 5, 6, 8],
+    "broken_giant_levels": [2, 5, 8, 9, 10],
+    "missing_pendulum": true
+  },
+  "mechanics_verdict": {
+    "game_code_changes_required": false,
+    "resolved_by_planet_def": [
+      "Giant trap: gravity_strength >= 3400.0, field_radius >= 680.0, radius 220-260 -> escape_full_charge_deg <= 6.0",
+      "Catapult: launch_sector_boost 1.40-1.55, gap_out 1350-1750 -> catapult_required == true and max_flight >= 1200",
+      "Pendulum: reversal_rate 1.80-2.20 -> is_meaningful_pendulum == true",
+      "Precision dose: distances + field sizes + overshoot hazards -> full_charge_cheese_ratio <= 0.55"
+    ],
+    "blocks_py_gaps": [
+      "Apply geometry_variant (lat_k) to giant_slingshot, split_fork, repulsor_bend, ferry_crossing",
+      "Extend split_fork to support upper_mod & lower_mod (neutral, fragile, pendulum, repulsor_guard, ferry), 2-step risky branch and explicit rejoin_node",
+      "Add lantern_target / lantern_side (outer_guide, escape_helper, above, outer_arc, risky_branch) to avoid lantern_below_ratio > 0.5",
+      "Add optional combo modifiers (crumble_time, reversal_rate) or combo blocks (catapult_into_slingshot, ferry_pendulum_chain) for L8-L10",
+      "Use 'fragile' naming consistently instead of 'ice' since no low-friction ice physics exists"
+    ]
+  },
+  "global_gates": {
+    "min_hops_min": 3,
+    "max_flight_distance_px_min": 1200.0,
+    "open_void_flight_ratio_min": 0.3,
+    "distinct_routes_count_min": 2,
+    "dead_end_lanterns_max": 0,
+    "lantern_below_ratio_max": 0.5,
+    "full_charge_cheese_ratio_max": 0.55,
+    "next_hop_visible_ratio_min": 0.85,
+    "giant_escape_full_charge_deg_max": 6.0,
+    "campaign_similarity_pair_max": 0.7
+  },
+  "levels": [
+    {
+      "level_number": 1,
+      "design_id": "L-01-IMPULSE",
+      "name": "level_01_first_impulse",
+      "macro_shape": "diagonal_ne",
+      "start_angle_deg": -32.0,
+      "core_idea": "Базовое дозирование заряда, первая сквозная развилка и первый длинный открытый перелёт без спец-модификаторов.",
+      "mechanics": ["precision_dose", "split_fork", "open_void_flight"],
+      "lanterns": {
+        "count": 2,
+        "placement": ["верхняя ветка сквозной развилки (выше старта)", "дальний якорь после открытого перелёта"],
+        "max_below_ratio": 0.0
+      },
+      "target_metrics": {
+        "min_hops": [4, 5],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.35",
+        "max_flight_distance_px": ">=1250",
+        "next_hop_visible_ratio": ">=0.90"
+      },
+      "anti_repeat": "Чистая база на diagonal_ne (-32°), без спец-механик.",
+      "starter_spec": {
+        "level_number": 1,
+        "design_id": "L-01-IMPULSE",
+        "name": "level_01_first_impulse",
+        "macro": {
+          "shape": "diagonal_ne",
+          "start_angle_deg": -32.0,
+          "origin": [600.0, 2200.0],
+          "turns_deg": [-8.0, 14.0, -10.0, 6.0]
+        },
+        "start": {
+          "radius": 92.0,
+          "field_radius": 340.0,
+          "gravity_strength": 1150.0,
+          "angular_speed": 0.95
+        },
+        "blocks": [
+          {
+            "id": "dose_open",
+            "type": "precision_dose",
+            "geometry_variant": "arc",
+            "gap": 720.0,
+            "overshoot_hazard": "none",
+            "lantern": false
+          },
+          {
+            "id": "fork_mid",
+            "type": "split_fork",
+            "mirror": 1,
+            "span": 1180.0,
+            "spread": 390.0,
+            "upper_mod": "neutral",
+            "lantern_branch": "risky"
+          },
+          {
+            "id": "void_anchor",
+            "type": "neutral_step",
+            "geometry_variant": "stagger",
+            "gap": 1260.0,
+            "radius": 86.0,
+            "field_radius": 360.0,
+            "gravity": 1300.0,
+            "angular_speed": -1.05,
+            "lantern": true
+          },
+          {
+            "id": "dose_approach",
+            "type": "precision_dose",
+            "geometry_variant": "counter_curve",
+            "gap": 760.0,
+            "overshoot_hazard": "none",
+            "lantern": false
+          }
+        ],
+        "finish": {
+          "gap": 860.0,
+          "turn_deg": -12.0
+        }
+      }
+    },
+    {
+      "level_number": 2,
+      "design_id": "L-02-SLINGSHOT",
+      "name": "level_02_gravity_slingshot",
+      "macro_shape": "climb_up",
+      "start_angle_deg": -68.0,
+      "core_idea": "Вертикальный подъём и знакомство с Giant как ловушкой: прохождение через гравитационную пращу.",
+      "mechanics": ["giant_slingshot", "precision_dose"],
+      "blocks_plan": [
+        {"type": "precision_dose", "geometry_variant": "line", "role": "дозированный вход на подъём"},
+        {"type": "giant_slingshot", "giant_gravity": 3500.0, "outer_guide": true, "escape_helper": "fragile", "role": "гигант-ловушка и дуга пращи"},
+        {"type": "neutral_step", "geometry_variant": "arc", "gap": 1260.0, "role": "длинный диагональный выход"},
+        {"type": "precision_dose", "geometry_variant": "stagger", "role": "точный заход на финиш"}
+      ],
+      "lanterns": {
+        "count": 2,
+        "placement": ["outer_guide на дуге пращи (сбоку-сверху)", "верхний якорь выхода"],
+        "max_below_ratio": 0.0
+      },
+      "target_metrics": {
+        "min_hops": [4, 5],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.35",
+        "max_flight_distance_px": ">=1250",
+        "next_hop_visible_ratio": ">=0.85",
+        "giant_escape_full_charge_deg": "<=6.0"
+      },
+      "anti_repeat": "Смена курса на вертикальный climb_up (-68°); введение Giant вместо split_fork."
+    },
+    {
+      "level_number": 3,
+      "design_id": "L-03-THIN-ICE",
+      "name": "level_03_thin_ice",
+      "macro_shape": "arc_down",
+      "start_angle_deg": 46.0,
+      "core_idea": "Дуга вниз-вправо с введением Fragile: быстрый темп на верхней хрупкой ветке vs безопасный нижний спуск.",
+      "mechanics": ["fragile", "split_fork", "precision_dose"],
+      "blocks_plan": [
+        {"type": "neutral_step", "geometry_variant": "arc", "role": "разгон на спуск"},
+        {"type": "split_fork", "upper_mod": "fragile", "mirror": -1, "lantern_branch": "risky", "role": "верхняя хрупкая ветка vs нижний обход"},
+        {"type": "precision_dose", "geometry_variant": "stagger", "gap": 1250.0, "role": "длинный дозированный перелёт"},
+        {"type": "neutral_step", "geometry_variant": "counter_curve", "modifier": "fragile", "role": "финальный ритм-прыжок"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["верхняя хрупкая ветка (2 шт. / вход и апекс)", "боковой якорь перед финишем"],
+        "max_below_ratio": 0.34
+      },
+      "target_metrics": {
+        "min_hops": [4, 6],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.50",
+        "open_void_flight_ratio": ">=0.35",
+        "max_flight_distance_px": ">=1250",
+        "next_hop_visible_ratio": ">=0.85"
+      },
+      "anti_repeat": "Инверсия угла (+46° vs -68°); Fragile без Repulsor и без Giant."
+    },
+    {
+      "level_number": 4,
+      "design_id": "L-04-PENDULUM",
+      "name": "level_04_reverse_pendulum",
+      "macro_shape": "s_curve",
+      "start_angle_deg": -28.0,
+      "core_idea": "S-кривая с введением Pendulum (узкое окно короткого заряда перед разворотом) и Repulsor-изгибом.",
+      "mechanics": ["pendulum_window", "repulsor_bend", "split_fork"],
+      "blocks_plan": [
+        {"type": "pendulum_window", "geometry_variant": "arc", "reversal_rate": 1.95, "role": "знакомство с окном разворота"},
+        {"type": "repulsor_bend", "mirror": 1, "turn_deg": 48.0, "role": "отталкивающий изгиб + длинный перелёт >=1250"},
+        {"type": "split_fork", "upper_mod": "pendulum", "lantern_branch": "risky", "role": "развилка маятник vs обход"},
+        {"type": "precision_dose", "geometry_variant": "line", "role": "финишное дозирование"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["выход из первого маятника (сверху)", "внешняя дуга репульсора (сбоку)", "ветка маятника в развилке"],
+        "max_below_ratio": 0.34
+      },
+      "target_metrics": {
+        "min_hops": [5, 6],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.35",
+        "max_flight_distance_px": ">=1250",
+        "next_hop_visible_ratio": ">=0.85",
+        "is_meaningful_pendulum": true
+      },
+      "anti_repeat": "S-кривая вместо arc_down; нет Fragile (ломаем шаблон Ice+Repulsor)."
+    },
+    {
+      "level_number": 5,
+      "design_id": "L-05-TWIN-ORBITS",
+      "name": "level_05_twin_orbits",
+      "macro_shape": "diamond_split",
+      "start_angle_deg": -10.0,
+      "core_idea": "Мид-босс ромб: две полноценные сквозные ветки — верхняя через Giant-пращу, нижняя через Pendulum + Repulsor.",
+      "mechanics": ["giant_slingshot", "pendulum_window", "repulsor_bend", "precision_dose"],
+      "blocks_plan": [
+        {"type": "split_fork", "role": "макро-расход на 2 маршрута"},
+        {"type": "giant_slingshot", "branch": "upper", "giant_gravity": 3550.0, "outer_guide": true, "role": "верхняя ветка через пращу (>=1300)"},
+        {"type": "pendulum_window", "branch": "lower", "reversal_rate": 2.0, "role": "нижняя ветка: маятник"},
+        {"type": "repulsor_bend", "branch": "lower", "mirror": -1, "role": "нижняя ветка: разворот к слиянию"},
+        {"type": "precision_dose", "geometry_variant": "counter_curve", "overshoot_hazard": "repulsor", "role": "общее слияние и финиш"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["outer_guide верхней пращи", "боковой вход развилки", "выход нижней ветки перед слиянием"],
+        "max_below_ratio": 0.34
+      },
+      "target_metrics": {
+        "min_hops": [4, 6],
+        "distinct_routes_count": ">=3",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.38",
+        "max_flight_distance_px": ">=1300",
+        "next_hop_visible_ratio": ">=0.85",
+        "giant_escape_full_charge_deg": "<=6.0",
+        "is_meaningful_pendulum": true
+      },
+      "anti_repeat": "Ромбовидная топология вместо s_curve; без Fragile; выбор стиля прохождения."
+    },
+    {
+      "level_number": 6,
+      "design_id": "L-06-FERRY",
+      "name": "level_06_cosmic_ferry",
+      "macro_shape": "diagonal_se",
+      "start_angle_deg": 36.0,
+      "core_idea": "Диагональный спуск и чистое знакомство с Ferry/Orbit (along и ellipse) через длинные открытые перелёты.",
+      "mechanics": ["ferry_crossing", "split_fork", "precision_dose"],
+      "blocks_plan": [
+        {"type": "precision_dose", "geometry_variant": "line", "role": "выход на причал"},
+        {"type": "ferry_crossing", "orbit_mode": "along", "role": "линейный паром (перелёт >=1350)"},
+        {"type": "split_fork", "mirror": 1, "lantern_branch": "risky", "role": "верхний обходной островок vs прямой ход"},
+        {"type": "ferry_crossing", "orbit_mode": "ellipse", "role": "эллиптическая переправа к финишу"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["верхний островок развилки", "внешний апекс орбиты", "боковой якорь"],
+        "max_below_ratio": 0.34
+      },
+      "target_metrics": {
+        "min_hops": [4, 6],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.50",
+        "open_void_flight_ratio": ">=0.40",
+        "max_flight_distance_px": ">=1350",
+        "next_hop_visible_ratio": ">=0.85"
+      },
+      "anti_repeat": "Спуск +36° и новая механика Ferry; нет Giant, Pendulum, Repulsor и Fragile."
+    },
+    {
+      "level_number": 7,
+      "design_id": "L-07-RICOCHET",
+      "name": "level_07_void_ricochet",
+      "macro_shape": "arc_up",
+      "start_angle_deg": -54.0,
+      "core_idea": "Высокая дуга вверх-вправо: комбо Repulsor + Ferry + Fragile (рикошет в тайминг парома и рискованная верхняя хрупкая дуга).",
+      "mechanics": ["repulsor_bend", "ferry_crossing", "fragile", "precision_dose"],
+      "blocks_plan": [
+        {"type": "repulsor_bend", "mirror": -1, "turn_deg": 35.0, "role": "рикошет на верхнюю дугу"},
+        {"type": "ferry_crossing", "orbit_mode": "ellipse", "role": "перехват в верхней точке (>=1300)"},
+        {"type": "split_fork", "upper_mod": "fragile", "lantern_branch": "risky", "role": "верхняя хрупкая ветка vs нижний обход"},
+        {"type": "precision_dose", "geometry_variant": "stagger", "overshoot_hazard": "repulsor", "role": "дозирование на спуске к финишу"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["вершина дуги репульсора", "верхняя хрупкая ветка", "боковой выход перед финишем"],
+        "max_below_ratio": 0.0
+      },
+      "target_metrics": {
+        "min_hops": [5, 6],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.38",
+        "max_flight_distance_px": ">=1300",
+        "next_hop_visible_ratio": ">=0.85"
+      },
+      "anti_repeat": "Высокая дуга -54° vs спуск +36° на L6; уникальная связка Repulsor+Ferry+Fragile без Giant."
+    },
+    {
+      "level_number": 8,
+      "design_id": "L-08-CATAPULT",
+      "name": "level_08_catapult_leap",
+      "macro_shape": "diagonal_ne",
+      "start_angle_deg": -22.0,
+      "core_idea": "Введение Catapult: обязательный длинный буст-перелёт (1450-1650 px) через открытую пустоту к развилке с Pendulum.",
+      "mechanics": ["catapult_leap", "pendulum_window", "split_fork", "precision_dose"],
+      "blocks_plan": [
+        {"type": "precision_dose", "geometry_variant": "counter_curve", "role": "точный выход на сектор трамплина"},
+        {"type": "catapult_leap", "geometry_variant": "stagger", "boost": 1.45, "gap_out": 1520.0, "role": "обязательный длинный прыжок с бустом"},
+        {"type": "split_fork", "upper_mod": "pendulum", "lantern_branch": "risky", "role": "верхний маятник vs нижний обход"},
+        {"type": "pendulum_window", "geometry_variant": "arc", "reversal_rate": 2.05, "role": "финишный тайминг"}
+      ],
+      "lanterns": {
+        "count": 3,
+        "placement": ["верхняя точка приёма после трамплина", "ветка маятника", "боковой якорь"],
+        "max_below_ratio": 0.34
+      },
+      "target_metrics": {
+        "min_hops": [4, 6],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.45",
+        "open_void_flight_ratio": ">=0.42",
+        "max_flight_distance_px": ">=1450",
+        "next_hop_visible_ratio": ">=0.85",
+        "catapult_required": true,
+        "is_meaningful_pendulum": true
+      },
+      "anti_repeat": "Новое ядро Catapult; без Ferry, Repulsor, Fragile и Giant; разнесено с L1 на 7 уровней."
+    },
+    {
+      "level_number": 9,
+      "design_id": "L-09-SPIRAL",
+      "name": "level_09_spiral_of_giants",
+      "macro_shape": "spiral_out",
+      "start_angle_deg": -48.0,
+      "core_idea": "Раскручивающаяся спираль: Catapult запускает героя в пращу Giant-ловушки с перехватом на Ferry.",
+      "mechanics": ["catapult_leap", "giant_slingshot", "ferry_crossing", "precision_dose"],
+      "blocks_plan": [
+        {"type": "catapult_leap", "geometry_variant": "arc", "boost": 1.48, "gap_out": 1500.0, "role": "бросок в зону пращи"},
+        {"type": "giant_slingshot", "giant_gravity": 3600.0, "outer_guide": true, "escape_helper": "fragile", "role": "гравитационный разворот по спирали"},
+        {"type": "ferry_crossing", "orbit_mode": "along", "mirror": -1, "role": "перехват на внешнем витке"},
+        {"type": "precision_dose", "geometry_variant": "stagger", "overshoot_hazard": "repulsor", "role": "точная посадка на финиш"}
+      ],
+      "lanterns": {
+        "count": 4,
+        "placement": ["outer_guide гиганта", "боковой карман после трамплина", "внешний виток спирали", "альтернативный верхний выход"],
+        "max_below_ratio": 0.25
+      },
+      "target_metrics": {
+        "min_hops": [5, 7],
+        "distinct_routes_count": ">=2",
+        "full_charge_cheese_ratio": "<=0.40",
+        "open_void_flight_ratio": ">=0.42",
+        "max_flight_distance_px": ">=1500",
+        "next_hop_visible_ratio": ">=0.85",
+        "catapult_required": true,
+        "giant_escape_full_charge_deg": "<=6.0"
+      },
+      "anti_repeat": "Уникальная форма spiral_out (-48°); комбо Catapult+Giant+Ferry без Pendulum."
+    },
+    {
+      "level_number": 10,
+      "design_id": "L-10-FINAL",
+      "name": "level_10_final_orbit",
+      "macro_shape": "s_curve",
+      "start_angle_deg": 40.0,
+      "custom_turns_deg": [-55.0, 58.0, -50.0, 42.0],
+      "core_idea": "Финал кампании на зеркальной S-кривой (старт вниз-вправо, затем взлёт): две сквозные ветки с проверкой всех механик и финальный трамплин через пращу.",
+      "mechanics": ["pendulum_window", "ferry_crossing", "fragile", "repulsor_bend", "catapult_leap", "giant_slingshot"],
+      "blocks_plan": [
+        {"type": "pendulum_window", "geometry_variant": "arc", "reversal_rate": 2.15, "role": "входной фильтр тайминга"},
+        {"type": "split_fork", "role": "макро-развилка: верх Ferry+Fragile, низ Repulsor+Precision"},
+        {"type": "catapult_leap", "geometry_variant": "counter_curve", "boost": 1.5, "gap_out": 1580.0, "role": "длинный бросок вверх-вправо"},
+        {"type": "giant_slingshot", "giant_gravity": 3650.0, "outer_guide": true, "escape_helper": "fragile", "role": "финальная праща к финишу"}
+      ],
+      "lanterns": {
+        "count": 4,
+        "placement": ["верхняя ветка развилки", "боковой выход нижней ветки", "верхний якорь перед трамплином", "outer_guide финальной пращи"],
+        "max_below_ratio": 0.25
+      },
+      "target_metrics": {
+        "min_hops": [6, 8],
+        "distinct_routes_count": ">=3",
+        "full_charge_cheese_ratio": "<=0.40",
+        "open_void_flight_ratio": ">=0.40",
+        "max_flight_distance_px": ">=1550",
+        "next_hop_visible_ratio": ">=0.85",
+        "catapult_required": true,
+        "giant_escape_full_charge_deg": "<=6.0",
+        "is_meaningful_pendulum": true
+      },
+      "anti_repeat": "Инвертированная S-кривая (+40°) в контраст с L9 (-48° spiral_out) и L4 (-28° s_curve); синтез всей кампании."
+    }
+  ]
+}

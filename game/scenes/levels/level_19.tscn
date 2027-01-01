@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/obsidian-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ice-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_7"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.6
+
+[sub_resource type="Resource" id="def_DockWest"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.7
+
+[sub_resource type="Resource" id="def_RingLift"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.4
+orbit_axis_a = Vector2(606.5, -128.9)
+orbit_axis_b = Vector2(128.9, 606.5)
+orbit_period = 15.0
+
+[sub_resource type="Resource" id="def_IceNorth"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 385.0
+gravity_strength = 1320.0
+angular_speed = 1.9
+crumble_time = 2.42
+respawn_time = 3.2
+
+[sub_resource type="Resource" id="def_IceSouth"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 385.0
+gravity_strength = 1320.0
+angular_speed = -1.9
+crumble_time = 2.42
+respawn_time = 3.2
+
+[sub_resource type="Resource" id="def_IceEast"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 385.0
+gravity_strength = 1320.0
+angular_speed = 1.9
+crumble_time = 2.42
+respawn_time = 3.2
+
+[sub_resource type="Resource" id="def_SafeExit"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.7
+
+[sub_resource type="Resource" id="def_ExitDock"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.6
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.25
+
+[node name="Level19" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 19
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/IceNorth"), NodePath("Planets/IceSouth"), NodePath("Planets/IceEast")]
+metadata/_design_id = "L-19-LIFT-ICE"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(37.4, 176.1)
+definition = SubResource("def_Start")
+
+[node name="DockWest" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1113.9, -339.0)
+definition = SubResource("def_DockWest")
+
+[node name="RingLift" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2230.2, -474.0)
+definition = SubResource("def_RingLift")
+
+[node name="IceNorth" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1997.3, -1569.6)
+definition = SubResource("def_IceNorth")
+
+[node name="IceSouth" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2463.0, 621.5)
+definition = SubResource("def_IceSouth")
+
+[node name="IceEast" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(3271.6, -961.2)
+definition = SubResource("def_IceEast")
+
+[node name="SafeExit" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(3417.2, -276.5)
+definition = SubResource("def_SafeExit")
+
+[node name="ExitDock" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4172.3, -764.2)
+definition = SubResource("def_ExitDock")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(5257.0, -1240.1)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(37.4, -43.9)
+
+[editable path="Hero"]

@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/violet-gas-planet.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_8"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.65
+
+[sub_resource type="Resource" id="def_Entry"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 400.0
+gravity_strength = 1380.0
+angular_speed = -1.7
+
+[sub_resource type="Resource" id="def_PendChain1"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = 2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_FastBypass"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -2.15
+
+[sub_resource type="Resource" id="def_PendChain2"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = -2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_MidAnchor"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 2.05
+
+[sub_resource type="Resource" id="def_PendChain3"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = 2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_8")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.25
+
+[node name="Level09" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 9
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/PendChain1"), NodePath("Planets/PendChain2"), NodePath("Planets/FastBypass")]
+metadata/_design_id = "L-09-PENDULUM-CASCADE"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="Entry" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-361.3, -849.9)
+definition = SubResource("def_Entry")
+
+[node name="PendChain1" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1241.8, -1355.7)
+definition = SubResource("def_PendChain1")
+
+[node name="FastBypass" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-271.7, -1916.8)
+definition = SubResource("def_FastBypass")
+
+[node name="PendChain2" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1745.5, -2175.2)
+definition = SubResource("def_PendChain2")
+
+[node name="MidAnchor" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-784.8, -2753.9)
+definition = SubResource("def_MidAnchor")
+
+[node name="PendChain3" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1711.1, -3303.3)
+definition = SubResource("def_PendChain3")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1914.6, -4282.4)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -220.0)
+
+[editable path="Hero"]

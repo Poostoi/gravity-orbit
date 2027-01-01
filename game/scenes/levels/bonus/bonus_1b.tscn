@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/pastel-gas-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/amethyst-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_7"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 360.0
+gravity_strength = 1400.0
+angular_speed = 0.8
+
+[sub_resource type="Resource" id="def_PrismA"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 250.0
+radius = 120.0
+field_radius = 340.0
+gravity_strength = 950.0
+angular_speed = 1.0
+
+[sub_resource type="Resource" id="def_RepulsorTop"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 270.0
+radius = 130.0
+field_radius = 400.0
+gravity_strength = 2300.0
+angular_speed = 0.0
+is_repulsor = true
+
+[sub_resource type="Resource" id="def_Reverser"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 380.0
+gravity_strength = 1500.0
+angular_speed = 1.9
+reversal_rate = 1.4
+
+[sub_resource type="Resource" id="def_Pivot"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 380.0
+gravity_strength = 1450.0
+angular_speed = -0.95
+
+[sub_resource type="Resource" id="def_RepulsorBot"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 270.0
+radius = 130.0
+field_radius = 400.0
+gravity_strength = 2300.0
+angular_speed = 0.0
+is_repulsor = true
+
+[sub_resource type="Resource" id="def_GiantLens"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 440.0
+radius = 215.0
+field_radius = 620.0
+gravity_strength = 2050.0
+angular_speed = 0.55
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 420.0
+gravity_strength = 1600.0
+angular_speed = 0.5
+
+[node name="Bonus1B" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 0
+level_id = "1b"
+challenge_type = "tactic"
+challenge_sector = 1
+unlock_lanterns = 12
+display_code = "1Б"
+display_title = "Гравитационная линза"
+seal_id = "sector1_tactic"
+background_sector_override = 0
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = []
+metadata/_design_id = "B-1B"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="PrismA" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(800.0, 380.0)
+definition = SubResource("def_PrismA")
+
+[node name="RepulsorTop" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1420.0, -100.0)
+definition = SubResource("def_RepulsorTop")
+
+[node name="Reverser" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1760.0, 720.0)
+definition = SubResource("def_Reverser")
+
+[node name="Pivot" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2860.0, 140.0)
+definition = SubResource("def_Pivot")
+
+[node name="RepulsorBot" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(3540.0, -280.0)
+definition = SubResource("def_RepulsorBot")
+
+[node name="GiantLens" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4560.0, 420.0)
+definition = SubResource("def_GiantLens")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(6400.0, 220.0)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -220.0)
+
+[editable path="Hero"]

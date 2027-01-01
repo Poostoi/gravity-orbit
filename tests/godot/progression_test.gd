@@ -17,7 +17,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var levels := LevelCatalogScript.discover()
 	_check(levels.has(1), "каталог должен находить сцену уровня №1")
-	for number in range(1, 6):
+	for number in range(1, 21):
 		_check(levels.has(number), "каталог должен находить сцену уровня №%d" % number)
 
 	var progress := ProgressStoreScript.create_progress(1)
@@ -50,22 +50,43 @@ func _run() -> void:
 	var first_level: Level = first_run.current_level
 	var ui: GameUI = first_level.get_node("GameUI")
 	var before_time := first_level.elapsed_time
+	var before_hud_timer := ui.hud_timer_label.text
+	_check(ui.hud_timer_panel.visible and ui.hud_pause_button.visible, "HUD показывает таймер и кнопку паузы")
+	_check(ui.hud_level_panel.visible and ui.hud_level_label.text == "УРОВЕНЬ 01", "HUD показывает номер текущего уровня")
+	_check(ui.hud_lanterns_panel.visible and ui.hud_lantern_icons.get_child_count() == first_level.lantern_planets.size(), "HUD показывает слоты всех фонарей уровня")
 	for frame in 3:
 		await process_frame
 	_check(first_level.elapsed_time > before_time, "таймер идёт во время игры")
+	_check(ui.hud_timer_label.text == LevelSelect.format_time(first_level.elapsed_time) and ui.hud_timer_label.text != before_hud_timer, "HUD таймер обновляется в реальном времени")
+	first_level.score = 1
+	first_level.lanterns_changed.emit(1, first_level.lantern_planets.size())
+	_check((ui.hud_lantern_icons.get_child(0) as TextureRect).texture == ui._lantern_lit_tex, "зажжённый фонарь сразу обновляется в HUD")
 	ui._set_pause(true)
 	var paused_time := first_level.elapsed_time
+	var paused_hud_timer := ui.hud_timer_label.text
 	for frame in 3:
 		await process_frame
-	_check(first_level.elapsed_time == paused_time, "таймер не учитывает паузу")
+	_check(first_level.elapsed_time == paused_time and ui.hud_timer_label.text == paused_hud_timer, "таймер не учитывает паузу")
 	ui._set_pause(false)
+	var time_before_life_loss := first_level.elapsed_time
+	first_level._lose_life()
+	for frame in 3:
+		await process_frame
+	_check(first_level.elapsed_time > time_before_life_loss and not first_level.is_game_over, "при потере жизни таймер продолжает тикать")
+	_click_at(ui.hud_pause_button.get_global_rect().get_center())
+	await process_frame
+	_check(paused and ui.pause_open and not ui.hud_pause_button.visible, "клик по кнопке паузы открывает меню паузы")
+	_check(first_level.hero.hero_state != Hero.HeroState.CHARGING, "клик по кнопке паузы не запускает заряд прыжка")
+	_click_at(ui.pause_resume_button.get_global_rect().get_center())
+	await process_frame
+	_check(not paused and not ui.pause_open and ui.hud_pause_button.visible, "кнопка «Продолжить» закрывает меню паузы")
 	first_level.is_level_completed = true
 	first_level.level_completed.emit(3, 5)
 	await process_frame
 	_check(first_run.current_level == first_level, "после финиша экран результата сохраняет уровень")
 	_check(paused and ui.result_center.visible, "после финиша результат должен ставить игру на паузу")
-	_check(ui.result_score.text.contains("Очки: 3 / 5") and not ui.result_score.text.contains("Лучший счёт"), "результат показывает текущие очки")
-	_check(ui.result_score.text.contains("Лучшее время"), "результат показывает лучшее время")
+	_check(ui.lantern_card.visible and ui.lantern_value.text == "3 / 5", "результат показывает текущие очки")
+	_check(ui.best_card.visible and not ui.best_value.text.is_empty(), "результат показывает лучшее время")
 	_check(ui.next_button.visible and ui.next_button.has_focus(), "следующий уровень должен получать фокус")
 	_check(first_run.progress.unlocked_levels.has(2), "финиш первого уровня должен открывать второй")
 	ui.next_button.pressed.emit()
@@ -74,16 +95,27 @@ func _run() -> void:
 	var second_level: Level = first_run.current_level
 	var second_ui: GameUI = second_level.get_node("GameUI")
 	second_ui._set_pause(true)
-	_check(second_ui.pause_select_button.visible and second_ui.pause_select_button.has_focus(), "меню паузы показывает выбор уровня и передаёт ему фокус")
+	_check(second_ui.pause_resume_button.visible and second_ui.pause_resume_button.has_focus(), "меню паузы фокусирует кнопку «Продолжить»")
+	_check(second_ui.pause_select_button.visible, "меню паузы показывает кнопку «Выбор уровня»")
+	var pause_escape := InputEventKey.new()
+	pause_escape.keycode = KEY_ESCAPE
+	pause_escape.physical_keycode = KEY_ESCAPE
+	pause_escape.pressed = true
+	root.push_input(pause_escape)
+	await process_frame
+	_check(not paused and not second_ui.pause_open, "повторный Esc закрывает меню паузы")
+	second_ui._set_pause(true)
 	var pause_restart := InputEventKey.new()
 	pause_restart.keycode = KEY_SPACE
 	pause_restart.physical_keycode = KEY_SPACE
 	pause_restart.pressed = true
 	root.push_input(pause_restart)
-	_check(first_run.current_level != second_level and not paused, "Space перезапускает уровень из паузы даже при фокусе на кнопке карты")
+	_check(first_run.current_level != second_level and not paused, "Space перезапускает уровень из паузы даже при фокусе на кнопках")
+	_check((first_run.current_level.get_node("GameUI") as GameUI).hud_timer_label.text == "00:00.00", "полный рестарт сбрасывает HUD таймер")
 	second_level = first_run.current_level
 	second_ui = second_level.get_node("GameUI")
 	second_ui._set_pause(true)
+	await process_frame
 	_click_at(second_ui.pause_select_button.get_global_rect().get_center())
 	await process_frame
 	_check(first_run.current_level == null and first_run.level_select.visible and not paused, "выбор уровня из паузы открывает маршрут и снимает паузу")
@@ -93,7 +125,7 @@ func _run() -> void:
 	second_ui = second_level.get_node("GameUI")
 	second_level.is_game_over = true
 	second_level.game_over.emit()
-	_check(paused and second_ui.result_title.text == "Вы пролетели!", "поражение должно открывать экран")
+	_check(paused and second_ui.result_title.text == "ВЫ ПРОЛЕТЕЛИ!", "поражение должно открывать экран")
 	_check(not second_ui.next_button.visible and second_ui.retry_button.visible, "при поражении доступен повтор")
 	second_ui.select_button.grab_focus()
 	var escape := InputEventKey.new()
@@ -141,7 +173,7 @@ func _run() -> void:
 	var route: LevelSelect = first_run.level_select
 	_move_to(route.buttons[0].global_position + route.buttons[0].size * Vector2(0.5, 0.43))
 	await process_frame
-	_check(route.selected == 1 and route.buttons[0].has_focus() and route.detail.text.contains("Лучшее время") and not route.detail.text.contains("Очки"), "наведение синхронизирует описание, подсветку и клавиатурный фокус")
+	_check(route.selected == 1 and route.buttons[0].has_focus() and route._best_pill.visible and route._lantern_pill.visible, "наведение синхронизирует описание, подсветку и клавиатурный фокус")
 	_move_to(Vector2.ZERO)
 	await process_frame
 	_check(route.selected == 1 and route.buttons[0].has_focus(), "уход мыши сохраняет фокус уровня, доступного клавиатуре")
@@ -150,7 +182,7 @@ func _run() -> void:
 	var replay_ui: GameUI = replay.get_node("GameUI")
 	replay.is_level_completed = true
 	replay.level_completed.emit(1, 5)
-	_check(replay_ui.result_score.text.contains("Очки: 1 / 5") and not replay_ui.result_score.text.contains("Лучший счёт") and replay_ui.result_score.text.contains("Лучшее время"), "повтор показывает текущие очки и лучшее время")
+	_check(replay_ui.lantern_card.visible and replay_ui.lantern_value.text == "1 / 5" and replay_ui.best_card.visible, "повтор показывает текущие очки и лучшее время")
 	replay_ui.select_button.pressed.emit()
 	await process_frame
 	_check(first_run.level_select.buttons[1].has_focus(), "после финиша маршрут фокусирует следующий уровень")
@@ -198,21 +230,25 @@ func _run() -> void:
 	_check(not paused_level.background_music.playing, "при рестарте во время паузы старая музыка должна остановиться до снятия паузы")
 	_check(not paused, "выбор уровня из паузы должен снять паузу")
 	_check(returning_run.current_level.level_number == 1, "после выбора должен открыться выбранный уровень")
-	returning_run.progress.unlocked_levels.append(5)
-	returning_run._start_level(5)
+	returning_run.progress.unlocked_levels.append(20)
+	returning_run._start_level(20)
 	var last_level: Level = returning_run.current_level
 	var last_ui: GameUI = last_level.get_node("GameUI")
 	last_level.is_level_completed = true
 	last_level.level_completed.emit(0, 0)
 	_check(not last_ui.next_button.visible and last_ui.select_button.has_focus(), "последний уровень фокусирует маршрут")
-	_check(last_ui.result_title.text == "Победа", "последний уровень показывает победу")
-	_check(not last_ui.result_score.text.contains("Очки") and last_ui.result_score.text.contains("Время"), "без фонарей показано время без нулевых очков")
+	_check(last_ui.result_title.text == "ПОБЕДА", "последний уровень показывает победу")
+	_check(not last_ui.lantern_card.visible and last_ui.time_card.visible, "без фонарей показано время без нулевых очков")
+	last_ui._set_lanterns(0, 0)
+	_check(not last_ui.hud_lanterns_panel.visible, "HUD скрывает блок фонарей на уровне без фонарей")
 	last_ui.retry_button.pressed.emit()
 	_check(returning_run.current_level != last_level and not paused, "повтор последнего уровня запускает его заново")
 	paused = false
 	returning_run.queue_free()
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_GAME_SAVE))
+
+	await _run_bonus_tests()
 
 	await create_timer(0.15).timeout
 
@@ -251,3 +287,102 @@ func _check(condition: bool, message: String) -> void:
 		return
 	failures += 1
 	printerr("FAIL: " + message)
+
+
+func _run_bonus_tests() -> void:
+	var levels := LevelCatalogScript.discover()
+	_check(levels.size() == 20, "основной каталог должен содержать только 20 уровней")
+	var bonus := LevelCatalogScript.discover_bonus()
+	_check(bonus.has("1a") and bonus.has("1b"), "бонусный каталог должен находить 1a и 1b")
+	if not bonus.has("1a") or not bonus.has("1b"):
+		return
+	_check(bonus["1a"].sector == 1 and bonus["1a"].unlock_lanterns == 8 and bonus["1a"].time_limit > 0.0, "метаданные 1a корректны")
+	_check(bonus["1b"].sector == 1 and bonus["1b"].unlock_lanterns == 12 and bonus["1b"].time_limit == 0.0, "метаданные 1b корректны")
+
+	var legacy := ProgressStoreScript.normalize_progress({"version": 1, "unlocked_levels": [1, 2], "scores": {"1": {"score": 3, "max_score": 3}}})
+	_check(legacy.has("bonus_scores") and legacy.has("seals"), "старое сохранение мигрирует с bonus_scores и seals")
+	var p := ProgressStoreScript.create_progress(1)
+	p = ProgressStoreScript.record_result(p, 1, 2, 2, 2, 10.0)
+	p = ProgressStoreScript.record_result(p, 2, 3, 3, 3, 12.0)
+	p = ProgressStoreScript.record_result(p, 3, 2, 3, 4, 15.0)
+	_check(ProgressStoreScript.get_sector_lanterns(p, 1) == 7, "сумма фонарей сектора I считается точно")
+	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "при 7 фонарях 1a ещё закрыт")
+	p = ProgressStoreScript.record_result(p, 4, 1, 3, 5, 18.0)
+	_check(ProgressStoreScript.get_sector_lanterns(p, 1) == 8, "сумма фонарей стала 8")
+	_check(ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "при 8 фонарях 1a открыт")
+	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1b"]), "при 8 фонарях 1b ещё закрыт")
+	var p12 := ProgressStoreScript.record_result(p, 5, 4, 4, 6, 20.0)
+	_check(ProgressStoreScript.get_sector_lanterns(p12, 1) == 12, "сумма фонарей стала 12")
+	_check(ProgressStoreScript.is_bonus_unlocked(p12, bonus["1b"]), "при 12 фонарях 1b открыт")
+	_check(legacy.unlocked_levels == [1, 2] and legacy.scores["1"].score == 3, "миграция сохраняет старые уровни и очки")
+
+	var p2 := ProgressStoreScript.record_bonus_result(p, "1a", "sector1_speed", "speed", 1, 20.0, 35.0)
+	_check(p2.bonus_scores["1a"].best_time == 20.0 and is_equal_approx(p2.bonus_scores["1a"].best_remaining, 15.0), "бонусный результат сохраняет время и остаток")
+	_check(p2.seals.has("sector1_speed"), "печать скорости сохраняется")
+	var p_other := ProgressStoreScript.record_bonus_result(p, "1a", "sector1_speed", "speed", 1, 18.5, 35.0)
+	var merged := ProgressStoreScript.merge_progress(p2, p_other)
+	_check(merged.bonus_scores["1a"].best_time == 18.5 and is_equal_approx(merged.bonus_scores["1a"].best_remaining, 16.5), "merge_progress выбирает лучшее время и остаток")
+
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_GAME_SAVE))
+	var game_run := GAME_SCENE.instantiate()
+	game_run.progress_path = TEST_GAME_SAVE
+	root.add_child(game_run)
+	await process_frame
+	game_run.progress = p2.duplicate(true)
+	game_run._show_level_select()
+	await process_frame
+	_check(game_run.level_select.bonus_buttons.size() >= 2, "карта маршрута создаёт кнопки доп-уровней")
+	_check(game_run.level_select._max_scroll_y > 0.0, "карта с 10 уровнями включает вертикальную прокрутку")
+	var min_main_x := INF
+	var max_main_x := -INF
+	for i in mini(5, game_run.level_select.positions.size()):
+		min_main_x = minf(min_main_x, game_run.level_select.positions[i].x)
+		max_main_x = maxf(max_main_x, game_run.level_select.positions[i].x)
+	for b_pos in game_run.level_select.bonus_positions:
+		_check(b_pos.x < min_main_x or b_pos.x > max_main_x, "боковые планеты вынесены за пределы коридора основных планет")
+	var p6 := p2.duplicate(true)
+	p6["unlocked_levels"] = [1, 2, 3, 4, 5, 6]
+	game_run.level_select.show_progress(game_run.levels, p6, 6, game_run.bonus_levels)
+	_check(game_run.level_select._scroll_y > 0.0, "фокус на уровне 6 прокручивает карту вниз ко второму сектору")
+	game_run.level_select._inspect_bonus("1b")
+	_check(not game_run.level_select._play_button.visible, "закрытый 1b инспектируется без кнопки ИГРАТЬ")
+	game_run.level_select._inspect_bonus("1a")
+	_check(game_run.level_select._play_button.visible, "открытый 1a показывает кнопку ИГРАТЬ")
+
+	game_run._start_bonus_level("1a")
+	await process_frame
+	var bonus_lvl: Level = game_run.current_level
+	_check(bonus_lvl != null and bonus_lvl.is_bonus_level() and bonus_lvl.has_time_limit(), "бонусный уровень 1a запускается")
+	var b_ui: GameUI = bonus_lvl.get_node("GameUI")
+	_check(b_ui.hud_level_panel.visible and b_ui.hud_level_label.text == "⚡ 1А · ТОНКИЙ ЛЁД", "HUD показывает код и название бонусного уровня")
+	var rem_before := bonus_lvl.get_remaining_time()
+	for frame in 3:
+		await process_frame
+	_check(bonus_lvl.get_remaining_time() < rem_before, "обратный таймер уменьшается")
+	bonus_lvl._lose_life()
+	_check(bonus_lvl.get_remaining_time() < rem_before, "потеря жизни не сбрасывает обратный таймер")
+	bonus_lvl.elapsed_time = bonus_lvl.time_limit - 0.001
+	await process_frame
+	_check(bonus_lvl.is_time_out and bonus_lvl.is_game_over, "истечение времени завершает уровень поражением")
+	_check(not bonus_lvl.can_revive(), "при истечении времени revive запрещён")
+	_check(b_ui.result_title.text == "ВРЕМЯ ВЫШЛО!", "экран поражения показывает ВРЕМЯ ВЫШЛО!")
+	_check(b_ui.hud_timer_label.text == "00:00.00", "при таймауте HUD таймер показывает 00:00.00")
+	paused = false
+	game_run._start_bonus_level("1a")
+	await process_frame
+	var win_lvl: Level = game_run.current_level
+	var win_ui: GameUI = win_lvl.get_node("GameUI")
+	win_lvl.elapsed_time = 21.5
+	win_lvl.is_level_completed = true
+	win_lvl.level_completed.emit(0, 0)
+	await process_frame
+	_check(win_ui._seal_card.visible, "при победе на бонусном уровне показана карточка печати")
+	_check(win_ui.time_label.text.contains("ОСТАТОК"), "при победе с таймером показан остаток времени")
+	_check(not win_ui.next_button.visible, "на бонусном уровне кнопка Следующий скрыта")
+	win_ui.select_button.pressed.emit()
+	await process_frame
+	_check(game_run.level_select.selected_bonus_id == "1a", "возврат на карту фокусирует пройденный бонусный уровень")
+	paused = false
+	game_run.queue_free()
+	await process_frame
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_GAME_SAVE))

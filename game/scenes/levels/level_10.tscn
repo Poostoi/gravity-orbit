@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mineral-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/copper-patina-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ocean-planet.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/violet-gas-planet.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_8"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 350.0
+gravity_strength = 1120.0
+angular_speed = 1.7
+
+[sub_resource type="Resource" id="def_PendEntry"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = 2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_ClockTop"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = -2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_ClockBot"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 375.0
+gravity_strength = 1340.0
+angular_speed = 2.8
+reversal_rate = 2.25
+
+[sub_resource type="Resource" id="def_ClockMid"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 294.0
+radius = 142.0
+field_radius = 390.0
+gravity_strength = 1360.0
+angular_speed = -2.15
+
+[sub_resource type="Resource" id="def_DriftExit"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 345.0
+gravity_strength = 1120.0
+angular_speed = 2.5
+reversal_rate = 2.1
+
+[sub_resource type="Resource" id="def_LowBridge"]
+script = ExtResource("definition")
+texture = ExtResource("tex_7")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = -1.9
+
+[sub_resource type="Resource" id="def_GateFin"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 395.0
+gravity_strength = 1380.0
+angular_speed = 1.75
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_8")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 430.0
+gravity_strength = 1480.0
+angular_speed = -1.25
+
+[node name="Level10" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 10
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = [NodePath("Planets/ClockTop"), NodePath("Planets/ClockMid"), NodePath("Planets/ClockBot")]
+metadata/_design_id = "L-10-SECTOR2-FINALE"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="PendEntry" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-700.3, 597.9)
+definition = SubResource("def_PendEntry")
+
+[node name="ClockTop" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1015.5, 1656.4)
+definition = SubResource("def_ClockTop")
+
+[node name="ClockBot" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-1868.6, 597.0)
+definition = SubResource("def_ClockBot")
+
+[node name="ClockMid" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-2111.9, 1650.0)
+definition = SubResource("def_ClockMid")
+
+[node name="DriftExit" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-2392.1, 2655.7)
+definition = SubResource("def_DriftExit")
+
+[node name="LowBridge" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-3099.4, 1685.5)
+definition = SubResource("def_LowBridge")
+
+[node name="GateFin" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-3477.6, 2793.1)
+definition = SubResource("def_GateFin")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(-4012.4, 3667.8)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -215.0)
+
+[editable path="Hero"]

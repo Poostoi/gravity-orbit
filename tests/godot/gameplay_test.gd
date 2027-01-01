@@ -41,7 +41,9 @@ func _run() -> void:
 	await _test_side_landing(level)
 	await _test_fast_planet_tilted_landing(level)
 	_test_flyby_sound(level)
-	_test_landing_jump_buffer(level)
+	await _test_landing_jump_buffer(level)
+	_test_flight_path_intersection(level)
+	await _test_void_flight_timeout(level)
 
 	level.queue_free()
 	await process_frame
@@ -302,6 +304,98 @@ func _test_landing_jump_buffer(level: Level) -> void:
 	Input.action_release("jump")
 	hero._unhandled_input(_jump_event(false))
 	hero.respawn(level.spawn_transform, level.start_planet)
+	await physics_frame
+
+
+func _test_flight_path_intersection(level: Level) -> void:
+	var planet := level._level_planets[0]
+	var field_radius := (planet.field_shape.shape as CircleShape2D).radius
+	var outside_pos := planet.global_position + Vector2(-field_radius - 300.0, 0.0)
+	_check(
+		HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.RIGHT * 400.0, level._level_planets),
+		"луч в сторону поля планеты впереди должен считаться пересечением"
+	)
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.RIGHT * 30.0, [planet], 8.0),
+		"слишком долгий подлёт сверх max_approach_time не должен продлевать ожидание"
+	)
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.LEFT * 400.0, [planet]),
+		"планета позади вектора скорости не должна считаться пересечением"
+	)
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.UP * 400.0, [planet]),
+		"полёт мимо поля планеты не должен считаться пересечением"
+	)
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.RIGHT * 10.0, [planet]),
+		"слишком медленный полёт не должен продлевать ожидание"
+	)
+	planet._broken = true
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.RIGHT * 400.0, [planet]),
+		"разрушенная планета не должна считаться пересечением"
+	)
+	planet._broken = false
+
+	var was_repulsor := planet.definition.is_repulsor
+	planet.definition.is_repulsor = true
+	_check(
+		not HeroPhysics.has_planet_on_flight_path(outside_pos, Vector2.RIGHT * 400.0, [planet]),
+		"планета-репульсор не должна считаться пересечением"
+	)
+	planet.definition.is_repulsor = was_repulsor
+
+
+func _test_void_flight_timeout(level: Level) -> void:
+	var initial_lives := level.lives
+	var original_max_time := level.max_void_flight_time
+	level.max_void_flight_time = 0.2
+
+	var hero := level.hero
+	var planet := level.start_planet
+	var field_radius := (planet.field_shape.shape as CircleShape2D).radius
+	hero.respawn_pending = false
+	hero.current_surface_planet = null
+	hero.hero_state = Hero.HeroState.FLYING
+	hero.active_planets.clear()
+
+	# Полёт в сторону поля планеты впереди не должен приводить к потере жизни.
+	var approach_pos := planet.global_position + Vector2(-field_radius - 150.0, 0.0)
+	PhysicsServer2D.body_set_state(hero.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, approach_pos))
+	PhysicsServer2D.body_set_state(hero.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.RIGHT * 300.0)
+	hero.global_position = approach_pos
+	hero.linear_velocity = Vector2.RIGHT * 300.0
+	level.void_flight_timer = 0.0
+
+	for _frame in 18:
+		await physics_frame
+
+	_check(level.lives == initial_lives, "полёт к полю планеты впереди не должен отнимать жизнь")
+	_check(is_zero_approx(level.void_flight_timer), "при пересечении с полем планеты таймер должен сбрасываться")
+
+	# Полёт в пустоту без пересечений должен отнимать жизнь по таймеру.
+	var void_pos := planet.global_position + Vector2(-field_radius - 100.0, 0.0)
+	hero.respawn_pending = false
+	hero.current_surface_planet = null
+	hero.hero_state = Hero.HeroState.FLYING
+	hero.active_planets.clear()
+	PhysicsServer2D.body_set_state(hero.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, void_pos))
+	PhysicsServer2D.body_set_state(hero.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.UP * 50.0)
+	hero.global_position = void_pos
+	hero.linear_velocity = Vector2.UP * 50.0
+	level.void_flight_timer = 0.0
+
+	for _frame in 18:
+		await physics_frame
+
+	_check(level.lives == initial_lives - 1, "полёт в пустоту без пересечений должен отнимать жизнь по таймеру")
+	level.max_void_flight_time = original_max_time
+	level.lives = initial_lives
+	level.life_loss_pending = false
+	level.void_flight_timer = 0.0
+	hero.respawn(level.spawn_transform, level.start_planet)
+	await physics_frame
 
 
 func _jump_event(pressed: bool) -> InputEventAction:

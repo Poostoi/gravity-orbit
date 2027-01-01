@@ -1,0 +1,42 @@
+{
+  "level_number": 2,
+  "design_id": "L-LAB-CLIMB",
+  "name": "slingshot_climb",
+  "macro": {
+    "shape": "diagonal_ne",
+    "start_angle_deg": -38.0,
+    "origin": [600.0, 2200.0]
+  },
+  "blocks": [
+    {
+      "id": "dose",
+      "type": "precision_dose",
+      "gap": 680.0,
+      "overshoot_hazard": "repulsor",
+      "hazard_gap": 520.0,
+      "lantern": false
+    },
+    {
+      "id": "sling",
+      "type": "giant_slingshot",
+      "span": 1520.0,
+      "giant_offset": 430.0,
+      "giant_gravity": 3400.0,
+      "escape_helper": "fragile",
+      "outer_guide": true,
+      "lantern": true
+    },
+    {
+      "id": "pend",
+      "type": "pendulum_window",
+      "gap_in": 860.0,
+      "gap_out": 880.0,
+      "reversal_rate": 1.9,
+      "lantern": true
+    }
+  ],
+  "finish": {
+    "gap": 920.0,
+    "turn_deg": -15.0
+  }
+}

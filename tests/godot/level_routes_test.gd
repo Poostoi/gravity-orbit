@@ -6,20 +6,45 @@ const SCENES := [
 	preload("res://scenes/levels/level_03.tscn"),
 	preload("res://scenes/levels/level_04.tscn"),
 	preload("res://scenes/levels/level_05.tscn"),
+	preload("res://scenes/levels/level_06.tscn"),
+	preload("res://scenes/levels/level_07.tscn"),
+	preload("res://scenes/levels/level_08.tscn"),
+	preload("res://scenes/levels/level_09.tscn"),
+	preload("res://scenes/levels/level_10.tscn"),
+	preload("res://scenes/levels/level_11.tscn"),
+	preload("res://scenes/levels/level_12.tscn"),
+	preload("res://scenes/levels/level_13.tscn"),
+	preload("res://scenes/levels/level_14.tscn"),
+	preload("res://scenes/levels/level_15.tscn"),
+	preload("res://scenes/levels/level_16.tscn"),
+	preload("res://scenes/levels/level_17.tscn"),
+	preload("res://scenes/levels/level_18.tscn"),
+	preload("res://scenes/levels/level_19.tscn"),
+	preload("res://scenes/levels/level_20.tscn"),
 ]
 const ROUTES := [
-	[0, "RouteA", "RouteB", "RouteC", "Finish"],
-	[0, "RouteA", "BranchA", "RouteA", "RouteB", "RouteC", "BranchB", "RouteC", "Finish"],
-	[1, "RouteA", "RouteB", "RouteC", "Finish"],
-	[1, "RouteA", "BranchA", "RouteA", "Giant", "BranchB", "RouteC", "Finish"],
-	[2, "RouteA", "IceA", "RouteB", "IceB", "RouteC", "Finish"],
-	[2, "RouteA", "IceA", "RouteB", "BranchA", "RouteB", "IceB", "RouteC", "BranchB", "Finish"],
-	[3, "RouteA", "RouteB", "RouteC", "Finish"],
-	[3, "RouteA", "BranchA", "RouteA", "RouteB", "RouteC", "BranchB", "RouteC", "Finish"],
-	[4, "RouteA", "IceA", "RouteB", "RouteC", "Finish"],
-	[4, "RouteA", "BranchA", "Giant", "IceB", "BranchB", "RouteC", "Finish"],
+	[0, "Step1", "HighOrb", "Step2", "Finish"],
+	[1, "CloseStep", "MidTurn", "Step3", "Step4", "Finish"],
+	[2, "Spin1", "UpperHub", "PreFin", "Finish"],
+	[3, "DriftIsland", "LaunchPad", "PowerIsle", "Finish"],
+	[4, "TopGate", "TopDrift", "MergeHub", "Finish"],
+	[5, "Pend1", "HighSide", "Pend2", "Finish"],
+	[6, "PendA", "FarArc", "PendB", "PreFin", "Finish"],
+	[7, "PendDrift", "DriftIsland", "PendHigh", "PreFin", "Finish"],
+	[8, "Entry", "PendChain1", "PendChain2", "PendChain3", "Finish"],
+	[9, "PendEntry", "ClockMid", "GateFin", "Finish"],
+	[10, "Entry", "SafeHigh", "Ice3", "Finish"],
+	[11, "IceShort", "IceDrift", "FarSafe", "IceEnd", "Finish"],
+	[12, "SafeSide", "PendLow", "PreFin", "Finish"],
+	[13, "Gate1", "PendLow1", "PendLow2", "SafeJoin", "Finish"],
+	[14, "PendStart", "PendHub", "Finish"],
+	[15, "DockA", "FerryLine", "DockB", "PreFin", "Finish"],
+	[16, "EntryDock", "RingLift", "StationEast", "ExitDock", "Finish"],
+	[17, "PendWest", "RingLift", "StationEast", "ExitDock", "Finish"],
+	[18, "DockWest", "RingLift", "IceEast", "ExitDock", "Finish"],
+	[19, "PendSouth", "IceBridge", "ShuttleFerry", "Finish"],
 ]
-const CHARGE_CANDIDATES := [0.65, 0.85, 1.1, 1.5]
+const CHARGE_CANDIDATES := [0.65, 1.05, 1.50, 2.05]
 
 var failures := 0
 var launches := 0
@@ -69,9 +94,18 @@ func _jump_to(level: Level, target: Planet) -> bool:
 	var bounds := level._calculate_world_bounds()
 	var launch_delay := 0.14
 	var is_reversing := source.definition.reversal_rate > 0.0
+	var is_dynamic := source.is_moving() or target.is_moving()
 	var charge_duration := 1.5
 	var aim_offset := INF
-	if not is_reversing:
+	var moving_windows: Array[Vector3] = []
+	var orbit_ref: Planet = source if source.is_moving() else target
+	var orbit_period := orbit_ref.definition.orbit_period if is_dynamic else 0.0
+	if is_dynamic:
+		moving_windows = _collect_moving_windows(level, source, target, bounds, orbit_ref)
+		if moving_windows.is_empty():
+			printerr("No moving ballistic window: ", source.name, " -> ", target.name)
+			return false
+	elif not is_reversing:
 		var window := _best_launch_window(level, source, target, bounds, source.definition.angular_speed, source.is_fragile(), source.definition.crumble_time)
 		charge_duration = window.x
 		aim_offset = window.y
@@ -80,9 +114,25 @@ func _jump_to(level: Level, target: Planet) -> bool:
 			return false
 	var aligned := false
 	var base_angle := (target.global_position - source.global_position).angle()
-	for frame in 2400:
+	for frame in 3000:
 		var outward := (hero.global_position - source.global_position).angle()
-		if is_reversing:
+		if is_dynamic:
+			for w: Vector3 in moving_windows:
+				var cd := w.x
+				var t_launch := orbit_ref.orbit_time + cd + launch_delay
+				var phase_diff := absf(fposmod(t_launch - w.z + orbit_period * 0.5, orbit_period) - orbit_period * 0.5)
+				if phase_diff < 0.35:
+					var src_p := source.get_orbit_position_at(t_launch) if source.is_moving() else source.global_position
+					var tgt_p := target.get_orbit_position_at(t_launch) if target.is_moving() else target.global_position
+					var aim := (tgt_p - src_p).angle() + w.y
+					var predicted := outward + source.get_rotation_delta(cd + launch_delay)
+					if absf(angle_difference(predicted, aim)) < 0.065:
+						charge_duration = cd
+						aligned = true
+						break
+			if aligned:
+				break
+		elif is_reversing:
 			if frame % 6 == 0:
 				var approx_delta := source.get_rotation_delta(1.1 + launch_delay)
 				if absf(angle_difference(outward + approx_delta, base_angle)) < 0.95:
@@ -148,7 +198,7 @@ func _best_launch_window(level: Level, source: Planet, target: Planet, bounds: R
 	var best_offset := INF
 	var best_length := 0
 	for charge_duration: float in CHARGE_CANDIDATES:
-		if is_fragile and charge_duration > crumble_time - 0.55:
+		if is_fragile and charge_duration > crumble_time - 0.65:
 			continue
 		var result := _aim_offset(level, source, target, bounds, charge_duration, omega)
 		if int(result.y) > best_length:
@@ -158,42 +208,79 @@ func _best_launch_window(level: Level, source: Planet, target: Planet, bounds: R
 	return Vector2(best_charge, best_offset)
 
 
-func _aim_offset(level: Level, source: Planet, target: Planet, bounds: Rect2, charge_duration: float, omega: float, step_deg: int = 1) -> Vector2:
+func _collect_moving_windows(level: Level, source: Planet, target: Planet, bounds: Rect2, orbit_ref: Planet) -> Array[Vector3]:
+	var period := orbit_ref.definition.orbit_period
+	var windows: Array[Vector3] = []
+	var samples := 12
+	for s in samples:
+		var t_launch := period * float(s) / float(samples)
+		var best_cd := 0.0
+		var best_off := INF
+		var best_len := 0
+		for charge_duration: float in CHARGE_CANDIDATES:
+			if source.is_fragile() and charge_duration > source.definition.crumble_time - 0.65:
+				continue
+			var res := _aim_offset(level, source, target, bounds, charge_duration, source.definition.angular_speed, 4, t_launch)
+			if int(res.y) > best_len:
+				best_len = int(res.y)
+				best_cd = charge_duration
+				best_off = res.x
+		if best_len >= 4:
+			windows.append(Vector3(best_cd, best_off, t_launch))
+	return windows
+
+
+func _aim_offset(level: Level, source: Planet, target: Planet, bounds: Rect2, charge_duration: float, omega: float, step_deg: int = 1, launch_orbit_time: float = -1.0) -> Vector2:
 	var planets: Array[Planet] = []
 	for child in level.planets.get_children():
 		if child is Planet:
 			planets.append(child)
-	var base := (target.global_position - source.global_position).angle()
-	var charge_ratio := clampf(inverse_lerp(0.5, 1.5, charge_duration), 0.0, 1.0)
+	var src_start := source.get_orbit_position_at(launch_orbit_time) if (launch_orbit_time >= 0.0 and source.is_moving()) else source.global_position
+	var tgt_start := target.get_orbit_position_at(launch_orbit_time) if (launch_orbit_time >= 0.0 and target.is_moving()) else target.global_position
+	var base := (tgt_start - src_start).angle()
+	var charge_ratio := pow(clampf(inverse_lerp(0.25, 2.05, charge_duration), 0.0, 1.0), 1.3)
 	var jump_speed := lerpf(300.0, 900.0, charge_ratio)
 	var surface_radius := source.radius + 75.0
+	var src_lin_vel := source.get_orbit_velocity_at(launch_orbit_time) if (launch_orbit_time >= 0.0 and source.is_moving()) else Vector2.ZERO
 	var best_start := 0
 	var best_length := 0
 	var run_start := 0
 	var run_length := 0
 	for degree in range(-55, 56, step_deg):
 		var direction := Vector2.RIGHT.rotated(base + deg_to_rad(degree))
-		var position := source.global_position + direction * surface_radius
-		var surface_velocity := Vector2(-direction.y, direction.x) * (surface_radius * omega)
+		var position := src_start + direction * surface_radius
+		var effective_speed := jump_speed * source.get_launch_boost_for_direction(direction)
+		var surface_velocity := Vector2(-direction.y, direction.x) * (surface_radius * omega) + src_lin_vel
 		var velocity := HeroPhysics.calculate_launch_velocity(
-			direction, jump_speed, surface_velocity, charge_ratio, 0.45, 260.0
+			direction, effective_speed, surface_velocity, charge_ratio, 0.45, 260.0
 		)
 		var hit: Planet = null
 		var cleared := false
 		for step in 420:
+			var t_step := launch_orbit_time + float(step) / 60.0 if launch_orbit_time >= 0.0 else 0.0
 			for planet in planets:
-				velocity += planet.get_gravity_at(position) / 60.0
+				var p_pos := planet.get_orbit_position_at(t_step) if (launch_orbit_time >= 0.0 and planet.is_moving()) else planet.global_position
+				if planet.is_broken():
+					continue
+				var field_r := (planet.field_shape.shape as CircleShape2D).radius
+				var offset := p_pos - position
+				var dist := offset.length()
+				if dist < field_r and dist > 0.0:
+					var s := planet.gravity_strength * (1.0 - smoothstep(planet.radius, field_r, dist))
+					velocity += (-offset.normalized() if planet.is_repulsor() else offset.normalized()) * s / 60.0
 			position += velocity / 60.0
 			if not bounds.has_point(position):
 				break
-			var dist_to_source := position.distance_to(source.global_position)
+			var src_pos_step := source.get_orbit_position_at(t_step) if (launch_orbit_time >= 0.0 and source.is_moving()) else source.global_position
+			var dist_to_source := position.distance_to(src_pos_step)
 			if not cleared and dist_to_source > surface_radius + 4.0:
 				cleared = true
 			if cleared and dist_to_source <= surface_radius:
 				hit = source
 				break
 			for planet in planets:
-				if planet != source and not planet.is_repulsor() and position.distance_to(planet.global_position) <= planet.radius + 75.0:
+				var p_pos := planet.get_orbit_position_at(t_step) if (launch_orbit_time >= 0.0 and planet.is_moving()) else planet.global_position
+				if planet != source and not planet.is_repulsor() and position.distance_to(p_pos) <= planet.radius + 75.0:
 					hit = planet
 					break
 			if hit != null:
@@ -215,12 +302,9 @@ func _test_miss_and_restart() -> bool:
 	var level := SCENES[0].instantiate() as Level
 	root.add_child(level)
 	await _frames(4)
-	var route_a := level.planets.get_node("RouteA") as Planet
-	if not await _jump_to(level, route_a):
-		level.queue_free()
-		return false
-	var checkpoint := level.lantern_planets[0]
-	if not await _jump_to(level, checkpoint):
+	var step1 := level.planets.get_node("Step1") as Planet
+	var checkpoint := level.planets.get_node("HighOrb") as Planet
+	if not await _jump_to(level, step1) or not await _jump_to(level, checkpoint):
 		level.queue_free()
 		return false
 	var score_before := level.score
@@ -228,12 +312,12 @@ func _test_miss_and_restart() -> bool:
 		level.queue_free()
 		return false
 	_send_jump(true)
-	await _frames(95)
+	await _frames(125)
 	var aligned := false
 	for frame in 1800:
 		var outward := (level.hero.global_position - checkpoint.global_position).angle()
 		var launch_angle := outward + checkpoint.get_rotation_delta(0.14)
-		if absf(angle_difference(launch_angle, Vector2.DOWN.angle())) < 0.035:
+		if absf(angle_difference(launch_angle, Vector2.UP.angle())) < 0.035:
 			aligned = true
 			break
 		await physics_frame

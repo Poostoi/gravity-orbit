@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/planet.tscn" id="planet"]
+[ext_resource type="Script" path="res://scripts/planet_def.gd" id="definition"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/earth-stylized-centered.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/ice-planet.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/amethyst-planet.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/mars-planet.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/rose-desert-planet.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/planet/marble-planet.png" id="tex_6"]
+
+[sub_resource type="Resource" id="def_Start"]
+script = ExtResource("definition")
+texture = ExtResource("tex_1")
+visual_diameter = 300.0
+radius = 145.0
+field_radius = 360.0
+gravity_strength = 1350.0
+angular_speed = 0.8
+
+[sub_resource type="Resource" id="def_Ice1"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 250.0
+radius = 120.0
+field_radius = 340.0
+gravity_strength = 1450.0
+angular_speed = 1.25
+crumble_time = 2.8
+respawn_time = 3.0
+
+[sub_resource type="Resource" id="def_Ice2"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 240.0
+radius = 115.0
+field_radius = 330.0
+gravity_strength = 1450.0
+angular_speed = -1.35
+crumble_time = 2.6
+respawn_time = 3.0
+
+[sub_resource type="Resource" id="def_RepulsorEdge"]
+script = ExtResource("definition")
+texture = ExtResource("tex_3")
+visual_diameter = 250.0
+radius = 120.0
+field_radius = 380.0
+gravity_strength = 2100.0
+angular_speed = 0.0
+is_repulsor = true
+
+[sub_resource type="Resource" id="def_Oasis"]
+script = ExtResource("definition")
+texture = ExtResource("tex_4")
+visual_diameter = 290.0
+radius = 140.0
+field_radius = 370.0
+gravity_strength = 1500.0
+angular_speed = 0.85
+
+[sub_resource type="Resource" id="def_Ice3"]
+script = ExtResource("definition")
+texture = ExtResource("tex_2")
+visual_diameter = 250.0
+radius = 120.0
+field_radius = 340.0
+gravity_strength = 1450.0
+angular_speed = 1.35
+crumble_time = 2.6
+respawn_time = 3.0
+
+[sub_resource type="Resource" id="def_Slingshot"]
+script = ExtResource("definition")
+texture = ExtResource("tex_5")
+visual_diameter = 440.0
+radius = 215.0
+field_radius = 580.0
+gravity_strength = 2100.0
+angular_speed = 0.65
+
+[sub_resource type="Resource" id="def_Finish"]
+script = ExtResource("definition")
+texture = ExtResource("tex_6")
+visual_diameter = 340.0
+radius = 165.0
+field_radius = 420.0
+gravity_strength = 1600.0
+angular_speed = 0.5
+
+[node name="Bonus1A" node_paths=PackedStringArray("start_planet", "finish_planet", "lantern_planets") instance=ExtResource("base")]
+level_number = 0
+level_id = "1a"
+challenge_type = "speed"
+challenge_sector = 1
+unlock_lanterns = 8
+display_code = "1А"
+display_title = "Тонкий лёд"
+time_limit = 35.0
+seal_id = "sector1_speed"
+background_sector_override = 0
+start_planet = NodePath("Planets/Start")
+finish_planet = NodePath("Planets/Finish")
+lantern_planets = []
+metadata/_design_id = "B-1A"
+
+[node name="Start" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(0.0, 0.0)
+definition = SubResource("def_Start")
+
+[node name="Ice1" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(820.0, -280.0)
+definition = SubResource("def_Ice1")
+
+[node name="Ice2" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1720.0, -540.0)
+definition = SubResource("def_Ice2")
+
+[node name="RepulsorEdge" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(1860.0, -60.0)
+definition = SubResource("def_RepulsorEdge")
+
+[node name="Oasis" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(2820.0, -160.0)
+definition = SubResource("def_Oasis")
+
+[node name="Ice3" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(4120.0, 380.0)
+definition = SubResource("def_Ice3")
+
+[node name="Slingshot" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(5300.0, -140.0)
+definition = SubResource("def_Slingshot")
+
+[node name="Finish" parent="Planets" instance=ExtResource("planet")]
+position = Vector2(6780.0, 260.0)
+definition = SubResource("def_Finish")
+
+[node name="Hero" parent="." index="5"]
+position = Vector2(0.0, -220.0)
+
+[editable path="Hero"]

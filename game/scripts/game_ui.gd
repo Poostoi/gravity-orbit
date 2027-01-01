@@ -5,6 +5,7 @@ const UI_ICONS := preload("res://assets/ui/ui_icons.png")
 const UI_FRAMES := preload("res://assets/ui/ui_frames.png")
 const LANTERN_SHEET := preload("res://assets/sprites/markers/lantern-states.png")
 const FONT_TECTUR := preload("res://assets/fonts/Tektur.ttf")
+const ROUTE_EDGE_HINT_SCRIPT := preload("res://scripts/route_edge_hint.gd")
 
 const HEART_FULL_RECT := Rect2(0, 0, 128, 128)
 const HEART_EMPTY_RECT := Rect2(128, 0, 128, 128)
@@ -31,14 +32,27 @@ const BTN_RECTS := {
 
 @onready var charge_bar: JumpChargeBar = $Screen/JumpChargeBar
 @onready var lives_container: HBoxContainer = $Screen/LivesContainer
+@onready var hud_lanterns_panel: PanelContainer = $Screen/HudLanternsPanel
+@onready var hud_lantern_icons: HBoxContainer = $Screen/HudLanternsPanel/Margin/Row/HudLanternIcons
+@onready var hud_lantern_count: Label = $Screen/HudLanternsPanel/Margin/Row/HudLanternCount
+@onready var hud_timer_panel: PanelContainer = $Screen/HudTimerPanel
+@onready var hud_timer_icon: TextureRect = $Screen/HudTimerPanel/Margin/Row/TimerIcon
+@onready var hud_timer_label: Label = $Screen/HudTimerPanel/Margin/Row/TimerValue
+@onready var hud_level_panel: PanelContainer = $Screen/HudLevelPanel
+@onready var hud_level_label: Label = $Screen/HudLevelPanel/Margin/LevelLabel
+@onready var hud_pause_button: Button = $Screen/HudPauseButton
 @onready var pause_overlay: ColorRect = $Screen/PauseOverlay
 @onready var pause_center: CenterContainer = $Screen/PauseOverlay/PauseCenter
 @onready var pause_panel: PanelContainer = $Screen/PauseOverlay/PauseCenter/Panel
 @onready var pause_title: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseTitle
+@onready var pause_resume_button: Button = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/ResumeButton
 @onready var pause_select_button: Button = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/SelectLevel
-@onready var key_badge: PanelContainer = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row/KeyBadge
-@onready var key_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row/KeyBadge/KeyLabel
-@onready var restart_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row/RestartLabel
+@onready var resume_key_badge: PanelContainer = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row/KeyBadge
+@onready var resume_key_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row/KeyBadge/KeyLabel
+@onready var resume_hint_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row/ResumeLabel
+@onready var key_badge: PanelContainer = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row/KeyBadge
+@onready var key_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row/KeyBadge/KeyLabel
+@onready var restart_label: Label = $Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row/RestartLabel
 @onready var result_center: CenterContainer = $Screen/PauseOverlay/ResultCenter
 @onready var result_panel: PanelContainer = $Screen/PauseOverlay/ResultCenter/Panel
 @onready var victory_emblem: TextureRect = $Screen/PauseOverlay/ResultCenter/Panel/Margin/Content/VictoryEmblem
@@ -77,6 +91,9 @@ var _lantern_off_tex: AtlasTexture
 var _lantern_lit_tex: AtlasTexture
 var _font_bold: FontVariation
 var _font_medium: FontVariation
+var _last_hud_lit_count := 0
+var _seal_card: PanelContainer
+var _seal_label: Label
 
 
 func _ready() -> void:
@@ -89,25 +106,39 @@ func _ready() -> void:
 
 	_init_assets_and_theme()
 
+	var edge_hint := ROUTE_EDGE_HINT_SCRIPT.new()
+	edge_hint.set_anchors_preset(Control.PRESET_FULL_RECT)
+	$Screen.add_child(edge_hint)
+	$Screen.move_child(edge_hint, 0)
+	edge_hint.setup(level)
+
 	charge_bar.set_minimum_charge_ratio(
 		hero.min_jump_time / maxf(hero.max_charge_time, 0.001)
 	)
 	charge_bar.set_charge_ratio(0.0)
 	hero.charge_ratio_changed.connect(charge_bar.set_charge_ratio)
 	level.lives_changed.connect(_set_lives)
+	level.lanterns_changed.connect(_set_lanterns)
 	level.game_over.connect(_show_game_over)
 	level.level_completed.connect(_show_completion)
 	retry_button.pressed.connect(_restart_level)
 	revive_button.pressed.connect(_on_revive_pressed)
 	next_button.pressed.connect(func(): level.next_requested.emit())
 	select_button.pressed.connect(func(): level.selection_requested.emit())
+	pause_resume_button.pressed.connect(_on_pause_resume_pressed)
 	pause_select_button.pressed.connect(func(): level.selection_requested.emit())
+	hud_pause_button.pressed.connect(_on_hud_pause_pressed)
 	_set_lives(level.initial_lives)
+	_set_lanterns(level.score, level.lantern_planets.size())
+	_update_hud_level()
+	_update_hud_timer()
 
 
 func _process(_delta: float) -> void:
 	if hero == null or pause_open or result_open:
 		return
+
+	_update_hud_timer()
 
 	var hero_screen := hero.get_global_transform_with_canvas().origin
 	var launch_dir := -hero.global_transform.y.normalized()
@@ -128,7 +159,9 @@ func _init_assets_and_theme() -> void:
 	_heart_full_tex = _atlas(UI_ICONS, HEART_FULL_RECT)
 	_heart_empty_tex = _atlas(UI_ICONS, HEART_EMPTY_RECT)
 	victory_emblem.texture = _atlas(UI_ICONS, VICTORY_EMBLEM_RECT)
-	time_icon.texture = _atlas(UI_ICONS, ICON_TIMER_RECT)
+	var timer_tex := _atlas(UI_ICONS, ICON_TIMER_RECT)
+	hud_timer_icon.texture = timer_tex
+	time_icon.texture = timer_tex
 	best_icon.texture = _atlas(UI_ICONS, ICON_TROPHY_RECT)
 
 	var l_size := LANTERN_SHEET.get_size()
@@ -136,7 +169,11 @@ func _init_assets_and_theme() -> void:
 	_lantern_off_tex = _atlas(LANTERN_SHEET, Rect2(0, 0, half_w, l_size.y))
 	_lantern_lit_tex = _atlas(LANTERN_SHEET, Rect2(half_w, 0, half_w, l_size.y))
 
+	hud_timer_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
+	hud_lanterns_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
+	hud_level_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
 	pause_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_VICTORY_RECT, 18, 0, 0))
+	resume_key_badge.add_theme_stylebox_override("panel", _frame_style(KEYCAP_RECT, 8, 12, 4))
 	key_badge.add_theme_stylebox_override("panel", _frame_style(KEYCAP_RECT, 8, 12, 4))
 	lantern_card.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
 	time_card.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
@@ -144,12 +181,31 @@ func _init_assets_and_theme() -> void:
 	time_badge.add_theme_stylebox_override("panel", _frame_style(BADGE_CYAN_RECT, 10, 6, 6))
 	best_badge.add_theme_stylebox_override("panel", _frame_style(BADGE_GOLD_RECT, 10, 6, 6))
 
+	_style_button(hud_pause_button, "secondary")
+	_style_button(pause_resume_button, "primary")
 	_style_button(pause_select_button, "secondary")
 
-	for label in [pause_title, key_label, result_title, lantern_value, time_value, best_value]:
+	for label in [hud_timer_label, hud_level_label, hud_lantern_count, pause_title, resume_key_label, key_label, result_title, lantern_value, time_value, best_value]:
 		label.add_theme_font_override("font", _font_bold)
-	for label in [restart_label, lantern_label, time_label, best_label]:
+	for label in [resume_hint_label, restart_label, lantern_label, time_label, best_label]:
 		label.add_theme_font_override("font", _font_medium)
+
+	_seal_card = PanelContainer.new()
+	_seal_card.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_GOLD_RECT, 12, 0, 0))
+	_seal_card.visible = false
+	var seal_margin := MarginContainer.new()
+	seal_margin.add_theme_constant_override("margin_left", 16)
+	seal_margin.add_theme_constant_override("margin_top", 10)
+	seal_margin.add_theme_constant_override("margin_right", 16)
+	seal_margin.add_theme_constant_override("margin_bottom", 10)
+	_seal_card.add_child(seal_margin)
+	_seal_label = Label.new()
+	_seal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_seal_label.add_theme_font_override("font", _font_bold)
+	_seal_label.add_theme_font_size_override("font_size", 18)
+	_seal_label.add_theme_color_override("font_color", Color("f2be54"))
+	seal_margin.add_child(_seal_label)
+	stats_box.add_child(_seal_card)
 
 
 func _make_font(weight: int) -> FontVariation:
@@ -214,6 +270,7 @@ func _set_pause(value: bool) -> void:
 
 	pause_open = value
 	charge_bar.visible = not value
+	hud_pause_button.visible = not value and not result_open
 	result_center.hide()
 	pause_center.visible = value
 	pause_overlay.visible = value
@@ -225,7 +282,125 @@ func _set_pause(value: bool) -> void:
 		else:
 			bridge.gameplay_start()
 	if value:
-		pause_select_button.grab_focus()
+		pause_resume_button.grab_focus()
+	var t := _telemetry()
+	if t != null:
+		t.track_pause(value)
+
+
+func _on_hud_pause_pressed() -> void:
+	if result_open or pause_open:
+		return
+	_set_pause(true)
+
+
+func _on_pause_resume_pressed() -> void:
+	if not pause_open:
+		return
+	_set_pause(false)
+
+
+func _update_hud_level() -> void:
+	if level == null or hud_level_panel == null or hud_level_label == null:
+		return
+	if level.is_bonus_level():
+		var is_speed := level.challenge_type == "speed"
+		var sym := "⚡" if is_speed else "◈"
+		var code := level.display_code if not level.display_code.is_empty() else level.level_id.to_upper()
+		var title := level.display_title.strip_edges()
+		hud_level_label.text = ("%s %s · %s" % [sym, code, title.to_upper()]) if not title.is_empty() else ("%s %s" % [sym, code])
+		hud_level_label.add_theme_color_override("font_color", Color("f2be54") if is_speed else Color("4de8a8"))
+		hud_level_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_GOLD_RECT if is_speed else PANEL_TILE_RECT, 12, 0, 0))
+		hud_level_panel.visible = true
+	elif level.level_number > 0:
+		var title := level.display_title.strip_edges()
+		hud_level_label.text = ("УРОВЕНЬ %02d · %s" % [level.level_number, title.to_upper()]) if not title.is_empty() else ("УРОВЕНЬ %02d" % level.level_number)
+		hud_level_label.add_theme_color_override("font_color", Color("edf7fa"))
+		hud_level_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_RECT, 12, 0, 0))
+		hud_level_panel.visible = true
+	else:
+		hud_level_panel.visible = false
+
+
+func _update_hud_timer() -> void:
+	if level == null:
+		return
+	if level.has_time_limit():
+		var remaining := level.get_remaining_time()
+		hud_timer_label.text = LevelSelect.format_time(remaining)
+		if remaining <= 5.0 and not level.is_level_completed:
+			var pulse := 0.72 + 0.28 * sin(Time.get_ticks_msec() * 0.015)
+			hud_timer_label.add_theme_color_override("font_color", Color("ff6b6b"))
+			hud_timer_icon.modulate = Color("ff6b6b")
+			hud_timer_panel.modulate = Color(1.0, pulse, pulse, 1.0)
+		else:
+			hud_timer_label.add_theme_color_override("font_color", Color("edf7fa"))
+			hud_timer_icon.modulate = Color.WHITE
+			hud_timer_panel.modulate = Color.WHITE
+	else:
+		hud_timer_label.text = LevelSelect.format_time(level.elapsed_time)
+		hud_timer_label.add_theme_color_override("font_color", Color("edf7fa"))
+		hud_timer_icon.modulate = Color.WHITE
+		hud_timer_panel.modulate = Color.WHITE
+
+
+func _set_lanterns(lit_count: int, total_count: int) -> void:
+	hud_lanterns_panel.visible = total_count > 0
+	if total_count <= 0:
+		_clear_lantern_icons()
+		_last_hud_lit_count = 0
+		return
+
+	var clamped_lit := clampi(lit_count, 0, total_count)
+	var gained := clamped_lit > _last_hud_lit_count
+	_last_hud_lit_count = clamped_lit
+
+	if total_count <= 5:
+		hud_lantern_count.hide()
+		hud_lantern_icons.show()
+		if hud_lantern_icons.get_child_count() != total_count:
+			_clear_lantern_icons()
+			for i in range(total_count):
+				hud_lantern_icons.add_child(_create_lantern_icon(i < clamped_lit, Vector2(30, 38)))
+		else:
+			for i in range(total_count):
+				var icon := hud_lantern_icons.get_child(i) as TextureRect
+				if icon != null:
+					icon.texture = _lantern_lit_tex if i < clamped_lit else _lantern_off_tex
+		if gained:
+			var lit_icon := hud_lantern_icons.get_child(clamped_lit - 1) as TextureRect
+			if lit_icon != null:
+				lit_icon.pivot_offset = lit_icon.custom_minimum_size * 0.5
+				lit_icon.scale = Vector2.ONE * 1.25
+				var tween := create_tween()
+				tween.tween_property(lit_icon, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		hud_lantern_icons.show()
+		if hud_lantern_icons.get_child_count() != 1:
+			_clear_lantern_icons()
+			hud_lantern_icons.add_child(_create_lantern_icon(clamped_lit > 0, Vector2(28, 36)))
+		else:
+			var icon := hud_lantern_icons.get_child(0) as TextureRect
+			if icon != null:
+				icon.texture = _lantern_lit_tex if clamped_lit > 0 else _lantern_off_tex
+		hud_lantern_count.text = "%d / %d" % [clamped_lit, total_count]
+		hud_lantern_count.show()
+
+
+func _clear_lantern_icons() -> void:
+	for child in hud_lantern_icons.get_children():
+		hud_lantern_icons.remove_child(child)
+		child.queue_free()
+
+
+func _create_lantern_icon(is_lit: bool, min_size: Vector2) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = min_size
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.texture = _lantern_lit_tex if is_lit else _lantern_off_tex
+	return icon
 
 
 func _set_lives(value: int) -> void:
@@ -239,15 +414,24 @@ func _set_lives(value: int) -> void:
 
 
 func _show_game_over() -> void:
-	_show_result("ВЫ ПРОЛЕТЕЛИ!", false)
+	_show_result("ВРЕМЯ ВЫШЛО!" if level.is_time_out else "ВЫ ПРОЛЕТЕЛИ!", false)
 
 
 func _show_completion(score: int, max_score: int) -> void:
 	_populate_lanterns(score, max_score)
+	if level.has_time_limit():
+		time_label.text = "ВРЕМЯ · ОСТАТОК +%s" % LevelSelect.format_time(level.get_remaining_time())
+	else:
+		time_label.text = "ВРЕМЯ"
 	time_value.text = LevelSelect.format_time(level.elapsed_time)
 	best_card.visible = level.best_time >= 0
 	if best_card.visible:
 		best_value.text = LevelSelect.format_time(level.best_time)
+	if level.is_bonus_level():
+		_seal_card.visible = true
+		_seal_label.text = "⚡ ПЕЧАТЬ СКОРОСТИ ПОЛУЧЕНА" if level.challenge_type == "speed" else "◈ ПЕЧАТЬ ТАКТИКИ ПОЛУЧЕНА"
+	else:
+		_seal_card.visible = false
 	_show_result("ПОБЕДА", true)
 
 
@@ -300,10 +484,12 @@ func _populate_lanterns(score: int, max_score: int) -> void:
 
 
 func _show_result(title: String, completed: bool) -> void:
+	_update_hud_timer()
 	result_open = true
 	pause_open = false
 	charge_bar.hide_immediately()
 	charge_bar.hide()
+	hud_pause_button.hide()
 	pause_center.hide()
 	result_title.text = title
 	victory_emblem.visible = completed
@@ -311,6 +497,11 @@ func _show_result(title: String, completed: bool) -> void:
 	next_button.visible = completed and level.has_next_level
 	var show_revive := (not completed) and level.can_revive() and _is_rewarded_available()
 	revive_button.visible = show_revive
+	if show_revive:
+		var t := _telemetry()
+		if t != null:
+			var lvl_key := level.level_id if level.is_bonus_level() else ("L%02d" % level.level_number)
+			t.track_ad_offer("rewarded", "revive", {"level_key": lvl_key})
 	revive_button.disabled = false
 	retry_button.disabled = false
 	select_button.disabled = false
@@ -366,6 +557,10 @@ func _platform() -> Node:
 	return get_node_or_null("/root/PlatformBridge")
 
 
+func _telemetry() -> Node:
+	return get_node_or_null("/root/Telemetry")
+
+
 func _is_rewarded_available() -> bool:
 	var bridge := _platform()
 	return bridge != null and bool(bridge.is_rewarded_available())
@@ -395,6 +590,7 @@ func _on_revive_pressed() -> void:
 		result_center.hide()
 		pause_overlay.visible = false
 		charge_bar.visible = true
+		hud_pause_button.visible = true
 		get_tree().paused = false
 		bridge.gameplay_start()
 		return

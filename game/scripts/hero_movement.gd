@@ -10,6 +10,17 @@ static func calculate_gravity(body_position: Vector2, planets: Array[Planet]) ->
 	return total_gravity
 
 
+static func calculate_landing_gravity(body_position: Vector2, planets: Array[Planet]) -> Vector2:
+	var total_gravity := Vector2.ZERO
+
+	for planet in planets:
+		if planet.is_repulsor():
+			continue
+		total_gravity += planet.get_gravity_at(body_position)
+
+	return total_gravity
+
+
 static func calculate_rotation(current_angle: float, direction: Vector2, turn_speed_degrees: float, delta: float) -> float:
 	if direction.is_zero_approx():
 		return current_angle
@@ -76,7 +87,7 @@ static func calculate_jump_speed(charge_time: float, min_jump_time: float, max_c
 		return 0.0
 
 	var charge := clampf(inverse_lerp(min_jump_time, max_charge_time, charge_time), 0.0, 1.0)
-	return lerpf(min_jump_speed, max_jump_speed, charge)
+	return lerpf(min_jump_speed, max_jump_speed, pow(charge, 1.3))
 
 
 static func calculate_launch_velocity(
@@ -91,3 +102,40 @@ static func calculate_launch_velocity(
 	if tangential_cap > 0.0 and tangential.length() > tangential_cap:
 		tangential = tangential.normalized() * tangential_cap
 	return outward * jump_speed + tangential
+
+
+static func has_planet_on_flight_path(
+	position: Vector2,
+	velocity: Vector2,
+	planets: Array[Planet],
+	max_approach_time: float = 8.0,
+	min_speed: float = 20.0
+) -> bool:
+	var speed := velocity.length()
+	if speed < min_speed:
+		return false
+
+	var direction := velocity / speed
+	for planet in planets:
+		if planet == null or planet.is_broken() or planet.is_repulsor() or planet.field_shape == null:
+			continue
+		var field_shape := planet.field_shape.shape as CircleShape2D
+		if field_shape == null:
+			continue
+
+		var field_radius := field_shape.radius
+		var to_planet := planet.global_position - position
+		var along := to_planet.dot(direction)
+		if along <= 0.0:
+			continue
+
+		var perp_sq := maxf(to_planet.length_squared() - along * along, 0.0)
+		var radius_sq := field_radius * field_radius
+		if perp_sq > radius_sq:
+			continue
+
+		var entry_distance := maxf(along - sqrt(radius_sq - perp_sq), 0.0)
+		if entry_distance / speed <= max_approach_time:
+			return true
+
+	return false

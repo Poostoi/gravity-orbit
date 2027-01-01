@@ -53,6 +53,130 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="HudLanternsPanel" type="PanelContainer" parent="Screen"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 92.0
+offset_right = 156.0
+offset_bottom = 148.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/HudLanternsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="Screen/HudLanternsPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HudLanternIcons" type="HBoxContainer" parent="Screen/HudLanternsPanel/Margin/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="HudLanternCount" type="Label" parent="Screen/HudLanternsPanel/Margin/Row"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 20
+text = "0 / 0"
+vertical_alignment = 1
+
+[node name="HudTimerPanel" type="PanelContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.0
+offset_top = 24.0
+offset_right = 98.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/HudTimerPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="Screen/HudTimerPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TimerIcon" type="TextureRect" parent="Screen/HudTimerPanel/Margin/Row"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerValue" type="Label" parent="Screen/HudTimerPanel/Margin/Row"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 24
+text = "00:00.00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HudLevelPanel" type="PanelContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 28.0
+offset_right = -182.0
+offset_bottom = 76.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Screen/HudLevelPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="LevelLabel" type="Label" parent="Screen/HudLevelPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.968627, 0.980392, 1)
+theme_override_font_sizes/font_size = 18
+text = "УРОВЕНЬ 01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HudPauseButton" type="Button" parent="Screen"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = 28.0
+offset_right = -36.0
+offset_bottom = 76.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 17
+text = "❚❚  ESC"
+
 [node name="PauseOverlay" type="ColorRect" parent="Screen" unique_id=879541480]
 visible = false
 layout_mode = 1
@@ -95,6 +219,13 @@ theme_override_font_sizes/font_size = 34
 text = "ПАУЗА"
 horizontal_alignment = 1
 
+[node name="ResumeButton" type="Button" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+custom_minimum_size = Vector2(360, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Продолжить"
+
 [node name="SelectLevel" type="Button" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
 custom_minimum_size = Vector2(360, 52)
 layout_mode = 2
@@ -102,18 +233,48 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Выбор уровня"
 
-[node name="RestartHint" type="CenterContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+[node name="PauseHints" type="VBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeHint" type="CenterContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints"]
 layout_mode = 2
 
-[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint"]
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="KeyBadge" type="PanelContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row"]
+[node name="KeyBadge" type="PanelContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row"]
 layout_mode = 2
 
-[node name="KeyLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row/KeyBadge"]
+[node name="KeyLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row/KeyBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.862745, 0.909804, 1)
+theme_override_font_sizes/font_size = 15
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/ResumeHint/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.643137, 0.717647, 0.788235, 1)
+theme_override_font_sizes/font_size = 18
+text = "Продолжить"
+vertical_alignment = 1
+
+[node name="RestartHint" type="CenterContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="KeyBadge" type="PanelContainer" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row"]
+layout_mode = 2
+
+[node name="KeyLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row/KeyBadge"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.470588, 0.862745, 0.909804, 1)
 theme_override_font_sizes/font_size = 15
@@ -121,7 +282,7 @@ text = "SPACE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RestartLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/RestartHint/Row"]
+[node name="RestartLabel" type="Label" parent="Screen/PauseOverlay/PauseCenter/Panel/Margin/Content/PauseHints/RestartHint/Row"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.643137, 0.717647, 0.788235, 1)
 theme_override_font_sizes/font_size = 18

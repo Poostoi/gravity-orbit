@@ -1,0 +1,40 @@
+{
+  "level_number": 8,
+  "design_id": "L-LAB-FORK",
+  "name": "fork_catapult",
+  "macro": {
+    "shape": "s_curve",
+    "start_angle_deg": -28.0,
+    "origin": [600.0, 1800.0]
+  },
+  "blocks": [
+    {
+      "id": "fork",
+      "type": "split_fork",
+      "span": 1580.0,
+      "spread": 490.0,
+      "upper_mod": "fragile",
+      "lantern_branch": "risky"
+    },
+    {
+      "id": "catapult",
+      "type": "catapult_leap",
+      "approach_gap": 820.0,
+      "leap_distance": 1480.0,
+      "boost": 1.68,
+      "lantern": true
+    },
+    {
+      "id": "ferry",
+      "type": "ferry_crossing",
+      "span": 1460.0,
+      "orbit_amplitude": 220.0,
+      "orbit_period": 7.5,
+      "lantern": true
+    }
+  ],
+  "finish": {
+    "gap": 940.0,
+    "turn_deg": 20.0
+  }
+}

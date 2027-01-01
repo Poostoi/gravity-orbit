@@ -1,8 +1,8 @@
 class_name GameCamera
 extends Camera2D
 
-@export_range(0.1, 2.0, 0.01) var overview_zoom := 0.78
-@export_range(0.1, 2.0, 0.01) var charge_zoom := 0.74
+@export_range(0.1, 2.0, 0.01) var overview_zoom := 0.70
+@export_range(0.1, 2.0, 0.01) var charge_zoom := 0.65
 @export_range(0.1, 2.0, 0.01) var takeoff_zoom := 1.07
 @export_range(0.1, 2.0, 0.01) var flight_zoom := 1.02
 @export var takeoff_zoom_duration := 0.2
@@ -19,6 +19,7 @@ extends Camera2D
 @export var composition_lead := 0.35
 @export var dead_zone_ratio := Vector2(0.14, 0.18)
 @export_range(0.0, 1.0, 0.01) var ground_world_bias := 0.2
+@export var max_ground_world_pull := 140.0
 
 @onready var level: Level = get_parent()
 
@@ -44,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	var is_flying := hero_state == Hero.HeroState.FLYING
 	if is_flying:
 		_update_framing_anchor(level.hero.global_position)
-	elif was_flying:
+	elif was_flying or (level.hero.current_surface_planet != null and level.hero.current_surface_planet.is_moving()):
 		framing_anchor = _calculate_surface_focus(level.hero.current_surface_planet)
 	_update_look_ahead(is_flying, delta)
 
@@ -93,7 +94,8 @@ func _calculate_surface_focus(planet: Planet) -> Vector2:
 	if planet == null:
 		return level.hero.global_position
 
-	return planet.global_position.lerp(world_center, ground_world_bias)
+	var pull := (world_center - planet.global_position) * ground_world_bias
+	return planet.global_position + pull.limit_length(max_ground_world_pull)
 
 
 func _update_framing_anchor(hero_position: Vector2) -> void:

@@ -1,0 +1,96 @@
+{
+  "level_number": 0,
+  "level_id": "1b",
+  "challenge_type": "tactic",
+  "challenge_sector": 1,
+  "unlock_lanterns": 12,
+  "display_code": "1Б",
+  "display_title": "Гравитационная линза",
+  "time_limit": 0.0,
+  "seal_id": "sector1_tactic",
+  "design_id": "B-1B",
+  "name": "bonus_1b",
+  "start_planet": "Start",
+  "finish_planet": "Finish",
+  "lantern_planets": [],
+  "map_padding": 350.0,
+  "background_sector_override": 0,
+  "planets": [
+    {
+      "name": "Start",
+      "x": 0.0,
+      "y": 0.0,
+      "radius": 145.0,
+      "field_radius": 360.0,
+      "gravity_strength": 1400.0,
+      "angular_speed": 0.8
+    },
+    {
+      "name": "PrismA",
+      "x": 800.0,
+      "y": 380.0,
+      "radius": 120.0,
+      "field_radius": 340.0,
+      "gravity_strength": 950.0,
+      "angular_speed": 1.0
+    },
+    {
+      "name": "RepulsorTop",
+      "x": 1420.0,
+      "y": -100.0,
+      "radius": 130.0,
+      "field_radius": 400.0,
+      "gravity_strength": 2300.0,
+      "angular_speed": 0.0,
+      "is_repulsor": true
+    },
+    {
+      "name": "Reverser",
+      "x": 1760.0,
+      "y": 720.0,
+      "radius": 140.0,
+      "field_radius": 380.0,
+      "gravity_strength": 1500.0,
+      "angular_speed": 1.9,
+      "reversal_rate": 1.4,
+      "reversal_phase": 0.0
+    },
+    {
+      "name": "Pivot",
+      "x": 2860.0,
+      "y": 140.0,
+      "radius": 140.0,
+      "field_radius": 380.0,
+      "gravity_strength": 1450.0,
+      "angular_speed": -0.95
+    },
+    {
+      "name": "RepulsorBot",
+      "x": 3540.0,
+      "y": -280.0,
+      "radius": 130.0,
+      "field_radius": 400.0,
+      "gravity_strength": 2300.0,
+      "angular_speed": 0.0,
+      "is_repulsor": true
+    },
+    {
+      "name": "GiantLens",
+      "x": 4560.0,
+      "y": 420.0,
+      "radius": 215.0,
+      "field_radius": 620.0,
+      "gravity_strength": 2050.0,
+      "angular_speed": 0.55
+    },
+    {
+      "name": "Finish",
+      "x": 6400.0,
+      "y": 220.0,
+      "radius": 165.0,
+      "field_radius": 420.0,
+      "gravity_strength": 1600.0,
+      "angular_speed": 0.5
+    }
+  ]
+}

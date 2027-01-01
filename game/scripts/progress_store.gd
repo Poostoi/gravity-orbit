@@ -35,6 +35,8 @@ static func create_progress(first_level: int) -> Dictionary:
 		"version": 1,
 		"unlocked_levels": [first_level],
 		"scores": {},
+		"bonus_scores": {},
+		"seals": {},
 	}
 
 
@@ -109,6 +111,8 @@ static func merge_progress(primary: Dictionary, secondary: Dictionary) -> Dictio
 		"version": maxi(int(a.get("version", 1)), int(b.get("version", 1))),
 		"unlocked_levels": [],
 		"scores": {},
+		"bonus_scores": {},
+		"seals": {},
 	}
 
 	var unlocked: Array = merged.unlocked_levels
@@ -154,6 +158,45 @@ static func merge_progress(primary: Dictionary, secondary: Dictionary) -> Dictio
 			entry["best_time"] = best_time
 		scores[key] = entry
 
+	var bonus_scores: Dictionary = merged.bonus_scores
+	var b_keys := {}
+	for k in (a.get("bonus_scores", {}) as Dictionary).keys():
+		b_keys[str(k)] = true
+	for k in (b.get("bonus_scores", {}) as Dictionary).keys():
+		b_keys[str(k)] = true
+	for key in b_keys.keys():
+		var ba: Dictionary = (a.bonus_scores as Dictionary).get(key, {})
+		var bb: Dictionary = (b.bonus_scores as Dictionary).get(key, {})
+		if ba.is_empty():
+			bonus_scores[key] = bb.duplicate(true)
+			continue
+		if bb.is_empty():
+			bonus_scores[key] = ba.duplicate(true)
+			continue
+		var entry := {"completed": bool(ba.get("completed", false)) or bool(bb.get("completed", false))}
+		var best_t := -1.0
+		for candidate in [ba, bb]:
+			if candidate.has("best_time"):
+				var t := float(candidate.best_time)
+				if t >= 0.0 and (best_t < 0.0 or t < best_t):
+					best_t = t
+		if best_t >= 0.0:
+			entry["best_time"] = best_t
+		var best_rem := -1.0
+		for candidate in [ba, bb]:
+			if candidate.has("best_remaining"):
+				var r := float(candidate.best_remaining)
+				if r >= 0.0 and (best_rem < 0.0 or r > best_rem):
+					best_rem = r
+		if best_rem >= 0.0:
+			entry["best_remaining"] = best_rem
+		bonus_scores[key] = entry
+
+	var seals: Dictionary = merged.seals
+	for src_seals in [a.get("seals", {}), b.get("seals", {})]:
+		for seal_key in (src_seals as Dictionary).keys():
+			seals[str(seal_key)] = (src_seals[seal_key] as Dictionary).duplicate(true)
+
 	return merged
 
 
@@ -162,6 +205,8 @@ static func normalize_progress(data: Dictionary) -> Dictionary:
 		"version": int(data.get("version", 1)),
 		"unlocked_levels": [],
 		"scores": {},
+		"bonus_scores": {},
+		"seals": {},
 	}
 
 	var unlocked = data.get("unlocked_levels", [])
@@ -188,7 +233,86 @@ static func normalize_progress(data: Dictionary) -> Dictionary:
 				if result.has("best_time") and float(result.best_time) >= 0:
 					normalized.scores[str(key)]["best_time"] = float(result.best_time)
 
+	var bonus_scores = data.get("bonus_scores", {})
+	if bonus_scores is Dictionary:
+		for key in bonus_scores:
+			var entry = bonus_scores[key]
+			if entry is Dictionary:
+				var norm_entry := {"completed": bool(entry.get("completed", false))}
+				if entry.has("best_time") and float(entry.best_time) >= 0.0:
+					norm_entry["best_time"] = float(entry.best_time)
+				if entry.has("best_remaining") and float(entry.best_remaining) >= 0.0:
+					norm_entry["best_remaining"] = float(entry.best_remaining)
+				normalized.bonus_scores[str(key)] = norm_entry
+
+	var seals = data.get("seals", {})
+	if seals is Dictionary:
+		for key in seals:
+			var seal = seals[key]
+			if seal is Dictionary:
+				normalized.seals[str(key)] = {
+					"type": str(seal.get("type", "")),
+					"sector": int(seal.get("sector", 0)),
+					"level_id": str(seal.get("level_id", "")),
+				}
+
 	return normalized
+
+
+static func get_sector_lanterns(progress: Dictionary, sector: int) -> int:
+	if sector <= 0:
+		return 0
+	var scores := progress.get("scores", {}) as Dictionary
+	var total := 0
+	var start_num := (sector - 1) * 5 + 1
+	for n in range(start_num, start_num + 5):
+		var entry := scores.get(str(n), {}) as Dictionary
+		total += int(entry.get("score", 0))
+	return total
+
+
+static func is_bonus_unlocked(progress: Dictionary, meta: Dictionary) -> bool:
+	var sector := int(meta.get("sector", 1))
+	var required := int(meta.get("unlock_lanterns", 0))
+	return get_sector_lanterns(progress, sector) >= required
+
+
+static func record_bonus_result(
+	progress: Dictionary,
+	level_id: String,
+	seal_id: String,
+	challenge_type: String,
+	sector: int,
+	elapsed_time: float,
+	time_limit: float = 0.0
+) -> Dictionary:
+	var updated := normalize_progress(progress)
+	var bonus_scores := updated.get("bonus_scores", {}) as Dictionary
+	var previous := bonus_scores.get(level_id, {}) as Dictionary
+	var entry := previous.duplicate(true)
+	entry["completed"] = true
+	if elapsed_time >= 0.0:
+		var best := float(entry.get("best_time", -1.0))
+		if best < 0.0 or elapsed_time < best:
+			entry["best_time"] = elapsed_time
+		if time_limit > 0.0:
+			var rem := maxf(0.0, time_limit - elapsed_time)
+			var best_rem := float(entry.get("best_remaining", -1.0))
+			if best_rem < 0.0 or rem > best_rem:
+				entry["best_remaining"] = rem
+	bonus_scores[level_id] = entry
+	updated["bonus_scores"] = bonus_scores
+
+	if not seal_id.is_empty():
+		var seals := updated.get("seals", {}) as Dictionary
+		seals[seal_id] = {
+			"type": challenge_type,
+			"sector": sector,
+			"level_id": level_id,
+		}
+		updated["seals"] = seals
+
+	return updated
 
 
 static func _get_platform_bridge() -> Node:

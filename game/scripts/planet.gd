@@ -34,6 +34,9 @@ var crumble_remaining := 0.0
 var respawn_remaining := 0.0
 var _broken := false
 var _shake_rng := RandomNumberGenerator.new()
+var _origin_position := Vector2.ZERO
+var orbit_time := 0.0
+var linear_velocity := Vector2.ZERO
 
 
 func is_fragile() -> bool:
@@ -46,6 +49,48 @@ func is_repulsor() -> bool:
 
 func is_broken() -> bool:
 	return _broken
+
+
+func is_moving() -> bool:
+	return definition != null and definition.orbit_period > 0.0 and (not definition.orbit_axis_a.is_zero_approx() or not definition.orbit_axis_b.is_zero_approx())
+
+
+func has_launch_sector() -> bool:
+	return definition != null and definition.launch_sector_boost > 1.0
+
+
+func get_launch_boost_for_direction(outward: Vector2) -> float:
+	if not has_launch_sector() or outward.is_zero_approx():
+		return 1.0
+	var sector_angle := deg_to_rad(definition.launch_sector_angle_deg)
+	var half_width := deg_to_rad(definition.launch_sector_half_width_deg)
+	if absf(angle_difference(outward.angle(), sector_angle)) <= half_width:
+		return definition.launch_sector_boost
+	return 1.0
+
+
+func get_orbit_origin() -> Vector2:
+	return _origin_position if is_node_ready() else global_position
+
+
+func get_orbit_offset_at(t: float) -> Vector2:
+	if not is_moving():
+		return Vector2.ZERO
+	var omega := TAU / definition.orbit_period
+	var phi := t * omega + definition.orbit_phase
+	return definition.orbit_axis_a * sin(phi) + definition.orbit_axis_b * cos(phi)
+
+
+func get_orbit_velocity_at(t: float) -> Vector2:
+	if not is_moving():
+		return Vector2.ZERO
+	var omega := TAU / definition.orbit_period
+	var phi := t * omega + definition.orbit_phase
+	return (definition.orbit_axis_a * cos(phi) - definition.orbit_axis_b * sin(phi)) * omega
+
+
+func get_orbit_position_at(t: float) -> Vector2:
+	return get_orbit_origin() + get_orbit_offset_at(t)
 
 
 static func get_sprite_scale_for(planet_def: PlanetDef) -> float:
@@ -98,6 +143,7 @@ static func _measure_min_visible_radius(texture: Texture2D) -> float:
 	return 0.0 if is_inf(min_visible_radius) else min_visible_radius
 
 func _ready() -> void:
+	_origin_position = global_position
 	if definition != null and not definition.changed.is_connected(_apply_definition):
 		definition.changed.connect(_apply_definition)
 
@@ -105,6 +151,10 @@ func _ready() -> void:
 
 	if Engine.is_editor_hint():
 		return
+
+	if is_moving():
+		global_position = _origin_position + get_orbit_offset_at(0.0)
+		linear_velocity = get_orbit_velocity_at(0.0)
 
 	gravity_field.body_entered.connect(_on_gravity_field_body_entered)
 	gravity_field.body_exited.connect(_on_gravity_field_body_exited)
@@ -143,7 +193,11 @@ func reset_state() -> void:
 	_broken = false
 	crumble_remaining = 0.0
 	respawn_remaining = 0.0
+	orbit_time = 0.0
 	if is_node_ready():
+		if is_moving():
+			global_position = _origin_position + get_orbit_offset_at(0.0)
+			linear_velocity = get_orbit_velocity_at(0.0)
 		sprite.visible = true
 		sprite.position = Vector2.ZERO
 		surface_shape.set_deferred("disabled", is_repulsor())
@@ -178,12 +232,17 @@ func _physics_process(delta: float) -> void:
 		else:
 			queue_redraw()
 
+	if is_moving():
+		orbit_time += delta
+		global_position = _origin_position + get_orbit_offset_at(orbit_time)
+		linear_velocity = get_orbit_velocity_at(orbit_time)
+
 	var next_time := rotation_time + delta
 	last_rotation_delta = get_rotation_delta(delta)
 	rotation += last_rotation_delta
 	rotation_time = next_time
 	angular_speed = _speed_at(rotation_time)
-	if definition.reversal_rate > 0.0:
+	if definition.reversal_rate > 0.0 or has_launch_sector():
 		queue_redraw()
 
 
@@ -214,6 +273,8 @@ func is_reversal_warning() -> bool:
 func _draw() -> void:
 	if definition == null:
 		return
+	if has_launch_sector():
+		_draw_launch_sector()
 	if is_repulsor():
 		var rep_color := Color("#f06595")
 		var r := definition.radius + 14.0
@@ -252,10 +313,31 @@ func _draw() -> void:
 		tip + Vector2.LEFT * direction * 5.0 + Vector2.DOWN * 8.0,
 	]), color)
 	
-# Линейная тангенциальная скорость поверхности в заданной точке (v = ω × r)
+# Линейная тангенциальная скорость поверхности в заданной точке (v = ω × r + v_orbit)
 func get_surface_velocity_at(point: Vector2) -> Vector2:
 	var r_vec := point - global_position
-	return Vector2(-r_vec.y, r_vec.x) * angular_speed
+	return Vector2(-r_vec.y, r_vec.x) * angular_speed + linear_velocity
+
+
+func _draw_launch_sector() -> void:
+	draw_set_transform(Vector2.ZERO, -rotation)
+	var sector_angle := deg_to_rad(definition.launch_sector_angle_deg)
+	var half_width := deg_to_rad(definition.launch_sector_half_width_deg)
+	var arc_radius := definition.radius + 14.0
+	var sector_color := Color("#ffd166")
+	draw_arc(Vector2.ZERO, arc_radius, sector_angle - half_width, sector_angle + half_width, 32, sector_color, 5.5, true)
+	for offset: float in [-0.55, 0.0, 0.55]:
+		var a: float = sector_angle + half_width * offset
+		var dir := Vector2.RIGHT.rotated(a)
+		var side := dir.orthogonal()
+		var base_r := arc_radius + 7.0
+		var tip := dir * (base_r + 9.0)
+		draw_polyline(PackedVector2Array([
+			dir * base_r + side * 6.0,
+			tip,
+			dir * base_r - side * 6.0,
+		]), sector_color, 3.0, true)
+	draw_set_transform(Vector2.ZERO, 0.0)
 	
 # Когда герой влетает в зону притяжения
 func _on_gravity_field_body_entered(body: Node2D) -> void:

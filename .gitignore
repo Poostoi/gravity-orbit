@@ -22,3 +22,8 @@ Thumbs.db
 
 # Логи
 *.log
+
+# Секреты и локальное окружение
+.env
+.env.local
+.env.*.local
