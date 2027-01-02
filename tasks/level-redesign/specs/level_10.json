@@ -24,7 +24,7 @@
   "planets": [
     {
       "name": "Start",
-      "x": -0.0,
+      "x": 0.0,
       "y": 0.0,
       "radius": 140.0,
       "field_radius": 350.0,
@@ -55,8 +55,8 @@
     },
     {
       "name": "PendEntry",
-      "x": -700.3,
-      "y": 597.9,
+      "x": 919.1,
+      "y": 56.4,
       "radius": 140.0,
       "field_radius": 375.0,
       "gravity_strength": 1340.0,
@@ -86,8 +86,8 @@
     },
     {
       "name": "ClockTop",
-      "x": -1015.5,
-      "y": 1656.4,
+      "x": 1881.1,
+      "y": -486.0,
       "radius": 140.0,
       "field_radius": 375.0,
       "gravity_strength": 1340.0,
@@ -117,8 +117,8 @@
     },
     {
       "name": "ClockBot",
-      "x": -1868.6,
-      "y": 597.0,
+      "x": 1758.8,
+      "y": 868.6,
       "radius": 140.0,
       "field_radius": 375.0,
       "gravity_strength": 1340.0,
@@ -148,8 +148,8 @@
     },
     {
       "name": "ClockMid",
-      "x": -2111.9,
-      "y": 1650.0,
+      "x": 2665.3,
+      "y": 280.1,
       "radius": 142.0,
       "field_radius": 390.0,
       "gravity_strength": 1360.0,
@@ -179,8 +179,8 @@
     },
     {
       "name": "DriftExit",
-      "x": -2392.1,
-      "y": 2655.7,
+      "x": 3565.5,
+      "y": -248.7,
       "radius": 140.0,
       "field_radius": 345.0,
       "gravity_strength": 1120.0,
@@ -210,8 +210,8 @@
     },
     {
       "name": "LowBridge",
-      "x": -3099.4,
-      "y": 1685.5,
+      "x": 3400.3,
+      "y": 940.6,
       "radius": 145.0,
       "field_radius": 395.0,
       "gravity_strength": 1380.0,
@@ -241,8 +241,8 @@
     },
     {
       "name": "GateFin",
-      "x": -3477.6,
-      "y": 2793.1,
+      "x": 4441.8,
+      "y": 406.5,
       "radius": 145.0,
       "field_radius": 395.0,
       "gravity_strength": 1380.0,
@@ -272,8 +272,8 @@
     },
     {
       "name": "Finish",
-      "x": -4012.4,
-      "y": 3667.8,
+      "x": 5434.2,
+      "y": 148.8,
       "radius": 165.0,
       "field_radius": 430.0,
       "gravity_strength": 1480.0,

@@ -36,6 +36,7 @@ static func create_progress(first_level: int) -> Dictionary:
 		"unlocked_levels": [first_level],
 		"scores": {},
 		"bonus_scores": {},
+		"unlocked_bonuses": {},
 		"seals": {},
 	}
 
@@ -112,6 +113,7 @@ static func merge_progress(primary: Dictionary, secondary: Dictionary) -> Dictio
 		"unlocked_levels": [],
 		"scores": {},
 		"bonus_scores": {},
+		"unlocked_bonuses": {},
 		"seals": {},
 	}
 
@@ -192,6 +194,16 @@ static func merge_progress(primary: Dictionary, secondary: Dictionary) -> Dictio
 			entry["best_remaining"] = best_rem
 		bonus_scores[key] = entry
 
+	var unlocked_bonuses: Dictionary = merged.unlocked_bonuses
+	for src_ub in [a.get("unlocked_bonuses", {}), b.get("unlocked_bonuses", {})]:
+		for ub_key in (src_ub as Dictionary).keys():
+			var key_str := str(ub_key)
+			var cost := int((src_ub as Dictionary)[ub_key])
+			if unlocked_bonuses.has(key_str):
+				unlocked_bonuses[key_str] = maxi(int(unlocked_bonuses[key_str]), cost)
+			else:
+				unlocked_bonuses[key_str] = cost
+
 	var seals: Dictionary = merged.seals
 	for src_seals in [a.get("seals", {}), b.get("seals", {})]:
 		for seal_key in (src_seals as Dictionary).keys():
@@ -206,6 +218,7 @@ static func normalize_progress(data: Dictionary) -> Dictionary:
 		"unlocked_levels": [],
 		"scores": {},
 		"bonus_scores": {},
+		"unlocked_bonuses": {},
 		"seals": {},
 	}
 
@@ -245,6 +258,15 @@ static func normalize_progress(data: Dictionary) -> Dictionary:
 					norm_entry["best_remaining"] = float(entry.best_remaining)
 				normalized.bonus_scores[str(key)] = norm_entry
 
+	var unlocked_bonuses = data.get("unlocked_bonuses", {})
+	if unlocked_bonuses is Dictionary:
+		for key in unlocked_bonuses:
+			normalized.unlocked_bonuses[str(key)] = maxi(0, int(unlocked_bonuses[key]))
+
+	for b_key in normalized.bonus_scores.keys():
+		if not normalized.unlocked_bonuses.has(b_key):
+			normalized.unlocked_bonuses[b_key] = 0
+
 	var seals = data.get("seals", {})
 	if seals is Dictionary:
 		for key in seals:
@@ -271,10 +293,59 @@ static func get_sector_lanterns(progress: Dictionary, sector: int) -> int:
 	return total
 
 
+static func get_total_lanterns(progress: Dictionary) -> int:
+	var scores := progress.get("scores", {}) as Dictionary
+	var total := 0
+	for key in scores:
+		var entry = scores[key]
+		if entry is Dictionary:
+			total += maxi(0, int(entry.get("score", 0)))
+	return total
+
+
+static func get_spent_lanterns(progress: Dictionary) -> int:
+	var unlocked_bonuses := progress.get("unlocked_bonuses", {}) as Dictionary
+	var spent := 0
+	for key in unlocked_bonuses:
+		spent += maxi(0, int(unlocked_bonuses[key]))
+	return spent
+
+
+static func get_available_lanterns(progress: Dictionary) -> int:
+	return maxi(0, get_total_lanterns(progress) - get_spent_lanterns(progress))
+
+
 static func is_bonus_unlocked(progress: Dictionary, meta: Dictionary) -> bool:
-	var sector := int(meta.get("sector", 1))
 	var required := int(meta.get("unlock_lanterns", 0))
-	return get_sector_lanterns(progress, sector) >= required
+	if required <= 0:
+		return true
+	var id := str(meta.get("id", ""))
+	if id.is_empty():
+		return false
+	var unlocked_bonuses := progress.get("unlocked_bonuses", {}) as Dictionary
+	if unlocked_bonuses.has(id):
+		return true
+	var bonus_scores := progress.get("bonus_scores", {}) as Dictionary
+	return bonus_scores.has(id)
+
+
+static func can_unlock_bonus(progress: Dictionary, meta: Dictionary) -> bool:
+	if is_bonus_unlocked(progress, meta):
+		return false
+	var required := int(meta.get("unlock_lanterns", 0))
+	return get_available_lanterns(progress) >= required
+
+
+static func unlock_bonus_level(progress: Dictionary, meta: Dictionary) -> Dictionary:
+	var updated := normalize_progress(progress)
+	if not can_unlock_bonus(updated, meta):
+		return updated
+	var id := str(meta.get("id", ""))
+	var cost := maxi(0, int(meta.get("unlock_lanterns", 0)))
+	var unlocked_bonuses := updated.get("unlocked_bonuses", {}) as Dictionary
+	unlocked_bonuses[id] = cost
+	updated["unlocked_bonuses"] = unlocked_bonuses
+	return updated
 
 
 static func record_bonus_result(

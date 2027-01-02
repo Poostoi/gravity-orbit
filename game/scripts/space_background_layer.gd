@@ -1,6 +1,8 @@
 class_name SpaceBackgroundLayer
 extends Node2D
 
+const TWINKLE_REDRAW_INTERVAL := 0.05
+
 var parallax_factor := 0.1
 var stars: Array[Dictionary] = []
 var bright_stars: Array[Dictionary] = []
@@ -9,6 +11,7 @@ var arcs: Array[Dictionary] = []
 var guide_lines: Array[Dictionary] = []
 var has_twinkle := false
 var _time := 0.0
+var _redraw_accum := 0.0
 
 
 func _draw() -> void:
@@ -35,8 +38,8 @@ func _draw() -> void:
 		var flare_len: float = star["flare_len"]
 		var flare_color := color
 		flare_color.a *= 0.45
-		draw_line(pos - Vector2(flare_len, 0.0), pos + Vector2(flare_len, 0.0), flare_color, 1.0, true)
-		draw_line(pos - Vector2(0.0, flare_len), pos + Vector2(0.0, flare_len), flare_color, 1.0, true)
+		draw_line(pos - Vector2(flare_len, 0.0), pos + Vector2(flare_len, 0.0), flare_color, 1.0, false)
+		draw_line(pos - Vector2(0.0, flare_len), pos + Vector2(0.0, flare_len), flare_color, 1.0, false)
 
 	for moon in distant_moons:
 		var pos: Vector2 = moon["pos"]
@@ -70,4 +73,7 @@ func advance(delta: float) -> void:
 	if not has_twinkle:
 		return
 	_time += delta
-	queue_redraw()
+	_redraw_accum += delta
+	if _redraw_accum >= TWINKLE_REDRAW_INTERVAL:
+		_redraw_accum = fmod(_redraw_accum, TWINKLE_REDRAW_INTERVAL)
+		queue_redraw()

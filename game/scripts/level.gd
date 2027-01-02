@@ -57,6 +57,7 @@ var void_flight_timer := 0.0
 var _level_planets: Array[Planet] = []
 var _grounded_wait_sec := 0.0
 var _pending_life_loss_reason := "unknown"
+var _world_bounds := Rect2()
 
 
 func _ready() -> void:
@@ -82,13 +83,19 @@ func _ready() -> void:
 	if gravity_fields != null:
 		gravity_fields.setup(_level_planets)
 	planet_markers.set_level_markers(lantern_planets, finish_planet)
-	var world_bounds := _calculate_world_bounds()
-	_apply_world_bounds(world_bounds)
-	game_camera.set_world_bounds(world_bounds)
-	_apply_background_bounds(game_camera.get_coverage_bounds(world_bounds))
+	_world_bounds = _calculate_world_bounds()
+	_apply_world_bounds(_world_bounds)
+	game_camera.set_world_bounds(_world_bounds)
+	_apply_background_bounds(game_camera.get_coverage_bounds(_world_bounds))
 	game_camera.reset_to_surface(current_planet)
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	map_bounds.body_exited.connect(_on_map_bounds_body_exited)
 	lives_changed.emit(lives)
+
+
+func _on_viewport_size_changed() -> void:
+	if is_inside_tree() and is_instance_valid(game_camera) and _world_bounds.has_area():
+		game_camera.set_world_bounds(_world_bounds)
 
 
 func _exit_tree() -> void:

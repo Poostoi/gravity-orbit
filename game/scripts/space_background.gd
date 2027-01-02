@@ -72,7 +72,10 @@ func _clear_layers() -> void:
 
 
 func _layer_rect(bounds: Rect2, factor: float, margin: float = 360.0) -> Rect2:
-	var half_span := (MIN_VIEW_SPAN * 0.5).lerp(bounds.size * 0.5, factor) + Vector2.ONE * margin
+	var min_span := MIN_VIEW_SPAN
+	if is_inside_tree():
+		min_span = min_span.max(get_viewport_rect().size / 0.65)
+	var half_span := (min_span * 0.5).lerp(bounds.size * 0.5, factor) + Vector2.ONE * margin
 	return Rect2(_world_center - half_span, half_span * 2.0)
 
 
@@ -257,16 +260,18 @@ func _build_giant_planet(bounds: Rect2, level_number: int, theme: SpaceBackgroun
 func _build_mid_stars(bounds: Rect2, theme: SpaceBackgroundTheme, rng: RandomNumberGenerator) -> void:
 	var factor := 0.18
 	var rect := _layer_rect(bounds, factor)
-	var layer := _create_layer("MidStars", factor)
+	var static_layer := _create_layer("MidStars", factor)
+	var twinkle_layer := _create_layer("MidStarsTwinkle", factor)
 	var count := roundi(90.0 * _area_scale(rect))
 
 	for i in count:
 		var color := theme.star_color.lightened(0.32)
 		color.a = rng.randf_range(0.24, 0.48)
 		var twinkles := rng.randf() < 0.12
+		var target_layer := twinkle_layer if twinkles else static_layer
 		if twinkles:
-			layer.has_twinkle = true
-		layer.stars.append({
+			twinkle_layer.has_twinkle = true
+		target_layer.stars.append({
 			"pos": _rand_point(rect, rng),
 			"radius": rng.randf_range(1.4, 2.2),
 			"color": color,
@@ -278,8 +283,8 @@ func _build_mid_stars(bounds: Rect2, theme: SpaceBackgroundTheme, rng: RandomNum
 	for i in bright_count:
 		var color := theme.star_color.lightened(0.48)
 		color.a = rng.randf_range(0.50, 0.70)
-		layer.has_twinkle = true
-		layer.bright_stars.append({
+		twinkle_layer.has_twinkle = true
+		twinkle_layer.bright_stars.append({
 			"pos": _rand_point(rect.grow(-120.0), rng),
 			"radius": rng.randf_range(1.9, 2.5),
 			"color": color,
@@ -288,8 +293,8 @@ func _build_mid_stars(bounds: Rect2, theme: SpaceBackgroundTheme, rng: RandomNum
 			"twinkle_speed": rng.randf_range(0.5, 1.0),
 		})
 
-	if layer.has_twinkle:
-		_twinkle_layers.append(layer)
+	if twinkle_layer.has_twinkle:
+		_twinkle_layers.append(twinkle_layer)
 
 
 func _build_nav_grid(bounds: Rect2, theme: SpaceBackgroundTheme, rng: RandomNumberGenerator) -> void:

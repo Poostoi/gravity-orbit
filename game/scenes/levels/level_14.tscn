@@ -23,10 +23,10 @@ angular_speed = 1.7
 [sub_resource type="Resource" id="def_Gate1"]
 script = ExtResource("definition")
 texture = ExtResource("tex_2")
-visual_diameter = 300.0
-radius = 145.0
-field_radius = 395.0
-gravity_strength = 1380.0
+visual_diameter = 310.0
+radius = 150.0
+field_radius = 410.0
+gravity_strength = 1400.0
 angular_speed = -1.7
 
 [sub_resource type="Resource" id="def_IceArc1"]
@@ -67,8 +67,8 @@ script = ExtResource("definition")
 texture = ExtResource("tex_4")
 visual_diameter = 290.0
 radius = 140.0
-field_radius = 368.0
-gravity_strength = 1320.0
+field_radius = 380.0
+gravity_strength = 1340.0
 angular_speed = 2.8
 reversal_rate = 2.25
 
@@ -77,8 +77,8 @@ script = ExtResource("definition")
 texture = ExtResource("tex_5")
 visual_diameter = 290.0
 radius = 140.0
-field_radius = 368.0
-gravity_strength = 1320.0
+field_radius = 380.0
+gravity_strength = 1340.0
 angular_speed = -2.8
 reversal_rate = 2.25
 

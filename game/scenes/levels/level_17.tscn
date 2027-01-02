@@ -24,10 +24,10 @@ angular_speed = 1.5
 [sub_resource type="Resource" id="def_EntryDock"]
 script = ExtResource("definition")
 texture = ExtResource("tex_2")
-visual_diameter = 300.0
-radius = 145.0
-field_radius = 395.0
-gravity_strength = 1380.0
+visual_diameter = 310.0
+radius = 150.0
+field_radius = 410.0
+gravity_strength = 1420.0
 angular_speed = -1.5
 
 [sub_resource type="Resource" id="def_RingLift"]
@@ -95,38 +95,38 @@ lantern_planets = [NodePath("Planets/StationNorth"), NodePath("Planets/StationSo
 metadata/_design_id = "L-17-CIRCULAR-LIFT"
 
 [node name="Start" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-56.9, 127.9)
+position = Vector2(-48.8, 109.6)
 definition = SubResource("def_Start")
 
 [node name="EntryDock" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1165.3, 431.3)
+position = Vector2(868.9, 408.7)
 definition = SubResource("def_EntryDock")
 
 [node name="RingLift" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2156.0, 959.9)
+position = Vector2(1900.2, 846.0)
 definition = SubResource("def_RingLift")
 
 [node name="StationNorth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2611.5, -63.3)
+position = Vector2(2355.7, -177.2)
 definition = SubResource("def_StationNorth")
 
 [node name="StationSouth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1700.4, 1983.1)
+position = Vector2(1444.6, 1869.2)
 definition = SubResource("def_StationSouth")
 
 [node name="StationEast" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3211.7, 1342.4)
+position = Vector2(2955.9, 1228.5)
 definition = SubResource("def_StationEast")
 
 [node name="ExitDock" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(4464.1, 2118.9)
+position = Vector2(4208.3, 2005.0)
 definition = SubResource("def_ExitDock")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(5964.6, 2436.7)
+position = Vector2(5708.8, 2322.8)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]
-position = Vector2(-56.9, -92.1)
+position = Vector2(-48.8, -110.4)
 
 [editable path="Hero"]

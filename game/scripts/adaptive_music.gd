@@ -24,6 +24,8 @@ var idle_timer := 0.0
 var is_grounded := true
 var filter_open := 0.0
 var layer_gains: Array[float] = [1.0, 0.0, 0.0]
+var _last_applied_cutoff := -1.0
+var _last_applied_volumes: Array[float] = []
 
 
 func start_music() -> void:
@@ -32,6 +34,8 @@ func start_music() -> void:
 	is_grounded = true
 	filter_open = 0.0
 	layer_gains = [1.0, 0.0, 0.0]
+	_last_applied_cutoff = -1.0
+	_last_applied_volumes.clear()
 	_apply_layer_volumes()
 	_apply_filter()
 	play()
@@ -101,18 +105,34 @@ func _apply_layer_volumes() -> void:
 	var sync_stream := stream as AudioStreamSynchronized
 	if sync_stream == null:
 		return
-	if sync_stream.stream_count > 0:
-		sync_stream.set_sync_stream_volume(LAYER_BASE, lerpf(base_idle_db, 0.0, filter_open))
-	for i in range(1, mini(layer_gains.size(), sync_stream.stream_count)):
+	var count := mini(layer_gains.size(), sync_stream.stream_count)
+	if _last_applied_volumes.size() != count:
+		_last_applied_volumes.resize(count)
+		_last_applied_volumes.fill(-999.0)
+	if count > 0:
+		var base_db := lerpf(base_idle_db, 0.0, filter_open)
+		var at_base_edge := (filter_open <= 0.0 or filter_open >= 1.0) and not is_equal_approx(_last_applied_volumes[LAYER_BASE], base_db)
+		if absf(_last_applied_volumes[LAYER_BASE] - base_db) > 0.01 or at_base_edge:
+			sync_stream.set_sync_stream_volume(LAYER_BASE, base_db)
+			_last_applied_volumes[LAYER_BASE] = base_db
+	for i in range(1, count):
 		var gain := layer_gains[i]
-		sync_stream.set_sync_stream_volume(i, MUTED_DB if gain <= 0.001 else linear_to_db(gain))
+		var db := MUTED_DB if gain <= 0.001 else linear_to_db(gain)
+		var at_layer_edge := (gain <= 0.001 or gain >= 1.0) and not is_equal_approx(_last_applied_volumes[i], db)
+		if absf(_last_applied_volumes[i] - db) > 0.01 or at_layer_edge:
+			sync_stream.set_sync_stream_volume(i, db)
+			_last_applied_volumes[i] = db
 
 
 func _apply_filter() -> void:
 	var lowpass := _get_music_lowpass()
 	if lowpass == null:
 		return
-	lowpass.cutoff_hz = exp(lerpf(log(idle_cutoff_hz), log(active_cutoff_hz), filter_open))
+	var cutoff := exp(lerpf(log(idle_cutoff_hz), log(active_cutoff_hz), filter_open))
+	var at_filter_edge := (filter_open <= 0.0 or filter_open >= 1.0) and not is_equal_approx(_last_applied_cutoff, cutoff)
+	if _last_applied_cutoff < 0.0 or absf(_last_applied_cutoff - cutoff) > 0.5 or at_filter_edge:
+		lowpass.cutoff_hz = cutoff
+		_last_applied_cutoff = cutoff
 
 
 func _get_music_lowpass() -> AudioEffectLowPassFilter:

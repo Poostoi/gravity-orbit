@@ -108,42 +108,42 @@ lantern_planets = [NodePath("Planets/StationNorth"), NodePath("Planets/PendSouth
 metadata/_design_id = "L-18-LIFT-PENDULUM"
 
 [node name="Start" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-16.7, -159.1)
+position = Vector2(-14.6, -139.2)
 definition = SubResource("def_Start")
 
 [node name="PendWest" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1241.6, -50.1)
+position = Vector2(958.9, -60.6)
 definition = SubResource("def_PendWest")
 
 [node name="RingLift" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2347.1, -246.7)
+position = Vector2(2068.6, -217.4)
 definition = SubResource("def_RingLift")
 
 [node name="StationNorth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2230.0, -1360.6)
+position = Vector2(1951.5, -1331.3)
 definition = SubResource("def_StationNorth")
 
 [node name="PendSouth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2464.1, 867.2)
+position = Vector2(2185.7, 896.4)
 definition = SubResource("def_PendSouth")
 
 [node name="StationEast" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3437.9, -582.6)
+position = Vector2(3159.5, -553.3)
 definition = SubResource("def_StationEast")
 
 [node name="PendExit" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3506.9, 73.8)
+position = Vector2(3228.5, 103.1)
 definition = SubResource("def_PendExit")
 
 [node name="ExitDock" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(5194.0, -425.3)
+position = Vector2(4915.5, -396.0)
 definition = SubResource("def_ExitDock")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(6858.1, -1143.1)
+position = Vector2(6579.6, -1113.9)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]
-position = Vector2(-16.7, -379.1)
+position = Vector2(-14.6, -359.2)
 
 [editable path="Hero"]

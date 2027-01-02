@@ -3,6 +3,7 @@ extends Control
 
 signal level_selected(level_number: int)
 signal bonus_level_selected(level_id: String)
+signal bonus_unlock_requested(level_id: String)
 
 const Catalog := preload("res://scripts/level_catalog.gd")
 const ProgressStoreScript := preload("res://scripts/progress_store.gd")
@@ -58,6 +59,8 @@ var _progress_segments: HBoxContainer
 var _status_label: Label
 var _lantern_pill: PanelContainer
 var _lantern_stat_label: Label
+var _wallet_pill: PanelContainer
+var _wallet_label: Label
 var _best_pill: PanelContainer
 var _best_stat_label: Label
 var _play_button: Button
@@ -145,11 +148,11 @@ func _build_chrome() -> void:
 	_map_viewport.add_child(_map_canvas)
 
 	_scroll_down_btn = _make_sector_nav_button("↓  СЕКТОР II · АМЕТИСТОВЫЙ ДРЕЙФ")
-	_scroll_down_btn.pressed.connect(func(): _target_scroll_y = _max_scroll_y)
+	_scroll_down_btn.pressed.connect(func(): _scroll_sector_step(1))
 	add_child(_scroll_down_btn)
 
 	_scroll_up_btn = _make_sector_nav_button("↑  СЕКТОР I · ОРБИТАЛЬНЫЙ")
-	_scroll_up_btn.pressed.connect(func(): _target_scroll_y = 0.0)
+	_scroll_up_btn.pressed.connect(func(): _scroll_sector_step(-1))
 	add_child(_scroll_up_btn)
 
 	_header_panel = PanelContainer.new()
@@ -168,6 +171,15 @@ func _build_chrome() -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h_row.add_child(heading)
+
+	var l_size := LANTERN_SHEET.get_size()
+	var lantern_lit := _atlas(LANTERN_SHEET, Rect2(l_size.x * 0.5, 0, l_size.x * 0.5, l_size.y))
+
+	var w_pill := _stat_pill(TILE_GOLD_RECT, lantern_lit, Vector2(22, 30), Color("f2be54"))
+	_wallet_pill = w_pill.panel
+	_wallet_label = w_pill.value
+	_wallet_pill.tooltip_text = "Доступные фонари для открытия доп. уровней"
+	h_row.add_child(_wallet_pill)
 
 	var prog_box := VBoxContainer.new()
 	prog_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -208,8 +220,6 @@ func _build_chrome() -> void:
 	_status_label = _label("", 15, Color("78dce8"), _font_medium)
 	info_box.add_child(_status_label)
 
-	var l_size := LANTERN_SHEET.get_size()
-	var lantern_lit := _atlas(LANTERN_SHEET, Rect2(l_size.x * 0.5, 0, l_size.x * 0.5, l_size.y))
 	var trophy_tex := _atlas(UI_ICONS, ICON_TROPHY_RECT)
 
 	var l_pill := _stat_pill(TILE_CYAN_RECT, lantern_lit, Vector2(26, 34), Color("edf7fa"))
@@ -232,8 +242,12 @@ func _build_chrome() -> void:
 	_play_button.add_theme_stylebox_override("normal", _frame_style(BTN_PRIMARY_RECTS[0], 14, 22, 10))
 	_play_button.add_theme_stylebox_override("hover", _frame_style(BTN_PRIMARY_RECTS[1], 14, 22, 10))
 	_play_button.add_theme_stylebox_override("pressed", _frame_style(BTN_PRIMARY_RECTS[2], 14, 22, 10))
+	var disabled_sb := _frame_style(TILE_CYAN_RECT, 14, 22, 10)
+	disabled_sb.modulate_color = Color(0.55, 0.65, 0.75, 0.7)
+	_play_button.add_theme_stylebox_override("disabled", disabled_sb)
 	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
 		_play_button.add_theme_color_override(state, Color("05141f"))
+	_play_button.add_theme_color_override("font_disabled_color", Color("7a8fa6"))
 	_play_button.pressed.connect(_play_selected)
 	f_row.add_child(_play_button)
 
@@ -255,6 +269,29 @@ func _make_sector_nav_button(text_val: String) -> Button:
 	return btn
 
 
+func _current_sector_index() -> int:
+	if _sector_step <= 1.0 or buttons.is_empty():
+		return 0
+	var sector_count := maxi(1, ceili(float(buttons.size()) / 5.0))
+	return clampi(roundi(_scroll_y / _sector_step), 0, sector_count - 1)
+
+
+func _sector_roman(sector_idx: int) -> String:
+	match sector_idx:
+		0: return "I"
+		1: return "II"
+		2: return "III"
+		_: return "IV"
+
+
+func _scroll_sector_step(delta: int) -> void:
+	if _sector_step <= 1.0 or buttons.is_empty():
+		return
+	var sector_count := maxi(1, ceili(float(buttons.size()) / 5.0))
+	var next_idx := clampi(_current_sector_index() + delta, 0, sector_count - 1)
+	_target_scroll_y = clampf(float(next_idx) * _sector_step, 0.0, _max_scroll_y)
+
+
 func _update_scroll_buttons() -> void:
 	if _scroll_down_btn == null or _scroll_up_btn == null:
 		return
@@ -263,8 +300,26 @@ func _update_scroll_buttons() -> void:
 		_scroll_down_btn.visible = false
 		_scroll_up_btn.visible = false
 		return
-	_scroll_down_btn.visible = _scroll_y < _max_scroll_y * 0.45
-	_scroll_up_btn.visible = _scroll_y > _max_scroll_y * 0.55
+	var sector_count := maxi(1, ceili(float(buttons.size()) / 5.0))
+	var cur := _current_sector_index()
+	_scroll_down_btn.visible = cur < sector_count - 1 and _scroll_y < _max_scroll_y - 10.0
+	if _scroll_down_btn.visible:
+		var nxt := cur + 1
+		var theme_next := SpaceBackgroundTheme.for_level(nxt * 5 + 1)
+		_scroll_down_btn.text = "↓  СЕКТОР %s · %s" % [_sector_roman(nxt), theme_next.sector_name]
+		_scroll_down_btn.reset_size()
+		var dw := maxf(300.0, _scroll_down_btn.size.x)
+		_scroll_down_btn.size = Vector2(dw, 38.0)
+		_scroll_down_btn.position.x = (size.x - dw) * 0.5
+	_scroll_up_btn.visible = cur > 0 and _scroll_y > 10.0
+	if _scroll_up_btn.visible:
+		var prv := cur - 1
+		var theme_prev := SpaceBackgroundTheme.for_level(prv * 5 + 1)
+		_scroll_up_btn.text = "↑  СЕКТОР %s · %s" % [_sector_roman(prv), theme_prev.sector_name]
+		_scroll_up_btn.reset_size()
+		var uw := maxf(260.0, _scroll_up_btn.size.x)
+		_scroll_up_btn.size = Vector2(uw, 38.0)
+		_scroll_up_btn.position.x = (size.x - uw) * 0.5
 
 
 func _ensure_visible(canvas_y: float, sector_idx: int, instant: bool = false) -> void:
@@ -411,23 +466,28 @@ func show_progress(
 		_progress_segments.add_child(seg)
 
 	var bonus_focus: Button
+	var available_lanterns := ProgressStoreScript.get_available_lanterns(progress)
+	if _wallet_label != null:
+		_wallet_label.text = str(available_lanterns)
 	for id in Catalog.sorted_bonus_ids(bonus_levels):
 		var meta: Dictionary = bonus_levels[id]
 		var b_btn := PlanetButton.new()
 		b_btn.is_bonus = true
 		b_btn.bonus_id = id
 		b_btn.challenge_type = str(meta.get("type", "speed"))
-		b_btn.badge_text = str(meta.get("code", id.to_upper()))
+		b_btn.badge_text = _bonus_type_label(b_btn.challenge_type)
 		b_btn.completed = bonus_scores.has(id)
 		b_btn.has_seal = seals.has(str(meta.get("seal_id", "")))
 		b_btn.locked = not ProgressStoreScript.is_bonus_unlocked(progress, meta)
-		var sector := int(meta.get("sector", 1))
-		var got_lanterns := ProgressStoreScript.get_sector_lanterns(progress, sector)
 		var need_lanterns := int(meta.get("unlock_lanterns", 0))
-		b_btn.lock_hint = "%d / %d" % [got_lanterns, need_lanterns]
+		b_btn.unlock_cost = need_lanterns
+		b_btn.available_lanterns = available_lanterns
+		b_btn.can_unlock = ProgressStoreScript.can_unlock_bonus(progress, meta)
+		b_btn.lock_hint = "%d / %d" % [available_lanterns, need_lanterns]
 		b_btn.accent = Color("f2be54") if b_btn.challenge_type == "speed" else Color("4de8a8")
 		b_btn.focus_mode = Control.FOCUS_NONE if b_btn.locked else Control.FOCUS_ALL
-		b_btn.tooltip_text = "%s · %s" % [b_btn.badge_text, str(meta.get("title", ""))]
+		b_btn.tooltip_text = "%s · %s" % [_bonus_type_label(b_btn.challenge_type), str(meta.get("title", ""))]
+		b_btn.refresh_cursor()
 		_map_canvas.add_child(b_btn)
 		bonus_buttons.append(b_btn)
 		bonus_metas.append(meta)
@@ -511,7 +571,13 @@ func _inspect(number: int) -> void:
 		_best_stat_label.text = format_time(time)
 
 	_play_button.visible = not button.disabled
+	_play_button.disabled = false
+	_play_button.text = "ИГРАТЬ  »"
 	queue_redraw()
+
+
+func _bonus_type_label(ctype: String) -> String:
+	return "НА ВРЕМЯ" if ctype == "speed" else "ГОЛОВОЛОМКА"
 
 
 func _inspect_bonus(bonus_id: String) -> void:
@@ -538,40 +604,51 @@ func _inspect_bonus(bonus_id: String) -> void:
 		_ensure_visible(bonus_positions[b_idx].y, b_sec, false)
 
 	var ctype := str(meta.get("type", "speed"))
-	var sym := "⚡" if ctype == "speed" else "◈"
-	var code := str(meta.get("code", bonus_id.to_upper()))
+	var type_label := _bonus_type_label(ctype)
 	var title := str(meta.get("title", "")).to_upper()
-	detail.text = "%s %s · %s" % [sym, code, title]
+	detail.text = "%s · %s" % [type_label, title]
 
-	var sector := int(meta.get("sector", 1))
-	var got := ProgressStoreScript.get_sector_lanterns(_progress_cache, sector)
+	var avail := ProgressStoreScript.get_available_lanterns(_progress_cache)
 	var need := int(meta.get("unlock_lanterns", 0))
 	var result := bonus_scores.get(bonus_id, {}) as Dictionary
 
-	if b_btn.locked:
-		_status_label.text = "ЗАКРЫТ · ФОНАРИ СЕКТОРА %d: %d / %d" % [sector, got, need]
+	if b_btn.locked and b_btn.can_unlock:
+		_status_label.text = "МОЖНО ОТКРЫТЬ · ПОТРАТИТЬ %d ФОНАРЕЙ" % need
+		_status_label.add_theme_color_override("font_color", Color("f2be54"))
+	elif b_btn.locked:
+		_status_label.text = "НУЖНО %d ФОНАРЕЙ · НЕ ХВАТАЕТ ЕЩЁ %d" % [need, maxi(0, need - avail)]
 		_status_label.add_theme_color_override("font_color", Color("ffc857"))
 	elif not result.is_empty():
-		_status_label.text = "ПРОЙДЕН · ПЕЧАТЬ ПОЛУЧЕНА"
+		_status_label.text = "ПРОЙДЕН · НАГРАДА ПОЛУЧЕНА"
 		_status_label.add_theme_color_override("font_color", Color("4de8a8"))
 	else:
 		var limit := float(meta.get("time_limit", 0.0))
 		if limit > 0.0:
 			_status_label.text = "ДОСТУПЕН · ЛИМИТ %s" % format_time(limit)
 		else:
-			_status_label.text = "ДОСТУПЕН · ТАКТИЧЕСКИЙ ПАЗЛ"
+			_status_label.text = "ДОСТУПЕН · ПРОЙДИТЕ МАРШРУТ"
 		_status_label.add_theme_color_override("font_color", Color("f2be54") if ctype == "speed" else Color("4de8a8"))
 
 	_lantern_pill.visible = b_btn.locked
 	if _lantern_pill.visible:
-		_lantern_stat_label.text = "%d / %d" % [got, need]
+		_lantern_stat_label.text = "%d / %d" % [avail, need]
 
 	var best_t := float(result.get("best_time", -1.0))
 	_best_pill.visible = not result.is_empty() and best_t >= 0.0
 	if _best_pill.visible:
 		_best_stat_label.text = format_time(best_t)
 
-	_play_button.visible = not b_btn.locked
+	_play_button.visible = true
+	if b_btn.locked:
+		if b_btn.can_unlock:
+			_play_button.disabled = false
+			_play_button.text = "ОТКРЫТЬ · %d" % need
+		else:
+			_play_button.disabled = true
+			_play_button.text = "НУЖНО %d ФОН." % need
+	else:
+		_play_button.disabled = false
+		_play_button.text = "ИГРАТЬ  »"
 	queue_redraw()
 
 
@@ -596,10 +673,42 @@ func _on_bonus_pressed(bonus_id: String) -> void:
 	for b_btn in bonus_buttons:
 		if b_btn.bonus_id == bonus_id:
 			if b_btn.locked:
-				_inspect_bonus(bonus_id)
+				if selected_bonus_id == bonus_id and b_btn.can_unlock:
+					bonus_unlock_requested.emit(bonus_id)
+				else:
+					_inspect_bonus(bonus_id)
 			else:
 				bonus_level_selected.emit(bonus_id)
 			return
+
+
+func on_bonus_unlocked(bonus_id: String, new_progress: Dictionary) -> void:
+	_progress_cache = new_progress
+	var available_lanterns := ProgressStoreScript.get_available_lanterns(new_progress)
+	if _wallet_label != null:
+		_wallet_label.text = str(available_lanterns)
+		if _wallet_pill != null:
+			_wallet_pill.pivot_offset = _wallet_pill.size * 0.5
+			_wallet_pill.scale = Vector2.ONE * 1.22
+			var tween := create_tween()
+			tween.tween_property(_wallet_pill, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	for i in bonus_buttons.size():
+		var b_btn := bonus_buttons[i]
+		var meta := bonus_metas[i]
+		b_btn.locked = not ProgressStoreScript.is_bonus_unlocked(new_progress, meta)
+		b_btn.available_lanterns = available_lanterns
+		b_btn.can_unlock = ProgressStoreScript.can_unlock_bonus(new_progress, meta)
+		b_btn.lock_hint = "%d / %d" % [available_lanterns, b_btn.unlock_cost]
+		b_btn.focus_mode = Control.FOCUS_NONE if b_btn.locked else Control.FOCUS_ALL
+		b_btn.refresh_cursor()
+		if b_btn.bonus_id == bonus_id:
+			b_btn.unlock_flash = 1.0
+		b_btn.queue_redraw()
+
+	_inspect_bonus(bonus_id)
+	if _map_canvas != null:
+		_map_canvas.queue_redraw()
 
 
 func _restore_focus() -> void:
@@ -615,7 +724,14 @@ func _restore_focus() -> void:
 
 func _play_selected() -> void:
 	if not selected_bonus_id.is_empty():
-		_on_bonus_pressed(selected_bonus_id)
+		for b_btn in bonus_buttons:
+			if b_btn.bonus_id == selected_bonus_id:
+				if b_btn.locked:
+					if b_btn.can_unlock:
+						bonus_unlock_requested.emit(selected_bonus_id)
+				else:
+					bonus_level_selected.emit(selected_bonus_id)
+				return
 		return
 	if numbers.has(selected):
 		var button := buttons[numbers.find(selected)]
@@ -683,7 +799,7 @@ func _layout() -> void:
 
 	var scale_k := clampf(minf(size.x / 1920.0, size.y / 1080.0), 0.72, 1.15)
 	var btn_size := Vector2(210.0, 210.0) * scale_k
-	var bonus_size := Vector2(186.0, 186.0) * scale_k
+	var bonus_size := Vector2(204.0, 196.0) * scale_k
 
 	for index in buttons.size():
 		var sector_idx := index / 5
@@ -705,6 +821,9 @@ func _layout() -> void:
 		var flank_x := (0.105 if ctype == "speed" else 0.895) if is_even_sector else (0.895 if ctype == "speed" else 0.105)
 		var flank_y := 0.60 if ctype == "speed" else 0.28
 		var center := Vector2(flank_x * size.x, float(sector_idx) * _sector_step + flank_y * _sector_h)
+		var min_cx := margin + bonus_size.x * 0.5
+		var max_cx := size.x - margin - bonus_size.x * 0.5
+		center.x = clampf(center.x, min_cx, maxf(min_cx, max_cx))
 		b_btn.size = bonus_size
 		b_btn.position = center - Vector2(bonus_size.x * 0.5, bonus_size.y * 0.43)
 		bonus_positions.append(center)

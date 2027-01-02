@@ -5,6 +5,8 @@ const FIELD_SHADER := preload("res://shaders/gravity_field.gdshader")
 const NORMAL_COLOR := Color("#78dce8")
 const HEAVY_COLOR := Color("#f2be54")
 const REPULSOR_COLOR := Color("#f06595")
+const VISIBILITY_EPSILON := 0.008
+const ARC_SEGMENTS := 48
 
 var _entries: Array[Dictionary] = []
 
@@ -52,6 +54,7 @@ func setup(planet_nodes: Array[Planet]) -> void:
 			"strength_tier": tier,
 			"material": mat,
 			"visibility": 0.78,
+			"applied_visibility": 0.78,
 		})
 	queue_redraw()
 
@@ -98,10 +101,13 @@ func update_reactivity(hero: Hero, delta: float) -> void:
 		var next_vis := lerpf(current_vis, target_vis, blend)
 		if absf(next_vis - target_vis) < 0.002:
 			next_vis = target_vis
+		entry["visibility"] = next_vis
 
-		if not is_equal_approx(current_vis, next_vis):
+		var applied_vis: float = entry["applied_visibility"]
+		var at_target := is_equal_approx(next_vis, target_vis) and not is_equal_approx(applied_vis, next_vis)
+		if absf(next_vis - applied_vis) >= VISIBILITY_EPSILON or at_target:
 			needs_redraw = true
-			entry["visibility"] = next_vis
+			entry["applied_visibility"] = next_vis
 			(entry["material"] as ShaderMaterial).set_shader_parameter("visibility", next_vis)
 
 	if needs_redraw:
@@ -145,6 +151,7 @@ func _draw() -> void:
 		var base_color := REPULSOR_COLOR if is_rep else (HEAVY_COLOR if tier == 2 else NORMAL_COLOR)
 		var base_alpha := 0.14 if tier == 0 else (0.20 if tier == 1 else 0.28)
 		var line_width := 1.2 if tier == 0 else (1.3 if tier == 1 else 1.5)
-		draw_arc(center, field_radius, 0.0, TAU, 96, Color(base_color, base_alpha * visibility), line_width, true)
+		var aa := not OS.has_feature("web")
+		draw_arc(center, field_radius, 0.0, TAU, ARC_SEGMENTS, Color(base_color, base_alpha * visibility), line_width, aa)
 		if is_rep and field_radius > 20.0:
-			draw_arc(center, field_radius - 10.0, 0.0, TAU, 96, Color(base_color, base_alpha * 0.65 * visibility), 1.0, true)
+			draw_arc(center, field_radius - 10.0, 0.0, TAU, ARC_SEGMENTS, Color(base_color, base_alpha * 0.65 * visibility), 1.0, aa)

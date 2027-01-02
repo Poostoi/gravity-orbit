@@ -101,31 +101,31 @@ position = Vector2(0.0, 0.0)
 definition = SubResource("def_Start")
 
 [node name="IceEntry" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-929.0, -54.3)
+position = Vector2(930.3, 21.9)
 definition = SubResource("def_IceEntry")
 
 [node name="PendCore" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-1907.9, 126.1)
+position = Vector2(1902.3, -192.6)
 definition = SubResource("def_PendCore")
 
 [node name="SafeSide" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-1174.7, -822.2)
+position = Vector2(1202.7, 780.7)
 definition = SubResource("def_SafeSide")
 
 [node name="IceExit" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-2868.9, 126.3)
+position = Vector2(2831.5, -49.1)
 definition = SubResource("def_IceExit")
 
 [node name="PendLow" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-2221.1, -901.5)
+position = Vector2(2251.2, 823.4)
 definition = SubResource("def_PendLow")
 
 [node name="PreFin" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-3554.6, -592.0)
+position = Vector2(3526.8, 500.0)
 definition = SubResource("def_PreFin")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-4541.8, -372.4)
+position = Vector2(4495.3, 305.2)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]

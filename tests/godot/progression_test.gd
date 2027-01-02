@@ -299,24 +299,32 @@ func _run_bonus_tests() -> void:
 	_check(bonus["1a"].sector == 1 and bonus["1a"].unlock_lanterns == 8 and bonus["1a"].time_limit > 0.0, "метаданные 1a корректны")
 	_check(bonus["1b"].sector == 1 and bonus["1b"].unlock_lanterns == 12 and bonus["1b"].time_limit == 0.0, "метаданные 1b корректны")
 
-	var legacy := ProgressStoreScript.normalize_progress({"version": 1, "unlocked_levels": [1, 2], "scores": {"1": {"score": 3, "max_score": 3}}})
-	_check(legacy.has("bonus_scores") and legacy.has("seals"), "старое сохранение мигрирует с bonus_scores и seals")
+	var legacy := ProgressStoreScript.normalize_progress({"version": 1, "unlocked_levels": [1, 2], "scores": {"1": {"score": 3, "max_score": 3}}, "bonus_scores": {"1a": {"completed": true}}})
+	_check(legacy.has("bonus_scores") and legacy.has("seals") and legacy.has("unlocked_bonuses"), "старое сохранение мигрирует с bonus_scores, unlocked_bonuses и seals")
+	_check(ProgressStoreScript.is_bonus_unlocked(legacy, bonus["1a"]), "старое сохранение с пройденным bonus_scores сохраняет доступ к 1a")
 	var p := ProgressStoreScript.create_progress(1)
 	p = ProgressStoreScript.record_result(p, 1, 2, 2, 2, 10.0)
 	p = ProgressStoreScript.record_result(p, 2, 3, 3, 3, 12.0)
 	p = ProgressStoreScript.record_result(p, 3, 2, 3, 4, 15.0)
-	_check(ProgressStoreScript.get_sector_lanterns(p, 1) == 7, "сумма фонарей сектора I считается точно")
-	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "при 7 фонарях 1a ещё закрыт")
+	_check(ProgressStoreScript.get_total_lanterns(p) == 7, "сумма фонарей считается точно")
+	_check(ProgressStoreScript.get_available_lanterns(p) == 7, "доступные фонари равны 7")
+	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "при 7 фонарях 1a закрыт")
+	_check(not ProgressStoreScript.can_unlock_bonus(p, bonus["1a"]), "при 7 фонарях 1a нельзя открыть")
 	p = ProgressStoreScript.record_result(p, 4, 1, 3, 5, 18.0)
-	_check(ProgressStoreScript.get_sector_lanterns(p, 1) == 8, "сумма фонарей стала 8")
-	_check(ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "при 8 фонарях 1a открыт")
-	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1b"]), "при 8 фонарях 1b ещё закрыт")
-	var p12 := ProgressStoreScript.record_result(p, 5, 4, 4, 6, 20.0)
-	_check(ProgressStoreScript.get_sector_lanterns(p12, 1) == 12, "сумма фонарей стала 12")
-	_check(ProgressStoreScript.is_bonus_unlocked(p12, bonus["1b"]), "при 12 фонарях 1b открыт")
+	_check(ProgressStoreScript.get_total_lanterns(p) == 8, "сумма фонарей стала 8")
+	_check(not ProgressStoreScript.is_bonus_unlocked(p, bonus["1a"]), "сам по себе сбор 8 фонарей не открывает 1a без траты")
+	_check(ProgressStoreScript.can_unlock_bonus(p, bonus["1a"]), "при 8 доступных фонарях 1a можно открыть")
+	_check(not ProgressStoreScript.can_unlock_bonus(p, bonus["1b"]), "при 8 доступных фонарях 1b нельзя открыть")
+	var p_unlocked := ProgressStoreScript.unlock_bonus_level(p, bonus["1a"])
+	_check(ProgressStoreScript.is_bonus_unlocked(p_unlocked, bonus["1a"]), "после траты 8 фонарей 1a открыт")
+	_check(ProgressStoreScript.get_spent_lanterns(p_unlocked) == 8, "потрачено 8 фонарей")
+	_check(ProgressStoreScript.get_available_lanterns(p_unlocked) == 0, "доступно 0 фонарей после траты")
+	var p12 := ProgressStoreScript.record_result(p_unlocked, 5, 4, 4, 6, 20.0)
+	_check(ProgressStoreScript.get_available_lanterns(p12) == 4, "после траты 8 и сбора 4 доступно 4 фонаря, 1b ещё нельзя открыть")
+	_check(not ProgressStoreScript.can_unlock_bonus(p12, bonus["1b"]), "при 4 доступных фонарях 1b нельзя открыть")
 	_check(legacy.unlocked_levels == [1, 2] and legacy.scores["1"].score == 3, "миграция сохраняет старые уровни и очки")
 
-	var p2 := ProgressStoreScript.record_bonus_result(p, "1a", "sector1_speed", "speed", 1, 20.0, 35.0)
+	var p2 := ProgressStoreScript.record_bonus_result(p_unlocked, "1a", "sector1_speed", "speed", 1, 20.0, 35.0)
 	_check(p2.bonus_scores["1a"].best_time == 20.0 and is_equal_approx(p2.bonus_scores["1a"].best_remaining, 15.0), "бонусный результат сохраняет время и остаток")
 	_check(p2.seals.has("sector1_speed"), "печать скорости сохраняется")
 	var p_other := ProgressStoreScript.record_bonus_result(p, "1a", "sector1_speed", "speed", 1, 18.5, 35.0)
@@ -332,7 +340,7 @@ func _run_bonus_tests() -> void:
 	game_run._show_level_select()
 	await process_frame
 	_check(game_run.level_select.bonus_buttons.size() >= 2, "карта маршрута создаёт кнопки доп-уровней")
-	_check(game_run.level_select._max_scroll_y > 0.0, "карта с 10 уровнями включает вертикальную прокрутку")
+	_check(game_run.level_select._max_scroll_y > 0.0, "карта с 20 уровнями включает вертикальную прокрутку")
 	var min_main_x := INF
 	var max_main_x := -INF
 	for i in mini(5, game_run.level_select.positions.size()):
@@ -345,16 +353,33 @@ func _run_bonus_tests() -> void:
 	game_run.level_select.show_progress(game_run.levels, p6, 6, game_run.bonus_levels)
 	_check(game_run.level_select._scroll_y > 0.0, "фокус на уровне 6 прокручивает карту вниз ко второму сектору")
 	game_run.level_select._inspect_bonus("1b")
-	_check(not game_run.level_select._play_button.visible, "закрытый 1b инспектируется без кнопки ИГРАТЬ")
+	_check(game_run.level_select._play_button.visible and game_run.level_select._play_button.disabled, "закрытый 1b при нехватке фонарей показывает неактивную кнопку")
 	game_run.level_select._inspect_bonus("1a")
-	_check(game_run.level_select._play_button.visible, "открытый 1a показывает кнопку ИГРАТЬ")
+	_check(game_run.level_select._play_button.visible and not game_run.level_select._play_button.disabled, "открытый 1a показывает активную кнопку ИГРАТЬ")
+
+	var unlock_run := GAME_SCENE.instantiate()
+	unlock_run.progress_path = TEST_GAME_SAVE
+	root.add_child(unlock_run)
+	await process_frame
+	unlock_run.progress = p.duplicate(true)
+	unlock_run._show_level_select()
+	await process_frame
+	unlock_run.level_select._inspect_bonus("1a")
+	_check(not unlock_run.level_select._play_button.disabled and unlock_run.level_select._play_button.text.contains("ОТКРЫТЬ"), "при достаточных фонарях кнопка предлагает открыть 1a")
+	unlock_run.level_select._play_button.pressed.emit()
+	await process_frame
+	_check(ProgressStoreScript.is_bonus_unlocked(unlock_run.progress, bonus["1a"]), "нажатие ОТКРЫТЬ разблокирует 1a и тратит фонари")
+	_check(ProgressStoreScript.get_available_lanterns(unlock_run.progress) == 0, "баланс фонарей уменьшился после открытия 1a")
+	_check(unlock_run.level_select._play_button.text == "ИГРАТЬ  »", "после открытия кнопка сразу меняется на ИГРАТЬ")
+	unlock_run.queue_free()
+	await process_frame
 
 	game_run._start_bonus_level("1a")
 	await process_frame
 	var bonus_lvl: Level = game_run.current_level
 	_check(bonus_lvl != null and bonus_lvl.is_bonus_level() and bonus_lvl.has_time_limit(), "бонусный уровень 1a запускается")
 	var b_ui: GameUI = bonus_lvl.get_node("GameUI")
-	_check(b_ui.hud_level_panel.visible and b_ui.hud_level_label.text == "⚡ 1А · ТОНКИЙ ЛЁД", "HUD показывает код и название бонусного уровня")
+	_check(b_ui.hud_level_panel.visible and b_ui.hud_level_label.text == "НА ВРЕМЯ · ТОНКИЙ ЛЁД", "HUD показывает тип и название бонусного уровня")
 	var rem_before := bonus_lvl.get_remaining_time()
 	for frame in 3:
 		await process_frame
@@ -362,7 +387,8 @@ func _run_bonus_tests() -> void:
 	bonus_lvl._lose_life()
 	_check(bonus_lvl.get_remaining_time() < rem_before, "потеря жизни не сбрасывает обратный таймер")
 	bonus_lvl.elapsed_time = bonus_lvl.time_limit - 0.001
-	await process_frame
+	for frame in 3:
+		await process_frame
 	_check(bonus_lvl.is_time_out and bonus_lvl.is_game_over, "истечение времени завершает уровень поражением")
 	_check(not bonus_lvl.can_revive(), "при истечении времени revive запрещён")
 	_check(b_ui.result_title.text == "ВРЕМЯ ВЫШЛО!", "экран поражения показывает ВРЕМЯ ВЫШЛО!")

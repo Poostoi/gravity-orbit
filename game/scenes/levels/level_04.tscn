@@ -78,7 +78,7 @@ angular_speed = 1.2
 level_number = 4
 start_planet = NodePath("Planets/Start")
 finish_planet = NodePath("Planets/Finish")
-lantern_planets = [NodePath("Planets/DriftIsland"), NodePath("Planets/PowerIsle")]
+lantern_planets = [NodePath("Planets/DriftIsland"), NodePath("Planets/MidLow")]
 metadata/_design_id = "L-04-LONG-FLIGHTS"
 
 [node name="Start" parent="Planets" instance=ExtResource("planet")]
@@ -86,27 +86,27 @@ position = Vector2(0.0, 0.0)
 definition = SubResource("def_Start")
 
 [node name="DriftIsland" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-1476.4, -510.2)
+position = Vector2(-1522.4, 349.7)
 definition = SubResource("def_DriftIsland")
 
 [node name="MidLow" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-687.1, -1075.7)
+position = Vector2(-1152.7, -548.2)
 definition = SubResource("def_MidLow")
 
 [node name="LaunchPad" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-2011.9, -1373.7)
+position = Vector2(-2631.1, -64.1)
 definition = SubResource("def_LaunchPad")
 
 [node name="PowerIsle" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-3409.6, -1010.9)
+position = Vector2(-3821.1, 1019.0)
 definition = SubResource("def_PowerIsle")
 
 [node name="TurnTop" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-4198.0, -1782.4)
+position = Vector2(-4898.5, 782.5)
 definition = SubResource("def_TurnTop")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-5263.2, -1975.5)
+position = Vector2(-5904.2, 1183.2)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]

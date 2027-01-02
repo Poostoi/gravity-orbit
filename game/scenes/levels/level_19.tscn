@@ -23,10 +23,10 @@ angular_speed = 1.6
 [sub_resource type="Resource" id="def_DockWest"]
 script = ExtResource("definition")
 texture = ExtResource("tex_2")
-visual_diameter = 300.0
-radius = 145.0
-field_radius = 395.0
-gravity_strength = 1380.0
+visual_diameter = 310.0
+radius = 150.0
+field_radius = 415.0
+gravity_strength = 1420.0
 angular_speed = -1.7
 
 [sub_resource type="Resource" id="def_RingLift"]
@@ -109,42 +109,42 @@ lantern_planets = [NodePath("Planets/IceNorth"), NodePath("Planets/IceSouth"), N
 metadata/_design_id = "L-19-LIFT-ICE"
 
 [node name="Start" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(37.4, 176.1)
+position = Vector2(24.9, 117.4)
 definition = SubResource("def_Start")
 
 [node name="DockWest" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1113.9, -339.0)
+position = Vector2(891.6, -230.4)
 definition = SubResource("def_DockWest")
 
 [node name="RingLift" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2230.2, -474.0)
+position = Vector2(1995.4, -424.1)
 definition = SubResource("def_RingLift")
 
 [node name="IceNorth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1997.3, -1569.6)
+position = Vector2(1762.6, -1519.7)
 definition = SubResource("def_IceNorth")
 
 [node name="IceSouth" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(2463.0, 621.5)
+position = Vector2(2228.3, 671.4)
 definition = SubResource("def_IceSouth")
 
 [node name="IceEast" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3271.6, -961.2)
+position = Vector2(3036.9, -911.3)
 definition = SubResource("def_IceEast")
 
 [node name="SafeExit" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(3417.2, -276.5)
+position = Vector2(3182.4, -226.6)
 definition = SubResource("def_SafeExit")
 
 [node name="ExitDock" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(4172.3, -764.2)
+position = Vector2(3937.5, -714.3)
 definition = SubResource("def_ExitDock")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(5257.0, -1240.1)
+position = Vector2(5022.3, -1190.2)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]
-position = Vector2(37.4, -43.9)
+position = Vector2(24.9, -102.6)
 
 [editable path="Hero"]

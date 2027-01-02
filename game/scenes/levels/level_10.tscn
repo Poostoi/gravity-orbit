@@ -109,35 +109,35 @@ position = Vector2(0.0, 0.0)
 definition = SubResource("def_Start")
 
 [node name="PendEntry" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-700.3, 597.9)
+position = Vector2(919.1, 56.4)
 definition = SubResource("def_PendEntry")
 
 [node name="ClockTop" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-1015.5, 1656.4)
+position = Vector2(1881.1, -486.0)
 definition = SubResource("def_ClockTop")
 
 [node name="ClockBot" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-1868.6, 597.0)
+position = Vector2(1758.8, 868.6)
 definition = SubResource("def_ClockBot")
 
 [node name="ClockMid" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-2111.9, 1650.0)
+position = Vector2(2665.3, 280.1)
 definition = SubResource("def_ClockMid")
 
 [node name="DriftExit" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-2392.1, 2655.7)
+position = Vector2(3565.5, -248.7)
 definition = SubResource("def_DriftExit")
 
 [node name="LowBridge" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-3099.4, 1685.5)
+position = Vector2(3400.3, 940.6)
 definition = SubResource("def_LowBridge")
 
 [node name="GateFin" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-3477.6, 2793.1)
+position = Vector2(4441.8, 406.5)
 definition = SubResource("def_GateFin")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-4012.4, 3667.8)
+position = Vector2(5434.2, 148.8)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]

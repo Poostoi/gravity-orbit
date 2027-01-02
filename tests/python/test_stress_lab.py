@@ -157,6 +157,59 @@ class TestStressLab(unittest.TestCase):
                 self.assertTrue((vdir / "stress_report.json").exists())
                 self.assertTrue((vdir / "stress_report.md").exists())
 
+    def test_human_bots_pendulum_and_moving_orbit(self) -> None:
+        pend_spec = LevelSpec(
+            level_number=6,
+            design_id="L-PEND-TEST",
+            name="pend_sample",
+            start_planet="Start",
+            finish_planet="Finish",
+            planets=[
+                PlanetSpec(
+                    name="Start", x=0, y=0, radius=140, field_radius=395,
+                    gravity_strength=1380, angular_speed=2.4, reversal_rate=1.8,
+                ),
+                PlanetSpec(
+                    name="Mid", x=960, y=-120, radius=145, field_radius=410,
+                    gravity_strength=1420, angular_speed=-2.2, reversal_rate=1.6,
+                ),
+                PlanetSpec(
+                    name="Finish", x=1980, y=40, radius=165, field_radius=430,
+                    gravity_strength=1480, angular_speed=1.2,
+                ),
+            ],
+        )
+        pend_rep = run_stress_suite(pend_spec, runs=45, seed=20261227, workers=4, angle_step_deg=6.0)
+        self.assertIn("human_pilot_winrates", pend_rep)
+        self.assertIn("edge_failures", pend_rep)
+        self.assertIn("human_edge_failures", pend_rep)
+        self.assertIn("human_total_deaths", pend_rep)
+        self.assertIn("planet_diagnostics", pend_rep)
+        self.assertGreaterEqual(pend_rep["human_pilot_winrates"]["expert"], 0.70)
+
+        moving_spec = LevelSpec(
+            level_number=16,
+            design_id="L-MOVING-TEST",
+            name="moving_sample",
+            start_planet="Start",
+            finish_planet="Finish",
+            planets=[
+                PlanetSpec(name="Start", x=0, y=0, radius=145, field_radius=400, gravity_strength=1380, angular_speed=1.3),
+                PlanetSpec(
+                    name="Ferry", x=980, y=0, radius=145, field_radius=410,
+                    gravity_strength=1420, angular_speed=-1.3,
+                    orbit_axis_a=(0.0, 260.0), orbit_period=8.0,
+                ),
+                PlanetSpec(name="Finish", x=1980, y=0, radius=165, field_radius=430, gravity_strength=1480, angular_speed=1.2),
+            ],
+        )
+        moving_rep = run_stress_suite(moving_spec, runs=45, seed=20261227, workers=4, angle_step_deg=6.0)
+        self.assertGreaterEqual(moving_rep["human_pilot_winrates"]["expert"], 0.60)
+
+        l01_spec = parse_tscn(REPO_ROOT / "game/scenes/levels/level_01.tscn")
+        l01_rep = run_stress_suite(l01_spec, runs=60, seed=20261227, workers=4, angle_step_deg=6.0)
+        self.assertNotIn("BOTTLENECK_EDGE", [a["code"] for a in l01_rep["alerts"]])
+
 
 if __name__ == "__main__":
     unittest.main()

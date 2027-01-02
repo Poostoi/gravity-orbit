@@ -15,7 +15,7 @@
    - Сектор 3 (`L11–L15`): `fragile >= 1`, `moving == 0` (`L13–L15` подключают маятники).
    - Сектор 4 (`L16–L20`): `moving >= 1` (`L16` линейный паром; `L17` кольцевой лифт `R = 600–760 px`, `orbit_period = 14–18 s`, >= 3 станций вокруг кольца; `L18` лифт + маятник; `L19` лифт + лёд; `L20` финал-синтез).
    - Число планет: `L01`: 5–6; `L02–L05`: 6–9; `L06–L20`: 6–10.
-   - `min_surface_clearance_px > 150` (цель `>= 200`).
+   - `min_surface_clearance_px >= 200`.
 
 2. **Честная проходимость и геометрия:**
    - `passed_hard_gates == True`: `solvable == True`, `min_hops_to_finish >= 3` (нет играбельного 1–2-хоп шортката по графу `window_deg >= 9.0°`; рабочие маршруты строятся по `window_deg >= 6.0°` при `flight_distance <= 2600 px` или `window_deg >= 10.0°`), `softlock_planets == []` (по `window_deg >= 3.0°`), `all_fields_in_bounds == True`.
@@ -24,11 +24,11 @@
 
 3. **Человеческая играбельность:**
    - `min_window_deg >= 6.0°` на основном маршруте (для `L01–L05` цель `>= 9.0°`), `median_window_deg >= 12.0°`.
-   - Стресс-тест ботами (`level_lab stress`): `giant_trap_loop == 0.0`, `shortcut_rate <= 0.05` на всех 20 уровнях; целевые игровые боты `max(cautious_explorer, collector) >= 0.60` на `L01–L10` и `>= 0.40` на `L11–L20` (т.к. `pilot_winrates.expert` усредняет также `chaos_fuzzer` и `full_charge_cheeser`, которые намеренно проигрывают).
+   - Стресс-тест ботами (`level_lab stress`): на всех 20 уровнях `human_pilot_winrates["expert"] >= 0.75` (человекоподобные боты с ожиданием фаз маятников, орбит и учётом льда), `giant_trap_loop == 0.0`, `shortcut_rate <= 0.05` и прохождение в реальной физике Godot (`level_routes_test.gd`: 20/20 `PASS`).
 
 4. **Осмысленные механики:**
    - Дозирование заряда: на уровнях без льда и без репульсоров (`L02`, `L04–L06`, `L08`, `L10`, `L17`) `partial_preferred_count >= 1` (частичный заряд даёт окно шире полного на `>= +6°`); на уровнях со льдом (`L12`, `L15`, `L20`) `precision_jumps_count >= 1` или `full_charge_cheese_ratio <= 0.70`.
    - Дальние перелёты (`>= 1050 px`), включая длинный инерционный дрейф на малом/среднем заряде (`long_partial_flights_count >= 1` на `L04`, `L05`, `L06`, `L08`, `L12`, `L17`, `L20`).
    - Настоящий маятник (`is_meaningful_pendulum == True` хотя бы у одного маятника) на `L06–L10`, `L13–L15`, `L18`, `L20`.
    - Развилки и фонари: `distinct_routes_count >= 2` на `L02–L20` (`L01 >= 1`), `dead_end_lanterns == []` на `L02–L20`.
-   - Разброс направлений кампании `direction_spread_deg >= 100°`, `high_similarity_pairs == []`.
+   - Разброс направлений кампании `direction_spread_deg >= 100°`, `high_similarity_pairs == []`, `all_lanterns_below_levels == 0`.

@@ -15,17 +15,28 @@ config/description="One-button reaction: cosmonaut orbits planets, hold=charge, 
 run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.019607844, 0.078431375, 0.12156863, 1)
+boot_splash/image="res://assets/ui/gravity_orbit_splash.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
 
 [autoload]
 
 PlatformBridge="*res://scripts/platform_bridge.gd"
 Telemetry="*res://scripts/telemetry.gd"
 
+[audio]
+
+driver/output_latency.web=50
+
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
+window/dpi/allow_hidpi.web=false
+window/stretch/aspect="expand"
+window/handheld/orientation=0
 
 [input]
 

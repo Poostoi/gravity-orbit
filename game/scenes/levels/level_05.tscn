@@ -105,35 +105,35 @@ position = Vector2(0.0, 0.0)
 definition = SubResource("def_Start")
 
 [node name="TopGate" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(-184.6, -985.3)
+position = Vector2(-985.3, 184.6)
 definition = SubResource("def_TopGate")
 
 [node name="BotGate" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(766.5, -676.2)
+position = Vector2(-676.2, -766.5)
 definition = SubResource("def_BotGate")
 
 [node name="TopDrift" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(58.8, -2252.1)
+position = Vector2(-2252.1, -58.8)
 definition = SubResource("def_TopDrift")
 
 [node name="MidStar" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(537.7, -1654.8)
+position = Vector2(-1654.8, -537.7)
 definition = SubResource("def_MidStar")
 
 [node name="BotFast" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1276.2, -1856.5)
+position = Vector2(-1856.5, -1276.2)
 definition = SubResource("def_BotFast")
 
 [node name="MergeHub" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(926.1, -2979.7)
+position = Vector2(-2979.7, -926.1)
 definition = SubResource("def_MergeHub")
 
 [node name="PreFin" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(861.3, -4010.1)
+position = Vector2(-4010.1, -861.3)
 definition = SubResource("def_PreFin")
 
 [node name="Finish" parent="Planets" instance=ExtResource("planet")]
-position = Vector2(1468.5, -4843.2)
+position = Vector2(-4843.2, -1468.5)
 definition = SubResource("def_Finish")
 
 [node name="Hero" parent="." index="5"]

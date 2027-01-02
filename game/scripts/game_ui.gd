@@ -305,10 +305,9 @@ func _update_hud_level() -> void:
 		return
 	if level.is_bonus_level():
 		var is_speed := level.challenge_type == "speed"
-		var sym := "⚡" if is_speed else "◈"
-		var code := level.display_code if not level.display_code.is_empty() else level.level_id.to_upper()
+		var type_label := "НА ВРЕМЯ" if is_speed else "ГОЛОВОЛОМКА"
 		var title := level.display_title.strip_edges()
-		hud_level_label.text = ("%s %s · %s" % [sym, code, title.to_upper()]) if not title.is_empty() else ("%s %s" % [sym, code])
+		hud_level_label.text = ("%s · %s" % [type_label, title.to_upper()]) if not title.is_empty() else type_label
 		hud_level_label.add_theme_color_override("font_color", Color("f2be54") if is_speed else Color("4de8a8"))
 		hud_level_panel.add_theme_stylebox_override("panel", _frame_style(PANEL_TILE_GOLD_RECT if is_speed else PANEL_TILE_RECT, 12, 0, 0))
 		hud_level_panel.visible = true
@@ -429,7 +428,7 @@ func _show_completion(score: int, max_score: int) -> void:
 		best_value.text = LevelSelect.format_time(level.best_time)
 	if level.is_bonus_level():
 		_seal_card.visible = true
-		_seal_label.text = "⚡ ПЕЧАТЬ СКОРОСТИ ПОЛУЧЕНА" if level.challenge_type == "speed" else "◈ ПЕЧАТЬ ТАКТИКИ ПОЛУЧЕНА"
+		_seal_label.text = "ПЕЧАТЬ СКОРОСТИ ПОЛУЧЕНА" if level.challenge_type == "speed" else "ПЕЧАТЬ ТАКТИКИ ПОЛУЧЕНА"
 	else:
 		_seal_card.visible = false
 	_show_result("ПОБЕДА", true)

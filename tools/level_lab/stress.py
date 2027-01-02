@@ -49,6 +49,12 @@ BOT_ARCHETYPES: tuple[str, ...] = (
     "chaos_fuzzer",
 )
 
+HUMAN_BOT_ARCHETYPES: tuple[str, ...] = (
+    "speedrunner",
+    "collector",
+    "cautious_explorer",
+)
+
 DEATH_CAUSES: tuple[str, ...] = (
     "oob",
     "void_timeout",
@@ -171,6 +177,8 @@ class RunResult:
     route: tuple[str, ...]
     deaths_by_planet: dict[str, int] = field(default_factory=dict)
     death_causes: dict[str, int] = field(default_factory=dict)
+    failed_edges: dict[str, int] = field(default_factory=dict)
+    deaths_by_planet_cause: dict[str, dict[str, int]] = field(default_factory=dict)
 
 
 def _longest_circular_run_deg(mask: np.ndarray, step_deg: float) -> tuple[float, float]:
@@ -208,26 +216,58 @@ def build_nav_model(spec: LevelSpec, angle_step_deg: float = 3.0) -> StressNavMo
     bounds = calculate_world_bounds(spec)
 
     best_edges: dict[tuple[int, int], EdgeWindow] = {}
-    adj: dict[int, list[int]] = {i: [] for i in range(len(planets))}
+    all_edges_by_src: dict[int, list[tuple[int, float, float]]] = {i: [] for i in range(len(planets))}
     for (s_name, t_name), edge in analysis.edges.items():
         si = name_to_idx[s_name]
         ti = name_to_idx[t_name]
         best_edges[(si, ti)] = edge
-        if edge.window_deg >= 3.0 and ti not in adj[si]:
-            adj[si].append(ti)
+        if edge.window_deg >= 3.0:
+            all_edges_by_src[si].append((ti, edge.window_deg, edge.flight_distance_px))
 
-    # All-pairs shortest hop distance on reachability graph
-    dist_hops: dict[int, dict[int, int]] = {}
-    for src_i in range(len(planets)):
-        dmap = {src_i: 0}
-        q: deque[int] = deque([src_i])
-        while q:
-            u = q.popleft()
-            for v in adj.get(u, []):
-                if v not in dmap:
-                    dmap[v] = dmap[u] + 1
-                    q.append(v)
-        dist_hops[src_i] = dmap
+    # Build playable navigation graph: prefer >=9 deg & <=1550px, fallback >=6 deg & <=1700px, then >=6 deg, then >=3 deg
+    adj: dict[int, list[int]] = {i: [] for i in range(len(planets))}
+    for si in range(len(planets)):
+        cands = all_edges_by_src.get(si, [])
+        wide_near = [ti for ti, w, d in cands if w >= 9.0 and d <= 1550.0]
+        if wide_near:
+            adj[si] = wide_near
+        else:
+            med_near = [ti for ti, w, d in cands if w >= 6.0 and d <= 1700.0]
+            if med_near:
+                adj[si] = med_near
+            else:
+                med = [ti for ti, w, _ in cands if w >= 6.0]
+                adj[si] = med if med else [ti for ti, _, _ in cands]
+
+    def _compute_dist_hops(graph: dict[int, list[int]]) -> dict[int, dict[int, int]]:
+        dh: dict[int, dict[int, int]] = {}
+        for src_i in range(len(planets)):
+            dmap = {src_i: 0}
+            q: deque[int] = deque([src_i])
+            while q:
+                u = q.popleft()
+                for v in graph.get(u, []):
+                    if v not in dmap:
+                        dmap[v] = dmap[u] + 1
+                        q.append(v)
+            dh[src_i] = dmap
+        return dh
+
+    # If finish or any lantern is unreachable on playable edges, selectively add relaxed edges
+    dist_hops = _compute_dist_hops(adj)
+    required_targets = [finish_idx, *lantern_indices]
+    for min_w, max_d in ((6.0, 1750.0), (6.0, 99999.0), (3.0, 99999.0)):
+        missing = [t for t in required_targets if dist_hops.get(start_idx, {}).get(t, 999) >= 999]
+        if not missing:
+            break
+        added = False
+        for si in range(len(planets)):
+            for ti, w, d in all_edges_by_src.get(si, []):
+                if w >= min_w and d <= max_d and ti not in adj[si]:
+                    adj[si].append(ti)
+                    added = True
+        if added:
+            dist_hops = _compute_dist_hops(adj)
 
     # Precompute full-charge and safe partial-charge options via FastPhysicsWorld
     world = FastPhysicsWorld(spec)
@@ -486,21 +526,29 @@ def _pick_neighbor_toward(
     rng: random.Random,
     prefer_safe: bool = False,
     spec: LevelSpec | None = None,
+    prefer_playable: bool = True,
 ) -> int:
     nbrs = nav.adj.get(cur_idx, [])
     if not nbrs:
         return goal_idx
     if goal_idx in nbrs and not prefer_safe:
-        return goal_idx
+        direct_edge = nav.best_edges.get((cur_idx, goal_idx))
+        if not prefer_playable or (direct_edge is not None and direct_edge.window_deg >= 9.0):
+            return goal_idx
 
     best_score = float("inf")
     candidates: list[int] = []
     for n in nbrs:
         d = nav.dist_hops.get(n, {}).get(goal_idx, 999)
         score = float(d)
+        edge = nav.best_edges.get((cur_idx, n))
+        win = edge.window_deg if edge is not None else 3.0
+        if prefer_playable:
+            if win < 6.0:
+                score += 4.0
+            elif win < 9.0:
+                score += 1.5
         if prefer_safe and spec is not None:
-            edge = nav.best_edges.get((cur_idx, n))
-            win = edge.window_deg if edge is not None else 3.0
             np_spec = spec.planets[n]
             penalty = 0.0
             if np_spec.is_fragile:
@@ -559,7 +607,7 @@ def decide_action(
         return BotDecision(tgt, _geom_angle_rad(spec, cur_idx, tgt, t_sim), 1.30)
 
     if bot_name == "full_charge_cheeser":
-        tgt = _pick_neighbor_toward(cur_idx, finish_idx, nav, rng)
+        tgt = _pick_neighbor_toward(cur_idx, finish_idx, nav, rng, prefer_playable=False)
         # 92% full charge 95-100%, 8% slightly lower
         if rng.random() < 0.92:
             c_time = HERO_MAX_CHARGE_TIME * rng.uniform(0.95, 1.0)
@@ -658,6 +706,130 @@ def _advance_angle_with_wait(
     return final_ang, final_t, stay_time
 
 
+def _plan_dynamic_release(
+    planet_idx: int,
+    target_idx: int,
+    spec: LevelSpec,
+    bounds: tuple[float, float, float, float],
+    cur_angle_rad: float,
+    target_angle_rad: float,
+    t_sim: float,
+    nominal_charge: float,
+    jitter_rad: float,
+    charge_err: float,
+    reaction_s: float,
+    fragile_elapsed: float,
+) -> tuple[float, float, float, float]:
+    """Human-like timing on pendulums, moving orbits, and fragile ice."""
+    src_p = spec.planets[planet_idx]
+    tgt_p = spec.planets[target_idx]
+    is_dynamic = src_p.is_reversing or src_p.is_moving or tgt_p.is_moving
+    max_fragile_wait = max(0.05, src_p.crumble_time - fragile_elapsed - 0.18) if src_p.is_fragile else 999.0
+
+    if not is_dynamic:
+        eff_charge = clamp(nominal_charge * charge_err, HERO_MIN_JUMP_TIME, HERO_MAX_CHARGE_TIME)
+        if src_p.is_fragile:
+            eff_charge = min(eff_charge, max_fragile_wait)
+        rel_ang, rel_t, stay_time = _advance_angle_with_wait(
+            planet_idx, spec, cur_angle_rad, target_angle_rad + jitter_rad,
+            t_sim, eff_charge, reaction_s, False,
+        )
+        return rel_ang, rel_t, stay_time, eff_charge
+
+    if src_p.is_moving or tgt_p.is_moving:
+        horizon = min(max(src_p.orbit_period, tgt_p.orbit_period, 6.0) + 1.0, 18.0)
+        dt = 1.0 / 12.0
+    else:
+        horizon = 4.8
+        dt = 1.0 / 20.0
+    if src_p.is_fragile:
+        horizon = min(horizon, max_fragile_wait)
+
+    charge_cands: list[float] = [nominal_charge]
+    for c in (0.75, 1.15):
+        if all(abs(c - prev) > 0.20 for prev in charge_cands):
+            charge_cands.append(c)
+    charge_cands = charge_cands[:2]
+    if src_p.is_fragile:
+        charge_cands = [min(c, max_fragile_wait) for c in charge_cands]
+
+    max_steps = max(1, int(math.ceil(horizon / dt)))
+    ang = cur_angle_rad
+    t = t_sim
+
+    found_t = -1.0
+    found_ang = cur_angle_rad
+    found_c = nominal_charge
+    min_fallback_wait = min(nominal_charge, horizon)
+    fallback_t = t_sim + min_fallback_wait
+    fallback_ang = cur_angle_rad + planet_rotation_delta(src_p, t_sim, min_fallback_wait)
+    fallback_diff = float("inf")
+
+    for step in range(1, max_steps + 1):
+        ang += planet_rotation_delta(src_p, t, dt)
+        t += dt
+        elapsed_wait = step * dt
+        if elapsed_wait < HERO_MIN_JUMP_TIME:
+            continue
+
+        sx, sy = planet_orbit_pos(src_p, t)
+        tx, ty = planet_orbit_pos(tgt_p, t)
+        dist = math.hypot(tx - sx, ty - sy)
+        geom_ang = math.atan2(ty - sy, tx - sx)
+        diff_geom = abs(angle_diff(ang, geom_ang))
+        diff_aim = diff_geom if (src_p.is_moving or tgt_p.is_moving) else min(diff_geom, abs(angle_diff(ang, target_angle_rad)))
+
+        if elapsed_wait >= min_fallback_wait and diff_aim < fallback_diff:
+            fallback_diff = diff_aim
+            fallback_t = t
+            fallback_ang = ang
+
+        if (src_p.is_moving or tgt_p.is_moving) and dist > 1700.0:
+            continue
+        if diff_aim > 0.36:
+            continue
+
+        omega_now = planet_speed_at(src_p, t)
+        for c_cand in charge_cands:
+            if elapsed_wait < c_cand:
+                continue
+            out = simulate_jump(
+                spec, bounds, planet_idx, ang, c_cand, omega_now, t,
+                intended_target_idx=target_idx, max_steps=280,
+            )
+            if out.status == "land" and out.hit_idx == target_idx:
+                # Step +1 if still inside window to aim closer to center
+                next_t = t + dt
+                next_ang = ang + planet_rotation_delta(src_p, t, dt)
+                if not src_p.is_fragile or (elapsed_wait + dt) <= max_fragile_wait:
+                    out2 = simulate_jump(
+                        spec, bounds, planet_idx, next_ang, c_cand, planet_speed_at(src_p, next_t), next_t,
+                        intended_target_idx=target_idx, max_steps=280,
+                    )
+                    if out2.status == "land" and out2.hit_idx == target_idx:
+                        found_t, found_ang, found_c = next_t, next_ang, c_cand
+                        break
+                found_t, found_ang, found_c = t, ang, c_cand
+                break
+        if found_t >= 0.0:
+            break
+
+    base_t = found_t if found_t >= 0.0 else fallback_t
+    base_ang = found_ang if found_t >= 0.0 else fallback_ang
+    base_c = found_c if found_t >= 0.0 else nominal_charge
+
+    final_t = base_t + reaction_s
+    final_ang = base_ang + jitter_rad + planet_rotation_delta(src_p, base_t, reaction_s)
+    stay_time = final_t - t_sim
+    eff_charge = clamp(base_c * charge_err, HERO_MIN_JUMP_TIME, HERO_MAX_CHARGE_TIME)
+    if src_p.is_fragile:
+        eff_charge = min(eff_charge, max_fragile_wait)
+    if stay_time >= HERO_MIN_JUMP_TIME:
+        eff_charge = min(eff_charge, stay_time)
+    eff_charge = max(eff_charge, HERO_MIN_JUMP_TIME)
+    return final_ang, final_t, stay_time, eff_charge
+
+
 def simulate_run(
     spec: LevelSpec,
     nav: StressNavModel,
@@ -679,6 +851,8 @@ def simulate_run(
     lit_lanterns: set[int] = set()
     deaths_by_planet: dict[str, int] = {}
     death_causes: dict[str, int] = {}
+    failed_edges: dict[str, int] = {}
+    deaths_by_planet_cause: dict[str, dict[str, int]] = {}
     lantern_deaths = 0
     stuck_time_sec = 0.0
     self_landing_loops = 0
@@ -691,14 +865,19 @@ def simulate_run(
 
     hops = 0
     max_hops = 32
-    max_sim_time = 90.0
+    max_sim_time = 150.0
     won = False
 
-    def record_death(planet_idx: int, cause: str, chasing_lantern: bool) -> None:
+    def record_death(planet_idx: int, target_idx: int, cause: str, chasing_lantern: bool) -> None:
         nonlocal lives, cur_idx, cur_angle, self_land_streak, consecutive_deaths_planet, last_death_planet_idx, frustrated, lantern_deaths
         pname = planets[planet_idx].name
+        tname = planets[target_idx].name if 0 <= target_idx < len(planets) else "?"
+        edge_key = f"{pname} -> {tname}"
         deaths_by_planet[pname] = deaths_by_planet.get(pname, 0) + 1
         death_causes[cause] = death_causes.get(cause, 0) + 1
+        failed_edges[edge_key] = failed_edges.get(edge_key, 0) + 1
+        p_causes = deaths_by_planet_cause.setdefault(pname, {})
+        p_causes[cause] = p_causes.get(cause, 0) + 1
         if chasing_lantern:
             lantern_deaths += 1
         if planet_idx == last_death_planet_idx:
@@ -723,29 +902,44 @@ def simulate_run(
         jitter_mag = rng.uniform(pilot.angle_jitter_min_deg, pilot.angle_jitter_max_deg)
         jitter_rad = math.radians(rng.choice((-1.0, 1.0)) * jitter_mag)
         charge_err = 1.0 + rng.uniform(-pilot.charge_error_rel, pilot.charge_error_rel)
-        eff_charge = clamp(decision.charge_time * charge_err, HERO_MIN_JUMP_TIME, HERO_MAX_CHARGE_TIME)
         reaction_s = rng.uniform(pilot.reaction_ms_min, pilot.reaction_ms_max) / 1000.0
-
         if (cur_p.is_fragile or cur_p.is_reversing) and rng.random() < pilot.overhold_prob:
             reaction_s += rng.uniform(pilot.overhold_extra_min_s, pilot.overhold_extra_max_s)
 
-        release_ang, release_t, stay_time = _advance_angle_with_wait(
-            cur_idx,
-            spec,
-            cur_angle,
-            decision.target_angle_rad + jitter_rad,
-            t_sim,
-            eff_charge,
-            reaction_s,
-            decision.is_chaos,
-        )
+        if decision.is_chaos or bot_name == "full_charge_cheeser":
+            eff_charge = clamp(decision.charge_time * charge_err, HERO_MIN_JUMP_TIME, HERO_MAX_CHARGE_TIME)
+            release_ang, release_t, stay_time = _advance_angle_with_wait(
+                cur_idx,
+                spec,
+                cur_angle,
+                decision.target_angle_rad + jitter_rad,
+                t_sim,
+                eff_charge,
+                reaction_s,
+                decision.is_chaos,
+            )
+        else:
+            release_ang, release_t, stay_time, eff_charge = _plan_dynamic_release(
+                cur_idx,
+                decision.target_idx,
+                spec,
+                nav.bounds,
+                cur_angle,
+                decision.target_angle_rad,
+                t_sim,
+                decision.charge_time,
+                jitter_rad,
+                charge_err,
+                reaction_s,
+                fragile_elapsed,
+            )
 
         # Fragile crumble check before takeoff (cumulative across self-landings on same planet)
         if cur_p.is_fragile and (fragile_elapsed + stay_time) > cur_p.crumble_time:
             rem_crumble = max(0.0, cur_p.crumble_time - fragile_elapsed)
             t_sim += rem_crumble
             stuck_time_sec += rem_crumble
-            record_death(cur_idx, "fragile_crumble", decision.chasing_lantern)
+            record_death(cur_idx, decision.target_idx, "fragile_crumble", decision.chasing_lantern)
             continue
         if cur_p.is_fragile:
             fragile_elapsed += stay_time
@@ -794,11 +988,11 @@ def simulate_run(
             stuck_time_sec += stay_time + outcome.flight_time_s
             cur_angle = outcome.land_angle_rad
             if cur_p.is_giant and self_land_streak >= 3:
-                record_death(cur_idx, "giant_trap_loop", decision.chasing_lantern)
+                record_death(cur_idx, decision.target_idx, "giant_trap_loop", decision.chasing_lantern)
 
         else:
             cause = "overshoot" if outcome.overshot_target else outcome.status
-            record_death(cur_idx, cause, decision.chasing_lantern)
+            record_death(cur_idx, decision.target_idx, cause, decision.chasing_lantern)
 
     if not won and lives > 0 and (hops >= max_hops or t_sim >= max_sim_time):
         stuck_time_sec += 5.0
@@ -822,6 +1016,8 @@ def simulate_run(
         route=tuple(route_names),
         deaths_by_planet=deaths_by_planet,
         death_causes=death_causes,
+        failed_edges=failed_edges,
+        deaths_by_planet_cause=deaths_by_planet_cause,
     )
 
 
@@ -848,8 +1044,9 @@ def _derive_run_seed(master_seed: int, run_idx: int) -> int:
 def _build_alerts(report: dict[str, Any]) -> list[dict[str, str]]:
     alerts: list[dict[str, str]] = []
     winrate = report["winrate"]
-    expert_wr = report["pilot_winrates"].get("expert", 0.0)
-    novice_wr = report["pilot_winrates"].get("novice", 0.0)
+    human_pilots = report.get("human_pilot_winrates", {})
+    expert_human_wr = human_pilots.get("expert", report["pilot_winrates"].get("expert", 0.0))
+    novice_human_wr = human_pilots.get("novice", report["pilot_winrates"].get("novice", 0.0))
     cheese_wr = report["cheese_winrate"]
     frust = report["frustration_index"]
     shortcut = report["shortcut_rate"]
@@ -858,10 +1055,10 @@ def _build_alerts(report: dict[str, Any]) -> list[dict[str, str]]:
 
     if winrate < 0.35:
         alerts.append({"severity": "high", "code": "LOW_OVERALL_WINRATE", "message": f"Overall winrate is low ({winrate:.1%})"})
-    if expert_wr < 0.65:
-        alerts.append({"severity": "high", "code": "EXPERT_STRUGGLING", "message": f"Expert pilots only win {expert_wr:.1%} of runs"})
-    if novice_wr < 0.15 and expert_wr >= 0.60:
-        alerts.append({"severity": "medium", "code": "NOVICE_WALL", "message": f"Steep difficulty cliff: novice={novice_wr:.1%} vs expert={expert_wr:.1%}"})
+    if expert_human_wr < 0.70:
+        alerts.append({"severity": "high", "code": "EXPERT_STRUGGLING", "message": f"Human-like expert bots only win {expert_human_wr:.1%} of runs"})
+    if novice_human_wr < 0.15 and expert_human_wr >= 0.65:
+        alerts.append({"severity": "medium", "code": "NOVICE_WALL", "message": f"Steep difficulty cliff: novice={novice_human_wr:.1%} vs expert={expert_human_wr:.1%}"})
     if cheese_wr >= 0.65:
         alerts.append({"severity": "high", "code": "FULL_CHARGE_CHEESE", "message": f"FullChargeCheeser wins {cheese_wr:.1%} — partial charge dosing is bypassed"})
     if shortcut >= 0.05:
@@ -872,6 +1069,14 @@ def _build_alerts(report: dict[str, Any]) -> list[dict[str, str]]:
         top_planet, top_share = next(iter(report["death_hotspots"].items()))
         if top_share >= 0.45:
             alerts.append({"severity": "medium", "code": "DEATH_HOTSPOT", "message": f"Planet '{top_planet}' accounts for {top_share:.1%} of all deaths"})
+    if (
+        report.get("human_total_deaths", 0) >= 10
+        and report.get("human_winrate", 0.0) < 0.90
+        and report.get("human_edge_failures")
+    ):
+        top_edge, top_edge_share = next(iter(report["human_edge_failures"].items()))
+        if top_edge_share >= 0.35:
+            alerts.append({"severity": "medium", "code": "BOTTLENECK_EDGE", "message": f"Human transition '{top_edge}' accounts for {top_edge_share:.1%} of human bot deaths"})
     if causes.get("giant_trap_loop", 0.0) >= 0.15:
         alerts.append({"severity": "medium", "code": "GIANT_TRAP_DEATHS", "message": f"Giant trap loops cause {causes['giant_trap_loop']:.1%} of deaths"})
     if lantern_cost >= 0.8:
@@ -900,29 +1105,50 @@ def aggregate_results(
     # Pilot x Bot matrix
     matrix: dict[str, dict[str, float]] = {}
     pilot_winrates: dict[str, float] = {}
+    human_pilot_winrates: dict[str, float] = {}
     bot_winrates: dict[str, float] = {}
     for p_name in PILOT_NAMES:
         p_runs = [r for r in results if r.pilot == p_name]
         pilot_winrates[p_name] = round(sum(1 for r in p_runs if r.won) / max(len(p_runs), 1), 4)
+        hp_runs = [r for r in p_runs if r.bot in HUMAN_BOT_ARCHETYPES]
+        human_pilot_winrates[p_name] = round(sum(1 for r in hp_runs if r.won) / max(len(hp_runs), 1), 4)
         matrix[p_name] = {}
         for b_name in BOT_ARCHETYPES:
             cell = [r for r in p_runs if r.bot == b_name]
             matrix[p_name][b_name] = round(sum(1 for r in cell if r.won) / max(len(cell), 1), 4)
 
+    human_reg_exp = [r for r in results if r.pilot in ("regular", "expert") and r.bot in HUMAN_BOT_ARCHETYPES]
+    human_winrate = round(sum(1 for r in human_reg_exp if r.won) / max(len(human_reg_exp), 1), 4)
+
     for b_name in BOT_ARCHETYPES:
         b_runs = [r for r in results if r.bot == b_name]
         bot_winrates[b_name] = round(sum(1 for r in b_runs if r.won) / max(len(b_runs), 1), 4)
 
-    # Death hotspots & causes
+    # Death hotspots, causes, failed edges & per-planet diagnostics
     planet_deaths: dict[str, int] = {}
     cause_counts: dict[str, int] = {c: 0 for c in DEATH_CAUSES}
+    edge_counts: dict[str, int] = {}
+    human_edge_counts: dict[str, int] = {}
+    planet_cause_counts: dict[str, dict[str, int]] = {}
     total_deaths = 0
+    human_total_deaths = 0
     for r in results:
+        is_human = r.bot in HUMAN_BOT_ARCHETYPES
         for pname, cnt in r.deaths_by_planet.items():
             planet_deaths[pname] = planet_deaths.get(pname, 0) + cnt
             total_deaths += cnt
+            if is_human:
+                human_total_deaths += cnt
         for c, cnt in r.death_causes.items():
             cause_counts[c] = cause_counts.get(c, 0) + cnt
+        for ekey, cnt in r.failed_edges.items():
+            edge_counts[ekey] = edge_counts.get(ekey, 0) + cnt
+            if is_human:
+                human_edge_counts[ekey] = human_edge_counts.get(ekey, 0) + cnt
+        for pname, cmap in r.deaths_by_planet_cause.items():
+            dst_map = planet_cause_counts.setdefault(pname, {})
+            for c, cnt in cmap.items():
+                dst_map[c] = dst_map.get(c, 0) + cnt
 
     death_hotspots = {
         k: round(v / max(total_deaths, 1), 4)
@@ -931,6 +1157,25 @@ def aggregate_results(
     death_causes = {
         c: round(cause_counts.get(c, 0) / max(total_deaths, 1), 4)
         for c in DEATH_CAUSES
+    }
+    edge_failures = {
+        k: round(v / max(total_deaths, 1), 4)
+        for k, v in sorted(edge_counts.items(), key=lambda item: (-item[1], item[0]))[:8]
+    }
+    human_edge_failures = {
+        k: round(v / max(human_total_deaths, 1), 4)
+        for k, v in sorted(human_edge_counts.items(), key=lambda item: (-item[1], item[0]))[:8]
+    }
+    planet_diagnostics = {
+        pname: {
+            "share": round(cnt / max(total_deaths, 1), 4),
+            "total": cnt,
+            "causes": {
+                c: round(cc / max(cnt, 1), 4)
+                for c, cc in sorted(planet_cause_counts.get(pname, {}).items(), key=lambda item: (-item[1], item[0]))
+            },
+        }
+        for pname, cnt in sorted(planet_deaths.items(), key=lambda item: (-item[1], item[0]))
     }
 
     # Route usage share
@@ -964,15 +1209,21 @@ def aggregate_results(
         "runs_per_second": round(runs / max(elapsed_s, 1e-6), 1),
         "min_hops_theoretical": nav.min_hops_theoretical,
         "winrate": round(winrate, 4),
+        "human_winrate": human_winrate,
         "pilot_winrates": pilot_winrates,
+        "human_pilot_winrates": human_pilot_winrates,
         "bot_winrates": bot_winrates,
         "pilot_bot_matrix": matrix,
         "avg_lives_lost": round(avg_lives_lost, 3),
         "median_clear_time_s": round(median_clear, 2),
         "p90_clear_time_s": round(p90_clear, 2),
         "total_deaths": total_deaths,
+        "human_total_deaths": human_total_deaths,
         "death_hotspots": death_hotspots,
         "death_causes": death_causes,
+        "edge_failures": edge_failures,
+        "human_edge_failures": human_edge_failures,
+        "planet_diagnostics": planet_diagnostics,
         "avg_stuck_time_sec": round(sum(r.stuck_time_sec for r in results) / total, 3),
         "avg_self_landing_loops": round(sum(r.self_landing_loops for r in results) / total, 3),
         "frustration_index": round(sum(1 for r in results if r.frustrated) / total, 4),
@@ -1078,9 +1329,20 @@ def format_stress_markdown(report: dict[str, Any]) -> str:
         "|---|" + "|".join("---" for _ in BOT_ARCHETYPES) + "|---|",
     ]
     mat = report["pilot_bot_matrix"]
+    hpw = report.get("human_pilot_winrates", {})
     for p_name in PILOT_NAMES:
         row = [f"{mat[p_name][b]:.1%}" for b in BOT_ARCHETYPES]
-        lines.append(f"| {p_name} | " + " | ".join(row) + f" | {report['pilot_winrates'][p_name]:.1%} |")
+        h_str = f" (human {hpw.get(p_name, 0.0):.1%})" if hpw else ""
+        lines.append(f"| {p_name} | " + " | ".join(row) + f" | {report['pilot_winrates'][p_name]:.1%}{h_str} |")
+
+    if report.get("human_edge_failures"):
+        lines.extend(["", "## Top Human Failing Transitions", ""])
+        for edge_str, share in report["human_edge_failures"].items():
+            lines.append(f"- `{share:.1%}`: {edge_str}")
+    elif report.get("edge_failures"):
+        lines.extend(["", "## Top Failing Transitions", ""])
+        for edge_str, share in report["edge_failures"].items():
+            lines.append(f"- `{share:.1%}`: {edge_str}")
 
     lines.extend(["", "## Death Causes & Hotspots", ""])
     lines.append("| Cause | Share | | Planet Hotspot | Share |")

@@ -129,16 +129,16 @@ def build_level_02() -> LevelSpec:
         name="level_02_charge_dose",
         start_planet="Start",
         finish_planet="Finish",
-        lantern_planets=["TopArc", "MidTurn"],
+        lantern_planets=["TopArc", "Step4"],
         macro_shape="arc_down",
         planets=[
-            make_planet("Start", 0, 0, radius=145, field_radius=395, gravity=1380, angular_speed=1.45),
-            make_planet("CloseStep", 860, 40, radius=140, field_radius=385, gravity=1420, angular_speed=-1.45, tex_idx=0),
-            make_planet("TopArc", 1560, -920, radius=140, field_radius=390, gravity=1380, angular_speed=1.50, tex_idx=1),
-            make_planet("MidTurn", 1780, 240, radius=140, field_radius=385, gravity=1360, angular_speed=1.45, tex_idx=2),
-            make_planet("Step3", 3020, -40, radius=145, field_radius=395, gravity=1380, angular_speed=-1.50, tex_idx=3),
-            make_planet("Step4", 4380, 140, radius=145, field_radius=395, gravity=1380, angular_speed=1.45, tex_idx=4),
-            make_planet("Finish", 5720, -80, radius=165, field_radius=430, gravity=1480, angular_speed=-1.20),
+            make_planet("Start", 0, 0, radius=150, field_radius=415, gravity=1400, angular_speed=1.20),
+            make_planet("CloseStep", 960, -140, radius=155, field_radius=430, gravity=1460, angular_speed=-1.20, tex_idx=0),
+            make_planet("TopArc", 2060, -680, radius=150, field_radius=420, gravity=1420, angular_speed=1.25, tex_idx=1),
+            make_planet("MidTurn", 2140, 280, radius=150, field_radius=420, gravity=1420, angular_speed=1.25, tex_idx=2),
+            make_planet("Step3", 3320, -160, radius=155, field_radius=425, gravity=1440, angular_speed=-1.25, tex_idx=3),
+            make_planet("Step4", 4580, 160, radius=155, field_radius=425, gravity=1440, angular_speed=1.30, tex_idx=4),
+            make_planet("Finish", 5880, -80, radius=165, field_radius=435, gravity=1500, angular_speed=-1.15),
         ],
     )
     return rotate_spec(spec, 14.0)
@@ -159,9 +159,9 @@ def build_level_03() -> LevelSpec:
             make_planet("Spin1", 920, 40, radius=145, field_radius=395, gravity=1380, angular_speed=-2.15, tex_idx=0),
             make_planet("FastLeft", 1760, -520, radius=142, field_radius=390, gravity=1360, angular_speed=2.25, tex_idx=1),
             make_planet("FastRight", 1820, 520, radius=142, field_radius=390, gravity=1360, angular_speed=-2.25, tex_idx=2),
-            make_planet("UpperHub", 2720, -20, radius=145, field_radius=395, gravity=1400, angular_speed=2.10, tex_idx=3),
-            make_planet("PreFin", 3640, 80, radius=145, field_radius=395, gravity=1380, angular_speed=-2.05, tex_idx=4),
-            make_planet("Finish", 4580, -40, radius=165, field_radius=430, gravity=1480, angular_speed=1.25),
+            make_planet("UpperHub", 2720, -20, radius=142, field_radius=370, gravity=1320, angular_speed=2.40, tex_idx=3),
+            make_planet("PreFin", 3640, 80, radius=138, field_radius=355, gravity=1280, angular_speed=-2.55, tex_idx=4),
+            make_planet("Finish", 4580, -40, radius=165, field_radius=410, gravity=1480, angular_speed=1.25),
         ],
     )
     return rotate_spec(spec, -36.0)
@@ -175,19 +175,19 @@ def build_level_04() -> LevelSpec:
         name="level_04_two_long_flights",
         start_planet="Start",
         finish_planet="Finish",
-        lantern_planets=["DriftIsland", "PowerIsle"],
+        lantern_planets=["DriftIsland", "MidLow"],
         macro_shape="s_curve",
         planets=[
             make_planet("Start", 0, 0, radius=140, field_radius=345, gravity=1080, angular_speed=1.45),
             make_planet("DriftIsland", 1560, -80, radius=155, field_radius=420, gravity=1420, angular_speed=-1.55, tex_idx=0),
             make_planet("MidLow", 1040, 740, radius=145, field_radius=395, gravity=1360, angular_speed=1.60, tex_idx=1),
-            make_planet("LaunchPad", 2380, 520, radius=145, field_radius=395, gravity=1380, angular_speed=-1.70, tex_idx=2),
-            make_planet("PowerIsle", 3540, -340, radius=155, field_radius=420, gravity=1440, angular_speed=1.60, tex_idx=3),
-            make_planet("TurnTop", 4560, 80, radius=145, field_radius=395, gravity=1380, angular_speed=-1.55, tex_idx=4),
-            make_planet("Finish", 5620, -140, radius=165, field_radius=430, gravity=1480, angular_speed=1.20),
+            make_planet("LaunchPad", 2580, 520, radius=145, field_radius=395, gravity=1380, angular_speed=-1.70, tex_idx=2),
+            make_planet("PowerIsle", 3940, -340, radius=155, field_radius=420, gravity=1440, angular_speed=1.60, tex_idx=3),
+            make_planet("TurnTop", 4960, 80, radius=145, field_radius=395, gravity=1380, angular_speed=-1.55, tex_idx=4),
+            make_planet("Finish", 6020, -140, radius=165, field_radius=430, gravity=1480, angular_speed=1.20),
         ],
     )
-    return rotate_spec(spec, -158.0)
+    return rotate_spec(spec, 170.0)
 
 
 def build_level_05() -> LevelSpec:
@@ -212,7 +212,7 @@ def build_level_05() -> LevelSpec:
             make_planet("Finish", 5060, -100, radius=165, field_radius=430, gravity=1480, angular_speed=1.25),
         ],
     )
-    return rotate_spec(spec, -72.0)
+    return rotate_spec(spec, -162.0)
 
 
 # --- СЕКТОР 2: МАЯТНИК (L06-L10) ---
@@ -333,7 +333,7 @@ def build_level_10() -> LevelSpec:
             make_planet("Finish", 5420, -420, radius=165, field_radius=430, gravity=1480, angular_speed=-1.25),
         ],
     )
-    return rotate_spec(spec, 142.0)
+    return rotate_spec(spec, 6.0)
 
 
 # --- СЕКТОР 3: ХРУПКИЙ ЛЁД (L11-L15) ---
@@ -401,13 +401,13 @@ def build_level_13() -> LevelSpec:
             make_planet("IceEntry", 920, -140, radius=140, field_radius=385, gravity=1320, angular_speed=-1.80, crumble_time=2.42),
             make_planet("PendCore", 1840, -520, radius=140, field_radius=368, gravity=1320, angular_speed=2.80, reversal_rate=2.25, tex_idx=0),
             make_planet("SafeSide", 1320, 560, radius=145, field_radius=395, gravity=1380, angular_speed=1.75, tex_idx=1),
-            make_planet("IceExit", 2780, -720, radius=140, field_radius=385, gravity=1320, angular_speed=-1.85, crumble_time=2.40),
+            make_planet("IceExit", 2780, -540, radius=140, field_radius=385, gravity=1320, angular_speed=-1.85, crumble_time=2.40),
             make_planet("PendLow", 2360, 420, radius=140, field_radius=368, gravity=1320, angular_speed=-2.80, reversal_rate=2.25, tex_idx=2),
-            make_planet("PreFin", 3600, -160, radius=145, field_radius=395, gravity=1380, angular_speed=1.80, tex_idx=3),
-            make_planet("Finish", 4520, -580, radius=165, field_radius=430, gravity=1480, angular_speed=-1.25),
+            make_planet("PreFin", 3560, -120, radius=145, field_radius=395, gravity=1380, angular_speed=1.80, tex_idx=3),
+            make_planet("Finish", 4480, -480, radius=165, field_radius=430, gravity=1480, angular_speed=-1.25),
         ],
     )
-    return rotate_spec(spec, -168.0)
+    return rotate_spec(spec, 10.0)
 
 
 def build_level_14() -> LevelSpec:
@@ -422,12 +422,12 @@ def build_level_14() -> LevelSpec:
         macro_shape="s_curve",
         planets=[
             make_planet("Start", 0, 0, radius=145, field_radius=395, gravity=1380, angular_speed=1.70),
-            make_planet("Gate1", 920, -40, radius=145, field_radius=395, gravity=1380, angular_speed=-1.70, tex_idx=0),
+            make_planet("Gate1", 920, -40, radius=150, field_radius=410, gravity=1400, angular_speed=-1.70, tex_idx=0),
             make_planet("IceArc1", 1740, -600, radius=140, field_radius=385, gravity=1320, angular_speed=1.90, crumble_time=2.40),
             make_planet("IceArc2", 2660, -720, radius=140, field_radius=385, gravity=1320, angular_speed=-1.95, crumble_time=2.38),
             make_planet("IceArc3", 3560, -460, radius=140, field_radius=385, gravity=1320, angular_speed=1.90, crumble_time=2.40),
-            make_planet("PendLow1", 1780, 560, radius=140, field_radius=368, gravity=1320, angular_speed=2.80, reversal_rate=2.25, tex_idx=1),
-            make_planet("PendLow2", 2720, 640, radius=140, field_radius=368, gravity=1320, angular_speed=-2.80, reversal_rate=2.25, tex_idx=2),
+            make_planet("PendLow1", 1780, 560, radius=140, field_radius=380, gravity=1340, angular_speed=2.80, reversal_rate=2.25, tex_idx=1),
+            make_planet("PendLow2", 2720, 640, radius=140, field_radius=380, gravity=1340, angular_speed=-2.80, reversal_rate=2.25, tex_idx=2),
             make_planet("SafeJoin", 3640, 300, radius=145, field_radius=395, gravity=1380, angular_speed=-1.75, tex_idx=3),
             make_planet("Finish", 4580, -80, radius=165, field_radius=430, gravity=1480, angular_speed=1.25),
         ],
@@ -473,17 +473,17 @@ def build_level_16() -> LevelSpec:
         lantern_planets=["NorthIsle", "SouthIsle"],
         macro_shape="diagonal_se",
         planets=[
-            make_planet("Start", 0, 0, radius=145, field_radius=395, gravity=1380, angular_speed=1.50),
-            make_planet("DockA", 980, 100, radius=145, field_radius=395, gravity=1380, angular_speed=-1.55, tex_idx=0),
+            make_planet("Start", 0, 140, radius=145, field_radius=395, gravity=1380, angular_speed=1.50),
+            make_planet("DockA", 960, 140, radius=150, field_radius=410, gravity=1420, angular_speed=-1.55, tex_idx=0),
             make_planet(
-                "FerryLine", 1960, 140, radius=142, field_radius=390, gravity=1360, angular_speed=1.35,
+                "FerryLine", 1960, 140, radius=145, field_radius=400, gravity=1380, angular_speed=1.35,
                 orbit_a=(0.0, 420.0), orbit_b=(0.0, 0.0), orbit_period=12.0,
             ),
-            make_planet("NorthIsle", 1960, -760, radius=142, field_radius=390, gravity=1360, angular_speed=-1.60, tex_idx=1),
-            make_planet("SouthIsle", 1960, 1040, radius=142, field_radius=390, gravity=1360, angular_speed=1.60, tex_idx=2),
-            make_planet("DockB", 2980, 140, radius=145, field_radius=395, gravity=1380, angular_speed=-1.55, tex_idx=3),
-            make_planet("PreFin", 4480, -380, radius=145, field_radius=395, gravity=1380, angular_speed=1.50, tex_idx=4),
-            make_planet("Finish", 5880, -820, radius=165, field_radius=430, gravity=1480, angular_speed=-1.20),
+            make_planet("NorthIsle", 2020, -880, radius=142, field_radius=390, gravity=1360, angular_speed=-1.60, tex_idx=1),
+            make_planet("SouthIsle", 2020, 1160, radius=142, field_radius=390, gravity=1360, angular_speed=1.60, tex_idx=2),
+            make_planet("DockB", 2980, 140, radius=150, field_radius=410, gravity=1420, angular_speed=-1.55, tex_idx=3),
+            make_planet("PreFin", 4180, 120, radius=150, field_radius=410, gravity=1400, angular_speed=1.50, tex_idx=4),
+            make_planet("Finish", 5420, 60, radius=165, field_radius=430, gravity=1480, angular_speed=-1.20),
         ],
     )
     return rotate_spec(spec, -16.0)
@@ -491,7 +491,7 @@ def build_level_16() -> LevelSpec:
 
 def build_level_17() -> LevelSpec:
     # Кольцевой лифт: станции ближе к кольцу (R=620, st_r=1120), длинный выход без 2-хоп шортката
-    cx, cy = 2360.0, 0.0
+    cx, cy = 2080.0, 0.0
     ring_r = 620.0
     st_r = 1120.0
     spec = LevelSpec(
@@ -503,8 +503,8 @@ def build_level_17() -> LevelSpec:
         lantern_planets=["StationNorth", "StationSouth", "StationEast"],
         macro_shape="ring_lift",
         planets=[
-            make_planet("Start", 0, 140, radius=145, field_radius=395, gravity=1380, angular_speed=1.50),
-            make_planet("EntryDock", cx - st_r, cy - 80, radius=145, field_radius=395, gravity=1380, angular_speed=-1.50, tex_idx=0),
+            make_planet("Start", 0, 120, radius=145, field_radius=395, gravity=1380, angular_speed=1.50),
+            make_planet("EntryDock", cx - st_r, cy + 20, radius=150, field_radius=410, gravity=1420, angular_speed=-1.50, tex_idx=0),
             make_planet(
                 "RingLift", cx, cy, radius=145, field_radius=395, gravity=1380, angular_speed=1.35,
                 orbit_a=(ring_r, 0.0), orbit_b=(0.0, ring_r), orbit_period=16.0,
@@ -521,7 +521,7 @@ def build_level_17() -> LevelSpec:
 
 def build_level_18() -> LevelSpec:
     # Кольцевой лифт + Маятник
-    cx, cy = 2360.0, 0.0
+    cx, cy = 2080.0, 0.0
     ring_r = 620.0
     st_r = 1120.0
     spec = LevelSpec(
@@ -533,8 +533,8 @@ def build_level_18() -> LevelSpec:
         lantern_planets=["StationNorth", "PendSouth", "StationEast"],
         macro_shape="ring_lift",
         planets=[
-            make_planet("Start", 0, -160, radius=145, field_radius=395, gravity=1380, angular_speed=1.55),
-            make_planet("PendWest", cx - st_r, cy + 80, radius=140, field_radius=375, gravity=1340, angular_speed=2.80, reversal_rate=2.25, tex_idx=0),
+            make_planet("Start", 0, -140, radius=145, field_radius=395, gravity=1380, angular_speed=1.55),
+            make_planet("PendWest", cx - st_r, cy + 40, radius=140, field_radius=375, gravity=1340, angular_speed=2.80, reversal_rate=2.25, tex_idx=0),
             make_planet(
                 "RingLift", cx, cy, radius=145, field_radius=395, gravity=1380, angular_speed=1.40,
                 orbit_a=(ring_r, 0.0), orbit_b=(0.0, ring_r), orbit_period=16.0,
@@ -552,7 +552,7 @@ def build_level_18() -> LevelSpec:
 
 def build_level_19() -> LevelSpec:
     # Пересадка на льду (Лифт + ледяные станции вокруг кольца)
-    cx, cy = 2280.0, 0.0
+    cx, cy = 2040.0, 0.0
     ring_r = 620.0
     st_r = 1120.0
     spec = LevelSpec(
@@ -564,8 +564,8 @@ def build_level_19() -> LevelSpec:
         lantern_planets=["IceNorth", "IceSouth", "IceEast"],
         macro_shape="ring_lift",
         planets=[
-            make_planet("Start", 0, 180, radius=145, field_radius=395, gravity=1380, angular_speed=1.60),
-            make_planet("DockWest", cx - st_r, cy - 100, radius=145, field_radius=395, gravity=1380, angular_speed=-1.70, tex_idx=0),
+            make_planet("Start", 0, 120, radius=145, field_radius=395, gravity=1380, angular_speed=1.60),
+            make_planet("DockWest", cx - st_r, cy - 40, radius=150, field_radius=415, gravity=1420, angular_speed=-1.70, tex_idx=0),
             make_planet(
                 "RingLift", cx, cy, radius=145, field_radius=395, gravity=1380, angular_speed=-1.40,
                 orbit_a=(ring_r, 0.0), orbit_b=(0.0, ring_r), orbit_period=15.0,

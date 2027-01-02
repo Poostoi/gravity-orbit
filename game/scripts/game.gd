@@ -15,6 +15,7 @@ var current_level: Level
 func _ready() -> void:
 	level_select.level_selected.connect(_start_level)
 	level_select.bonus_level_selected.connect(_start_bonus_level)
+	level_select.bonus_unlock_requested.connect(_unlock_bonus_level)
 	var bridge := _platform()
 	if bridge != null:
 		bridge.cloud_progress_loaded.connect(_on_cloud_progress_loaded)
@@ -143,6 +144,17 @@ func _start_bonus_level(level_id: String, start_reason: String = "select") -> vo
 	var bridge := _platform()
 	if bridge != null:
 		bridge.gameplay_start()
+
+
+func _unlock_bonus_level(level_id: String) -> void:
+	if not bonus_levels.has(level_id):
+		return
+	var meta: Dictionary = bonus_levels[level_id]
+	if not ProgressStoreScript.can_unlock_bonus(progress, meta):
+		return
+	progress = ProgressStoreScript.unlock_bonus_level(progress, meta)
+	ProgressStoreScript.save_progress(progress, progress_path)
+	level_select.on_bonus_unlocked(level_id, progress)
 
 
 func _on_bonus_level_completed(_score: int, _max_score: int, level_id: String) -> void:
